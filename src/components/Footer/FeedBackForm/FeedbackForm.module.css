@@ -1,0 +1,97 @@
+.feedback_form_container {
+    width: 60%;
+    margin: 5% auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+  
+  }
+  
+  .feedback_form_container h2 {
+    text-align: center;
+    color: var(--red);
+    margin-bottom: 30px;
+  }
+  .form_group1 {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap:2%;
+    margin-bottom: 15px;
+  }
+  .form_group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+  .form_group1 input,
+  .form_group input,
+  .form_group select{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px solid gray;
+    border-radius: 20px;
+    font-size: 16px;
+  }
+  
+  .form_group select {
+    appearance: none;
+  }
+  
+  .form_group textArea {
+    min-height: 150px;
+    resize: vertical;
+    padding: 10px;
+    border: 2px solid gray;
+    border-radius: 20px;
+    font-size: 16px;
+    font-family: sans-serif;
+  }
+  
+  .submitbtn {
+    width: 100px;
+    padding: 10px;
+    background-color: var(--red);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 20px;
+  }
+  
+  .submitbtn:hover {
+    background-color: black;
+  }
+  @media only screen and (max-width: 1199.98px) {
+    .feedback_form_container {
+        width: 85%;
+      
+      }
+  }
+  @media only screen and (max-width: 991.98px) {
+    .form_group1 {
+      
+        flex-direction: column;
+        width: 97%;
+       
+      }
+    
+  }
+  @media only screen and (max-width: 767.98px) {
+    .feedback_form_container {
+        width: 90%;
+      
+      }
+      .form_group1 {
+      
+        
+        width: 95%;
+       
+      }
+  }
+  

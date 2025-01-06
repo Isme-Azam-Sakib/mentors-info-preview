@@ -1,0 +1,257 @@
+.container {
+  margin-top: 10px;
+}
+.topContainer {
+  display: grid;
+  grid-template-columns: 1.3fr 2fr;
+  gap: 5%;
+  padding: 25px;
+}
+
+.staticSection {
+  /* width: 45%; */
+  padding: 5% 0;
+}
+.staticSection h1 {
+  font-size: 48px;
+}
+.btn_Study,
+.btn_course {
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-right: 18px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 5%;
+  font-weight: 550;
+  transition: transform 0.4s ease-in-out;
+}
+.btn_course {
+  background-color: #a32727;
+  color: hwb(0 100% 0%);
+  border: 1px solid #a32727;
+}
+.btn_Study {
+  background-color: rgba(255, 243, 243, 0.5);
+  color: #282828;
+  border: 1px solid rgb(90, 90, 90);
+}
+@keyframes shake {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(
+      -5px
+    ); /* Adjust the value to move it up by your desired amount */
+  }
+}
+
+.btn_Study:hover,
+.btn_course:hover {
+  animation: shake 0.3s ease forwards;
+}
+.highlight {
+  color: #992f2f;
+}
+.textImage {
+  width: auto;
+  height: 100px; /* Adjust the height as needed */
+}
+
+.hidden {
+  opacity: 0;
+}
+.slidingText {
+  position: absolute;
+  top: 50%;
+  left: 60%;
+  transform: translate(-50%, 50%);
+  width: 50%;
+  height: auto;
+}
+
+.slidingText2 {
+  position: absolute;
+  top: 70%;
+  right: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height: auto;
+}
+.dynamicSection {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  /* padding-right: 5%; */
+  gap: 3%;
+}
+
+.dynamicSection img {
+  width: 100%;
+  height: auto;
+  transition: opacity 1s ease-in-out;
+}
+.topLeft {
+  margin-top: 150px;
+}
+@media only screen and (max-width: 1399.98px) {
+  .slidingText {
+    top: 50%;
+    left: 70%;
+  }
+
+  .slidingText2 {
+    top: 70%;
+    right: 60%;
+  }
+  .topLeft {
+    margin-top: 120px;
+  }
+}
+@media only screen and (max-width: 1199.98px) {
+  .staticSection h1 {
+    font-size: 35px;
+  }
+  .staticSection p {
+    font-size: 15px;
+  }
+  .slidingText {
+    top: 60%;
+    left: 80%;
+  }
+
+  .slidingText2 {
+    top: 70%;
+    right: 65%;
+  }
+  .topLeft {
+    margin-top: 110px;
+  }
+}
+@media only screen and (max-width: 991.98px) {
+  .staticSection h1 {
+    font-size: 40px;
+  }
+  .staticSection p {
+    font-size: 18px;
+  }
+  .topContainer {
+    grid-template-columns: 1fr;
+  }
+  .staticSection {
+    /* width: 45%; */
+    padding: 0;
+  }
+  .container {
+    margin-top: 0px;
+    margin-bottom: 40px;
+  }
+  .slidingText {
+    top: 55%;
+    left: 65%;
+  }
+
+  .slidingText2 {
+    top: 70%;
+    right: 55%;
+  }
+  .topLeft {
+    margin-top: 140px;
+  }
+}
+@media only screen and (max-width: 767.98px) {
+  .staticSection h1 {
+    font-size: 35px;
+  }
+  .staticSection p {
+    font-size: 15px;
+  }
+  .slidingText {
+    top: 60%;
+    left: 70%;
+  }
+
+  .slidingText2 {
+    top: 75%;
+    right: 60%;
+  }
+  .topLeft {
+    margin-top: 130px;
+  }
+}
+@media only screen and (max-width: 667.98px) {
+  .slidingText {
+    top: 65%;
+    left: 80%;
+  }
+
+  .slidingText2 {
+    top: 70%;
+    right: 65%;
+  }
+  .topLeft {
+    margin-top: 110px;
+  }
+}
+@media only screen and (max-width: 575.98px) {
+  .slidingText {
+    top: 75%;
+    left: 90%;
+  }
+
+  .slidingText2 {
+    top: 75%;
+    right: 75%;
+  }
+  .topLeft {
+    margin-top: 100px;
+  }
+}
+@media only screen and (max-width: 500.98px) {
+  .slidingText {
+    top: 80%;
+    left: 100%;
+  }
+
+  .slidingText2 {
+    top: 80%;
+    right: 80%;
+  }
+  .topLeft {
+    margin-top: 90px;
+  }
+}
+@media only screen and (max-width: 450.98px) {
+  .slidingText {
+    top: 95%;
+    left: 120%;
+  }
+
+  .slidingText2 {
+    top: 80%;
+    right: 95%;
+  }
+  .topLeft {
+    margin-top: 90px;
+  }
+}
+@media only screen and (max-width: 350.98px) {
+  .slidingText {
+    top: 105%;
+    left: 150%;
+  }
+
+  .slidingText2 {
+    top: 80%;
+    right: 105%;
+  }
+  .topLeft {
+    margin-top: 90px;
+  }
+}
+@media only screen and (max-width: 330.98px) {
+  .dynamicSection {
+    display: none;
+  }
+}

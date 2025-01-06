@@ -1,0 +1,36 @@
+.inner_container{
+    display:grid;
+    grid-template-columns: 2fr 1.5fr;
+    margin: 5% 0;
+    gap:4%;
+}
+.image{
+    width: 100%;
+    height: auto;
+}
+.subtitle{
+    border-left: 3px solid var(--red);
+    margin:2% 0;
+    padding-left: 10px;
+}
+.backButton{
+    background-color: var(--red);
+    color: white;
+    padding:  12px 20px;
+    border: none;
+    border-radius: 10px;
+
+}.backButton:hover{
+    background-color: black;
+   
+    
+}
+@media only screen and (max-width: 991px) {
+
+.inner_container{
+    display:grid;
+    grid-template-columns: 1fr;
+    margin: 5% 0;
+    gap:4%;
+}
+}

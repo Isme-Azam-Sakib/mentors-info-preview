@@ -1,0 +1,7 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "rules": {
+    "@typescript-eslint/no-unused-vars": ["off"], // Disables the unused variable rule
+    "react-hooks/rules-of-hooks": ["off"] // Disables the rule requiring React component names to be uppercase
+  }
+}

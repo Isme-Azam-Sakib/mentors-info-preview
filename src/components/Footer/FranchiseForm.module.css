@@ -1,0 +1,72 @@
+/* FranchiseForm.module.css */
+.franchiseForm {
+    width: 50%;
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    
+  }
+  
+  .franchiseForm h2 {
+    text-align: center;
+    color: var(--red);
+  }
+  
+  .franchiseForm div {
+    margin-bottom: 15px;
+  }
+  
+  .franchiseForm label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  
+  }
+  
+  .franchiseForm div input, .franchiseForm div select,  .franchiseForm div textarea {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+   
+  }
+  
+  .franchiseForm button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .franchiseForm  button:hover {
+    background-color: black;
+  }
+  .mainbox{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .citySelect {
+    max-height: 100px;
+    overflow-y: auto;
+  }
+  @media only screen and (max-width: 1130.98px) {
+    .franchiseForm {
+      width: 70%;
+      margin: 20px 0;
+    }
+  }
+  @media only screen and (max-width: 767.98px) {
+    .franchiseForm {
+      width: 80%;
+      margin: 20px 0;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      
+    }
+  }

@@ -1,0 +1,116 @@
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  height: 80vh;
+  background-color: #f7f7f7;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: right;
+  transition: background-image 0.5s ease-in-out;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+}
+
+.locations {
+  z-index: 1;
+  width: 55%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.locations h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.card {
+  background-color: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin: 0;
+  margin-bottom: 4px;
+  font-size: 1.2em;
+}
+
+.card p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.highlight {
+  color: var(--red);
+}
+
+.icon {
+  transform: rotate(90deg);
+  margin-right: 3px;
+}
+
+.placeholder {
+  width: 30px;
+  height: auto;
+}
+
+@media only screen and (max-width: 1399px) {
+  .card h3 {
+      font-size: 1em;
+      margin-bottom: 0px;
+  }
+
+  .card p {
+      font-size: 11px;
+  }
+}
+
+@media only screen and (max-width: 1199px) {
+  .locations {
+      width: 75%;
+  }
+
+  .locations h1 {
+      font-size: 2em;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .locations {
+      width: 90%;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .cards {
+      grid-template-columns: 1fr;
+  }
+
+  .container {
+      height: 115vh;
+  }
+}

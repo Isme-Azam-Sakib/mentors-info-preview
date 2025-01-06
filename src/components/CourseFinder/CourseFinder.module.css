@@ -1,0 +1,147 @@
+.courseFinderWrapper {
+    text-align: center;
+    background-image: url('/images/studyAbroadBanner.png');
+    background-size: 80%; /* Original size of the image */
+    background-position: top center; /* Positions the image at the top */
+    background-repeat: no-repeat;
+    padding: 0px;
+    width: 100%;   
+}
+.courseFinderMain {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Ensures centering within the full-height wrapper */
+}
+  .courseFinder {
+    background: linear-gradient(135deg, #212131, #493716);
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 40px;
+    margin-top: 400px;
+    width: 50%;
+  }
+  .courseFinderForm {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .courseFinderForm select {
+    padding: 10px;
+    border-radius: 12px;
+    width: 100%;
+    border:none;
+  }
+
+  .icon{
+    width: 18px;
+    height: auto;
+  }
+  .courseFinderForm button {
+    padding: 5px 10px;
+    border-radius: 12px;
+    background-color: white;
+    border: white;
+    cursor: pointer;
+  }
+  .courseFinderForm button:hover {
+    background-color: var(--red);
+    border: white;
+  }
+  .courseFinderForm button:hover .icon{
+    color:white;
+  }
+  .countriesSection {
+    width: 80%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-content: space-between;
+
+  }
+  .countryBox img{
+    width: 100px;
+    height: auto;
+  }
+  .countryBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap:5%;
+    background-color: #ffffff;
+    padding: 20px 50px;
+    border-radius: 8px;
+    text-align: center;
+    margin:20px 30px;
+    font-weight: bold;
+    border: 3px solid #f8d7da;
+    color:var(--red);
+    text-decoration: none;
+  }
+  .countryBox:hover {
+    background-color: #ffe7e9;
+  }
+  @media only screen and (max-width: 1399px) {
+    .courseFinder {
+        margin-top: 350px;
+        width: 60%;
+      }
+      .countryBox {
+        margin:10px 20px;
+      }
+   
+  }
+  @media only screen and (max-width: 1199px) {
+    .courseFinderWrapper {
+        background-size: 90%; /* Original size of the image */  
+    }
+    .courseFinder {
+        margin-top: 310px;
+        width: 70%;
+      }
+      .countryBox {
+        gap:2%;
+        padding: 10px 20px;
+        margin:10px 20px;
+        font-weight: bold;
+        border: 3px solid #f8d7da;
+        color:var(--red);
+      }
+      .countriesSection {
+        width: 90%;
+      }
+  }
+  @media only screen and (max-width: 991px) {
+    .courseFinderWrapper {
+        background-size: 100%; /* Original size of the image */  
+    }
+    .countriesSection {
+        width: 100%;
+        grid-template-columns: 1fr 1fr ;
+      }
+    .courseFinder {
+        margin-top: 280px;
+        width: 70%;
+      }
+     
+  }
+  @media only screen and (max-width: 767px) {
+    .courseFinder {
+        margin-top: 250px;
+        width: 80%;
+      }
+      
+  }
+  @media only screen and (max-width: 575.98px) {
+ 
+  .courseFinder {
+    margin-top: 190px;
+    width: 90%;
+  }
+  .countriesSection {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,114 @@
+.container {
+    width:90%;
+    margin: auto;
+    padding: 50px  20px;
+    text-align: center;
+}
+
+.filters {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.selectContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.selectContainer select {
+    padding: 10px 20px 10px 40px;
+    border: 1px solid #a52a2a;
+    border-radius: 30px;
+    background-color: #fff;
+    cursor: pointer;
+    /* appearance: none; */
+    outline: none;
+    width: 100%;
+}
+
+
+
+.selectContainer select:focus {
+    border-color: #a52a2a;
+    box-shadow: 0 0 5px rgba(165, 42, 42, 0.5);
+}
+
+.icon {
+    position: absolute;
+    left: 10px;
+    color: #b0b0b0;
+}
+
+.filters button {
+    padding: 10px 20px;
+    background-color: var(--red);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.filters button:hover {
+    background-color: #000000;
+}
+
+.result_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Adds space between rows */
+    overflow: hidden;
+}
+
+.result_table th,
+.result_table td {
+    padding: 12px 8px;
+}
+
+.result_table tr {
+    background-color: #fff;
+    border-radius: 15px;
+    overflow: hidden; /* Ensures the border-radius is applied properly */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Optional shadow for better visibility */
+}
+
+.result_table th {
+    background-color: var(--red);
+    color: #fff;
+}
+
+.result_table tr:nth-child(even) {
+    background-color: #f4f4f4;
+}
+
+.result_table tr:nth-child(odd) {
+    background-color: #fffbfb;
+}
+.tableIcon{
+    margin-right: 10px;
+}
+@media only screen and (max-width: 1199px) {
+    .container {
+        width: 90%;
+    }
+}
+@media only screen and (max-width: 767px) {
+    .selectContainer select {
+        padding: 8px 15px 
+    }
+    
+    .tableIcon, .icon{
+        display: none;
+    }
+    
+    .result_table th,
+.result_table td {
+    padding: 9px 6px;
+}
+
+}

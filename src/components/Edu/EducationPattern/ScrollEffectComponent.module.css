@@ -1,0 +1,348 @@
+/* ScrollEffectComponent.module.css */
+.wrapper {
+  height: 120vh;
+  /* To enable scrolling */
+  background-color: #000000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  margin-bottom: 100px;
+}
+
+.container {
+  display: flex;
+  position: relative;
+  height: 650px;
+}
+
+.logoContainer {
+  height: 145px;
+  width: 25%;
+  background-color: #07103f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.logoImg {
+  height: 60px;
+  width: auto;
+}
+
+.btnContainer {
+  height: 150px;
+  width: 65%;
+  background-color: #000000;
+  padding-left: 35%;
+  padding-top: 1.2%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transition: all 1s ease;
+}
+
+.btnContainerH3 {
+  color: #fff;
+  font-size: 25px;
+  position: absolute;
+  transition: all 1s ease;
+  top: 15px;
+  left: 27%;
+}
+
+.btnContainerH3Scrolled {
+  top: 150px;
+  left: 40px;
+  width: 250px;
+  /* Adjust the width to force the text to break into two lines */
+  white-space: normal;
+}
+
+.btns {
+  transition: all 1s ease-in-out;
+  padding-top: 10px;
+}
+
+.btns button:hover {
+  background-color: transparent;
+}
+
+.btn1,
+.btn2,
+.btn3,
+.btn4,
+.btn5,
+.btn6 {
+  padding: 10px 15px;
+  border-radius: 50px;
+  font-size: 15px;
+  color: #fff;
+  display: inline-block;
+  text-align: center;
+  position: absolute;
+  transition: all 1s ease;
+  top: 90px;
+}
+
+.btn1 {
+  left: 27%;
+  background-color: rgba(19, 52, 66, 1);
+  /* Blue */
+  border: 1px solid rgba(70, 174, 188, 1);
+}
+
+.btn2 {
+  left: 36.2%;
+  background-color: rgba(22, 43, 38, 1);
+  /* Blue */
+  border: 1px solid rgba(65, 117, 125, 1);
+}
+
+.btn3 {
+  left: 45.2%;
+  background-color: rgba(41, 43, 22, 1);
+  /* Blue */
+  border: 1px solid rgba(105, 96, 13, 1);
+}
+
+.btn4 {
+  left: 55.6%;
+  background-color: rgba(40, 13, 26, 1);
+  /* Blue */
+  border: 1px solid rgba(126, 39, 80, 1);
+}
+
+.btn5 {
+  left: 67%;
+  background-color: rgba(40, 13, 13, 1);
+  /* Purple */
+  border: 1px solid rgba(126, 39, 39, 1);
+}.btn6 {
+  left: 89%;
+  background-color: rgb(30, 9, 40);
+  /* Purple */
+  border: 1px solid rgb(101, 39, 126);
+}
+
+.btn1Scrolled {
+  top: 280px;
+  left: 30px;
+}
+
+.btn2Scrolled {
+  top: 340px;
+  left: 30px;
+}
+
+.btn3Scrolled {
+  top: 400px;
+  left: 30px;
+}
+
+.btn4Scrolled {
+  top: 460px;
+  left: 30px;
+}
+
+.btn5Scrolled {
+  top: 520px;
+  left: 30px;
+}
+.btn6Scrolled {
+  top: 580px;
+  left: 30px;
+}
+
+/* .btnActive {
+    background-color: transparent;
+  }
+   */
+.designHidden {
+  background-color: #f1f1f1;
+  width: 30%;
+  transition: all 1s ease-in-out;
+  visibility: hidden;
+}
+
+.designVisible {
+  background-color: #f9f9f9;
+  width: 70%;
+  height: 120%;
+  transition: all 1s ease-in-out;
+  padding: 3%;
+  visibility: visible;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.5s ease-in-out;
+  transform: translateY(0);
+
+}
+
+.slideIn {
+  transform: translateY(0);
+}
+
+.slideOut {
+  transform: translateY(100px);
+}
+
+/* container elements */
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.generalInfoContainer p{
+font-size: 13px;
+}
+
+.contentContainer h2{
+ margin-bottom: 5%;
+}
+
+
+.scholarshipContainer,
+.InstitutionContainer{
+  display: flex;
+  flex-direction: row;
+  gap: 10%;
+}
+.admissionContainer,.visaContainer{
+  display: flex;
+  flex-direction: row;
+  gap: 6%;
+}
+.generalInfoContainer{
+  display: flex;
+  flex-direction: column;
+  gap:2%;
+}
+.scholarshipContainer p, .InstitutionContainer p{
+  color: var(--grey);
+  margin-bottom: 10%;
+  font-size: 15px;
+}
+
+.scholarshipImage,
+.InstituteImage ,.AdmissionImage{
+  width: 350px;
+  height: auto;
+
+}
+.visaImage{
+  width: 300px;
+  height: auto;
+}
+.scholarshipList {
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3%;
+  margin-top: 10%;
+  cursor: pointer;
+}
+
+.InstituteList {
+
+  display: flex;
+  flex-direction: column;
+  
+  margin-top: 10%;
+  cursor: pointer;
+}
+
+.InstituteList li {
+  margin: 5px 0;
+  font-size: 14px;
+
+}
+
+.scholarshipList li ,.admissionContainer li, .visaContainer li, .thirdvisastep li{
+  font-size: 13px;
+ 
+}
+
+.leftBox,.admissionBox,.tuitionFeeBox{
+  background-color: var(--grey3);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 1% 2%;
+  margin: 1%;
+
+}
+.tuitionFeeBox li,.tuitionFeeBox p ,.leftBox li{
+  font-size: 13px;
+}
+.rightBox{
+  display:flex;
+  flex-direction: column;
+  gap: 3%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.table th,
+.table td {
+  padding: 4px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.table th {
+  color: var(--red);
+}
+
+.table td {
+  background-color: var(--grey3);
+}
+.redText {
+  color: var(--red);
+  font-weight: bold;
+}
+@media only screen and (max-width: 1399px) {
+  .btn1,
+.btn2,
+.btn3,
+.btn4,
+.btn5,
+.btn6 {
+  padding: 8px 10px;
+  border-radius: 50px;
+  font-size: 13px;
+}
+.btn1Scrolled {
+  top: 330px;
+}
+
+.btn2Scrolled {
+  top: 380px;
+
+}
+
+.btn3Scrolled {
+  top: 430px;
+
+}
+
+.btn4Scrolled {
+  top: 480px;
+ 
+}
+
+.btn5Scrolled {
+  top: 530px;
+
+}
+.btn6Scrolled {
+  top: 580px;
+
+}
+.logoImg {
+  height: 50px;
+  width: auto;
+}
+}

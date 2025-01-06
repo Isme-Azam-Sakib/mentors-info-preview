@@ -1,0 +1,242 @@
+.eventDetails {
+  display: flex;
+  flex-direction: column;
+  margin: 20px 0;
+}
+
+
+.heroSection {
+  display: flex;
+  flex-direction: row;
+  gap: 5%;
+  width: 100%;
+  margin: 40px 0;
+}
+
+.heroText {
+  flex: 1;
+}
+
+.heroDetails {
+  display: flex;
+  flex-direction: row;
+  gap: 9%;
+}
+
+.heroImage {
+  flex: 1;
+
+}
+
+.heroImage img {
+  width: 100%;
+  height: auto;
+}
+
+.icon {
+  color: var(--red);
+  margin-right: 4px;
+}
+
+.readMoreButton {
+  color: var(--red);
+  cursor: pointer;
+}
+
+
+.countdownContainer {
+  text-align: center;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.timeBox {
+  text-align: center;
+}
+
+.time {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.separator {
+  font-size: 2rem;
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+.eventSlide {
+
+  padding: 10px;
+}
+
+.event {
+  background-color: white;
+  margin: 0 15px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid var(--grey3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  height: 490px;
+}
+
+.countdownContainer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eventSlideImage {
+  width: 100%;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  /* margin-top: 10px; */
+}
+
+.event_title {
+  max-width: 600px;
+}
+
+.countdown div {
+  text-align: center;
+}
+
+.countdown span {
+  display: block;
+}
+
+.countdown span:first-child {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.countdown span:last-child {
+  font-size: 0.9rem;
+}
+
+.countdownMainContainer {
+  width: 98%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #f35959, var(--red));
+  color: white;
+  padding: 15px 20px;
+  gap: 18%;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.moreEvents {
+  border-top: 2px solid rgb(237, 237, 237);
+}
+
+.time {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.learnMore {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.learnMore:hover {
+  background-color: #000000;
+  /* Darker blue */
+}
+
+@media only screen and (max-width: 1199px) {
+  .heroImage img {
+    width: 430px;
+    height: auto;
+  }
+
+  .countdownMainContainer {
+    width: 90%;
+  }
+  .event{
+    height: 400px;
+  }
+
+}
+
+@media only screen and (max-width: 991px) {
+  .heroSection {
+    flex-direction: column;
+    align-items: left;
+    justify-content: left;
+    padding: 2%;
+  }
+
+  .countdownMainContainer {
+    width: 95%;
+  }
+
+  .heroImage img {
+    width: 470px;
+    height: auto;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+
+  .countdownMainContainer {
+    text-align: center;
+    flex-direction: column;
+    width: 90%;
+  }
+
+
+}
+
+@media only screen and (max-width: 575px) {
+
+  .event {
+    height: 400px;
+
+  }
+
+  .eventSlide {
+    margin: 0 auto;
+    /* Center slides */
+  }
+
+  .heroDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 2%;
+  }
+
+  .eventDetails {
+    align-items: center;
+
+  }
+
+  .heroImage img {
+    width: 99%;
+    height: auto;
+  }
+}

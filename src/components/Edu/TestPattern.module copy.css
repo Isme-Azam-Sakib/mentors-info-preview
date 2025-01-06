@@ -1,0 +1,345 @@
+/* ScrollEffectComponent.module.css */
+.wrapper {
+    height: 200vh;
+  
+    background-color: #000000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+  
+  .container {
+    display: flex;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .logoContainer {
+    height: 0px;
+    width: 30%;
+    background-color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: -1;
+  }
+  
+  .logoImg {
+    height: 70px;
+    width: auto;
+  }
+  
+  .btnContainer {
+    height: 150px;
+    width: 65%;
+    background-color: #000000;
+    padding-left: 35%;
+    padding-top: 1.2%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transition: all 0.9s ease;
+  }
+  
+
+
+  
+  .btns {
+    transition: all 0.9s ease-in-out;
+    padding-top: 10px;
+  }
+  
+  .btns button:hover {
+    background-color: transparent;
+  }
+  
+  .btn1,
+  .btn2,
+  .btn3,
+  .btn4,
+  .btn5,
+  .btn6 {
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: medium;
+    color: #fff;
+    display: inline-block;
+    text-align: center;
+    position: absolute;
+    transition: all 0.9s ease;
+    top: 90px;
+  }
+  
+  .btn1 {
+    left: 5%;
+    background-color: rgba(19, 52, 66, 1);
+    /* Blue */
+    border: 1px solid rgba(70, 174, 188, 1);
+  }
+  
+  .btn2 {
+    left: 12%;
+    background-color: rgba(22, 43, 38, 1);
+    /* Blue */
+    border: 1px solid rgba(65, 117, 125, 1);
+  }
+  
+  .btn3 {
+    left: 20.8%;
+    background-color: rgba(41, 43, 22, 1);
+    /* Blue */
+    border: 1px solid rgba(105, 96, 13, 1);
+  }
+  
+  .btn4 {
+    left:29.2%;
+    background-color: rgb(48, 34, 8);
+    border: 1px solid rgb(156, 93, 12);
+   
+    /* Blue */
+  
+  }
+  
+  .btn5 {
+    left: 37.1%;
+    background-color: rgba(40, 13, 13, 1);
+    border: 1px solid rgba(126, 39, 39, 1);
+  
+  }
+  .btn6 {
+    left: 47.4%;
+    background-color: rgba(40, 13, 26, 1);
+    border: 1px solid rgba(126, 39, 80, 1);
+  
+  }
+  .btn1Scrolled {
+    top: 180px;
+    left: 60px;
+  }
+  
+  .btn2Scrolled {
+    top: 240px;
+    left: 60px;
+  }
+  
+  .btn3Scrolled {
+    top: 300px;
+    left: 60px;
+  }
+  
+  .btn4Scrolled {
+    top: 360px;
+    left: 60px;
+  }
+  
+  .btn5Scrolled {
+    top: 420px;
+    left: 60px;
+  }
+  .btn6Scrolled {
+    top: 480px;
+    left: 60px;
+  }
+  /* .btnActive {
+      background-color: transparent;
+    }
+     */
+ 
+  
+ 
+  @media only screen and (max-width: 1399px) {
+    .btn1 {
+      left: 5%;
+    }
+    .btn2 {
+      left: 13.5%;
+    }
+    .btn3 {
+      left: 24%;
+    }
+    .btn4 {
+      left: 34%;
+    }
+    .btn5 {
+      left: 43.5%;
+    }
+    .btn6 {
+      left: 56%;
+    }.btn1Scrolled {
+    top: 180px;
+    left: 60px;
+  }
+  
+  .btn2Scrolled {
+    top: 240px;
+    left: 60px;
+  }
+  
+  .btn3Scrolled {
+    top: 300px;
+    left: 60px;
+  }
+  
+  .btn4Scrolled {
+    top: 360px;
+    left: 60px;
+  }
+  
+  .btn5Scrolled {
+    top: 420px;
+    left: 60px;
+  }
+  .btn6Scrolled {
+    top: 480px;
+    left: 60px;
+  }
+ 
+  }
+  @media only screen and (max-width: 1199px) {
+  
+    .btnContainer,.btnContainerScrolled {
+      display: flex;
+      height: 110px; 
+      align-items: center;
+      padding-left: 5%; /* Add some padding for spacing */
+      width: 100%;
+      /* padding-left: 35%; */
+      padding-top: 1.2%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      text-align: center;
+      transition: none; /* Remove transition */
+      z-index: 1;
+    }
+  
+    
+    .btns {
+      display: flex; /* Use flexbox for button layout */
+      gap: 10px; /* Space between buttons */
+      margin-top: 7%;
+      
+    }
+  
+    .btn1,
+    .btn2,
+    .btn3,
+    .btn4,
+    .btn5,
+    .btn6 {
+      position: relative; /* Remove absolute positioning */
+      top: auto; /* Reset top value */
+      left: auto; /* Reset left value */
+      flex-shrink: 0; /* Prevent buttons from shrinking */
+    }
+  
+    .wrapper {
+      height: 112.3vh; /* To enable scrolling */
+    }
+    .logoContainer {
+      height:0px;
+      width: 0%;
+      background-color: #000000;
+    }
+  }
+  @media only screen and (max-width: 991px) {
+    .btnContainer,.btnContainerScrolled {
+      height: 130px;
+   
+    }
+   
+    
+    .btn1,
+    .btn2,
+    .btn3,
+    .btn4,
+    .btn5,
+    .btn6 {
+      font-size: 15px;
+    }
+    .wrapper {
+      height: 102.3vh;
+     
+    }
+    .container {
+      height: 100%;
+    
+    }
+   
+    .btns {
+      display: flex; /* Use flexbox for button layout */
+      gap: 10px; /* Space between buttons */
+      margin-top: 5%;
+      
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    
+    .btns {
+      margin-top: 13%; 
+       padding-bottom: 5%;
+      overflow-x: auto;
+      
+    }
+   
+    .btnContainer,.btnContainerScrolled {
+      height: 110px;
+      width: 90%;
+      /* overflow-x: auto;  */
+    }
+   
+    
+   
+    .wrapper {
+      height: 122.3vh;
+     
+    }
+    .btn1,
+    .btn2,
+    .btn3,
+    .btn4,
+    .btn5,
+    .btn6 {
+      font-size: 14px;
+    }
+    
+  }@media only screen and (max-width: 575px) {
+    .btnContainer,
+    .btnContainerScrolled {
+      display: flex;
+       /* Enable horizontal scrolling */
+      height: 110px; /* Adjust height as needed */
+      align-items: center;
+      padding-left: 17px; /* Add some padding for spacing */
+    }
+  
+    .btns {
+      display: flex; /* Use flexbox for button layout */
+      gap: 5px; /* Space between buttons */
+      margin-top: 5%;
+      padding: 5% 0;
+      overflow-x: auto;
+      
+    }
+  
+    .btn1,
+    .btn2,
+    .btn3,
+    .btn4,
+    .btn5,
+    .btn6 {
+      position: relative; /* Remove absolute positioning */
+      top: auto; /* Reset top value */
+      left: auto; /* Reset left value */
+      padding: 10px 15px;
+      flex-shrink: 0; /* Prevent buttons from shrinking */
+      font-size: 13px;
+    }
+  
+    .container {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+}

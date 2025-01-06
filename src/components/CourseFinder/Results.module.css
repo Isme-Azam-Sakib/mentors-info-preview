@@ -1,0 +1,193 @@
+.resultsWrapper {
+    padding: 90px 5px;
+    text-align: center;
+    position: relative;
+  }
+  
+  .table {
+    width: 75%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    cursor: pointer;
+  }
+  
+  .table th {
+    background-color: #f2f2f2;
+    color: black;
+    font-weight: bold;
+    padding: 12px;
+  }
+  
+  .table tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  .table tr:nth-child(odd) {
+    background-color: #ffffff;
+  }
+  .table tr:hover {
+    background-color: #d7d7d7;
+  }
+  .table td {
+    padding: 12px;
+    text-align: center;
+  }
+  .counsellorName {
+    cursor: pointer;
+    position: relative; /* Used to anchor the tooltip */
+  }
+  .intro{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap:3%;
+  }
+  .counsellorTooltip {
+    position: absolute; /* Positioned relative to .counsellorName */
+    width: 150px;
+    top: 50%;
+    left: 90%; /* Shift slightly to the right of the name */
+    transform: translateY(-50%); /* Center vertically */
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    text-align: center;
+    display: none; /* Hidden by default */
+  
+  }
+  
+  .counsellorName:hover .counsellorTooltip {
+    display: block; /* Show on hover */
+  }
+  .counsellorTooltip button{
+    background-color: transparent;
+    color:var(--red);
+    padding: 3% 4%;
+    white-space: nowrap;
+    border-radius: 10px;
+    border: 1px solid var(--red);
+  }
+  .counsellorTooltip button:hover{
+    background-color: var(--red);
+    color:var(--red);
+   color: white;
+  }
+  .counsellorPhoto {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* margin-bottom: 5px; */
+  }
+  .blurred {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+  }
+  
+  .contentWrapper {
+    position: relative;
+  }
+  
+  .blurredContent {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+  }
+  
+  .modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    text-align: center;
+  }
+  
+  .modal input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 80%;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+  }
+  
+  .modal button {
+    padding: 10px 20px;
+    background-color: var(--red);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+  
+  .modal button:hover {
+    background-color: darkred;
+  }
+  @media only screen and (max-width: 1399px) {
+    .counsellorTooltip {
+        width: 140px;
+        top: 50%;
+        left: 80%; /* Shift slightly to the right of the name */
+      }
+  }
+  @media only screen and (max-width: 1199px) {
+    .table {
+        width: 70%;
+        margin: 0 auto;
+        border-collapse: collapse;
+        cursor: pointer;
+      }
+  }
+  @media only screen and (max-width: 991px) {
+    .counsellorTooltip {
+        width: 100px;
+        left: 55%; /* Shift slightly to the right of the name */
+      }
+      .table{
+        width: 80%;
+      }
+      .intro{
+        gap:2%;
+        padding: 0;
+      }
+  }
+  @media only screen and (max-width: 767px) {
+    .counsellorTooltip {
+        left: -70%; /* Shift slightly to the right of the name */
+        top:100%;
+      }
+      .resultsWrapper {
+        padding: 35px 5px 60px 5px;
+      
+      }
+      .table{
+        width: 100%;
+      }
+  }
+  @media only screen and (max-width: 575px) {
+    .counsellorTooltip {
+        left: -80%; /* Shift slightly to the right of the name */
+
+      }
+      .table th{
+        font-size: 14px;
+      }
+      .table td{
+        padding: 8px;
+        font-size: 12px;
+      }
+      .resultsWrapper {
+        padding: 30px 5px 60px 5px;
+      
+      }
+  }

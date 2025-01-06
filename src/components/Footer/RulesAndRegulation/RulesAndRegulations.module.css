@@ -1,0 +1,6 @@
+.mainContainer h2{
+    color: var(--red);
+}
+.mainContainer h3{
+    color: gray;
+}

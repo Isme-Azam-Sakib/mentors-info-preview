@@ -1,0 +1,62 @@
+/* Container Styles */
+.container {
+  position: fixed; /* Fixed to act like relative */
+  top: 550px; /* Match threshold */
+  left: 100px;
+  display: flex;
+  gap: 10px;
+  transition: all 1.5s ease-in; /* Smooth animation for all properties */
+}
+
+/* Horizontal Layout (Default) */
+.row {
+  flex-direction: row;
+  align-items: center;
+  z-index: 1; /* Ensure visibility */
+}
+
+/* Vertical Layout (Scrolled) */
+.column {
+  flex-direction: column;
+  align-items: flex-start;
+  top: 300px; /* Shift container upwards */
+  left: 50px; /* Shift container leftwards */
+}
+
+/* Button Styles */
+.button {
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transform-origin: center; /* Makes scaling smoother */
+  transition: all 1.5s ease; /* Smooth animation for size, position, etc. */
+}
+
+/* Horizontal Layout */
+.rowButton {
+  transform: translateX(0); /* Default horizontal alignment */
+}
+
+/* Vertical Layout */
+.columnButton {
+  transform: translateY(0); /* Default vertical alignment */
+}
+
+/* Icon Styles */
+.icon {
+  font-size: 20px;
+  transition: transform 0.5s ease, opacity 0.5s ease; /* Smooth scaling and fading */
+}
+
+/* Hover Effects */
+.button:hover {
+  background-color: #555;
+  transform: scale(1.1); /* Slightly enlarge on hover */
+}

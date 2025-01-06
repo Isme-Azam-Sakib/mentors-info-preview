@@ -1,0 +1,131 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  
+  .card {
+    position: relative;
+    overflow: hidden;
+    height: 300px;
+    cursor: pointer;
+  }
+  
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .card:hover .image {
+    transform: scale(1.1);
+  }
+  
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: -100%; /* Start off-screen */
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: left 0.5s ease;
+  }
+  
+  .showOverlay {
+    left: 0; /* Slide into view */
+  }
+  
+  .countryName {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .second_banner{
+    width: 100%;
+    height: auto;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+    background-color: #fff;
+    
+  }
+  
+ 
+  .featureList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .featureItem {
+    display: flex;
+    flex-direction: column;
+    gap:0;
+ 
+  }
+  
+  .featureItem img {
+   width: 80px;
+   height:80px;
+   margin: 20px 0;
+  }
+  
+  
+  .featureItem p {
+    color: #7a7a7a;
+    text-align: left;
+    margin: 20px 0px;
+  }
+  .featureItem h3,.featureItem h4{
+    margin: 0;
+  } 
+  .heading img{
+    width: 70%;
+    height: auto;
+  }
+  @media only screen and (max-width: 991px) {
+    .featureList {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    .heading{
+      text-align: center;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      justify-content: center;
+     
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  }
+  @media only screen and (max-width: 575px) {
+    
+     
+    .featureList {
+      display: grid;
+      
+      gap: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }

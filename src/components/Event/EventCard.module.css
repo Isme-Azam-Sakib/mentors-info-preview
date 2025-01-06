@@ -1,0 +1,56 @@
+.card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+    margin: 20px;
+  }
+  
+  .upcoming {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  
+  .image {
+    width: 100%;
+    height: auto;
+  }
+  
+  .content {
+    padding: 20px;
+  }
+  
+  .content h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+  }
+  
+  .content p {
+    margin: 5px 0;
+  }
+  
+  .learnMore {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+  }
+  
+  .learnMore:hover {
+    background-color: #555;
+  }
+  @media only screen and (max-width: 575px) {
+   
+  }

@@ -1,0 +1,63 @@
+.courseLink {
+  text-decoration: none;
+  color: inherit; /* Ensures the text takes the color of its parent */
+  display: block; /* Ensures the link behaves like a block element */
+}
+.course {
+  background-color: rgb(255, 255, 255);
+  border-radius: 8px;
+  /* padding: 20px; */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  height: 330px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+ 
+}
+.course:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.courseImage {
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  object-fit: cover;
+}
+
+.courseTitle {
+  margin: 10px 0;
+  color: var(--primaryColor); /* Customize with your color variable */
+}
+
+.courseLesson, 
+.courseMock {
+  display: flex;
+  flex-direction: row;
+  gap:5%;
+  margin: 5px 0;
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
+}
+.LessonsAndMock{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.icon{
+  color: var(--red);
+}
+.content{
+padding:0 6%;
+}
+@media only screen and (max-width: 1399px) {
+  .courseLesson, 
+.courseMock {
+ 
+  gap:2%;
+  margin: 3px 0;
+}
+.content{
+  padding:0 3%;
+  }
+}

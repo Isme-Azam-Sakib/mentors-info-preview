@@ -1,0 +1,353 @@
+.pageContainer {
+  display: flex;
+  /* height: 100vh; */
+  overflow: hidden;
+}
+
+.stickyMenu {
+  position: fixed;
+  top: 0;
+  left: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: transparent;
+  padding: 20px 10px;
+  height: 100vh;
+  width: 60px;
+  z-index: 3;
+}
+
+
+/* Menu item styles */
+.menuItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 5px;
+  margin: 1px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  background-color: rgb(225, 184, 184);
+  color: var(--grey);
+  border-radius: 50%;
+  padding: 10px;
+}
+.hovered .icon {
+  background-color: var(--red);
+  color: white;
+}
+
+.title {
+  position: absolute;
+  top:15px;
+  left: 60px;
+  transform: translateX(-30%);
+  opacity: 0;
+  white-space: nowrap;
+  text-align: center;
+  width: 150px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  background-color: var(--red);
+  color: white;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+
+.hovered .title {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.sectionsContainer {
+  margin-left: 30px;
+  width: 100%;
+}
+
+.section {
+  /* height: 100vh; */
+  padding: 20px;
+  border-bottom: 1px solid #ccc;
+}
+
+.section h2 {
+  margin: 20px 0;
+  /* font-size: 36px; */
+  color: var(--red);
+}
+
+.section p {
+  /* font-size: 18px; */
+  color: #666;
+}
+
+.infoBox {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: center;
+  margin: 5% 0;
+  justify-content: center;
+}
+
+.image {
+  width: 500px;
+  height: auto;
+}
+
+/*
+.infoBox p {
+  line-height: 1.4rem;
+} */
+.table{
+  width: 100%;
+  border-collapse: collapse; /* Ensures borders are collapsed for cleaner look */
+  margin-top: 20px;
+  background-color: #ffffff; /* White background for the table */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for elevation */
+  
+}
+
+.table th, 
+.table td {
+  border: none; /* Light border between cells */
+  padding: 12px 15px; /* Increased padding for better readability */
+  text-align: center; /* Center-aligns the text */
+  /* font-size: 16px; */
+} 
+
+.table th {
+  background-color: black; /* Use your theme's red color for header */
+  color: white; /* White text on header */
+  font-weight: bold; /* Makes headers bold */
+  text-transform: uppercase; /* Adds uppercase style for headers */
+}
+
+.table td {
+  background-color: #f9f9f9; /* Light gray background for rows */
+  color: #333; /* Darker text color */
+}
+
+.table tr:nth-child(even) td {
+  background-color: #f5f5f5; /* Slightly different shade for alternate rows */
+}
+
+
+.table td:first-child {
+  text-align: left; /* Aligns the first column to the left for better layout */
+}
+
+.table th:first-child {
+  text-align: left; /* Aligns the first header cell to the left */
+}
+.PackageBox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1%;
+  position: relative;
+  width: 95%;
+  margin: 0 0 9% 0;
+  
+}
+
+.package {
+  background-color: var(--grey3);
+  border-radius: 16px;
+  padding: 25px;
+  /* Add padding for internal spacing */
+  overflow: hidden;
+  /* Ensure the content stays within the bounds */
+  box-sizing: border-box;
+  z-index:-1;
+  /* Ensure padding and border are included in the box's size */
+  /* margin: 9% 0; */
+}
+
+.classList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classitem {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Align items to start */
+  margin: 0;
+  padding: 0;
+
+}
+
+.classList li {
+  border-bottom: 1px solid gainsboro;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 5%;
+  padding: 8px 0;
+
+}
+
+.classitem li {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 5%;
+  padding: 8px 0;
+  list-style-type: disc;
+}
+
+.package ul {
+  margin: 15px 0;
+  padding: 0;
+}
+
+.priceBox {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2%;
+  margin: 0 0 9% 0;
+  /* Adjust the gap as needed */
+}
+
+.priceBox .price:nth-child(odd) {
+  background-color: var(--grey3);
+  color: black;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.priceBox .price:nth-child(even) {
+  background-color: var(--red);
+  color: white;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.price ul li {
+  display: flex;
+  flex-direction: row;
+  gap: 4%;
+}
+
+.priceBox .price h3,
+.priceBox .price p,
+.priceBox .price ul,
+.priceBox .price li {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.freeMaterialsBox p {
+  line-height: 1.5rem;
+  padding: 0 0.5%;
+}
+
+.freeMaterialsBox {
+  border-radius: 10px;
+  margin: 10px 0;
+
+}
+
+.courseSliderWrap {
+  position: relative;
+z-index: -1;
+}
+
+.courseInnerSliderWrap {
+  margin: 1.5%;
+
+}
+@media only screen and (max-width: 1399px) {
+
+  .infoBox {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .stickyMenu {
+    top: 0;
+    left: 4px;
+  }
+  .image {
+    width: 400px;
+    height: auto;
+  }
+  .infoBox {
+    gap:1%;
+  }
+}
+
+
+
+@media only screen and (max-width: 991px) {
+ 
+  .infoBox {
+    gap:4%;
+  }
+  .priceBox {
+    grid-template-columns: 1fr 1fr;
+    gap: 2%;
+    margin-bottom: 5%;
+    /* Adjust the gap as needed */
+  }
+}
+
+@media only screen and (max-width: 767.98px) {
+  .stickyMenu {
+    top: 0;
+    left: 3px;
+  }
+ .initialtitle{
+  display: none;
+ }
+ 
+  .image {
+    width: 380px;
+    height: auto;
+  }
+
+  .infoBox {
+    grid-template-columns: 1fr;
+  }
+ 
+  .PackageBox {
+    grid-template-columns: 1fr;
+    gap: 1%;
+
+
+  }
+
+  .package {
+    margin: 3% 0;
+  }
+}
+
+@media only screen and (max-width: 575.98px) {
+
+  .priceBox {
+    grid-template-columns: 1fr;
+    gap: 2%;
+    margin-bottom: 15%;
+  }
+
+  .sectionsContainer {
+    margin-left: 30px;
+    width: 90%;
+  }
+
+ 
+
+  .image {
+    width: 300px;
+    height: auto;
+  }
+}
