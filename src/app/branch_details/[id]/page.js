@@ -18,7 +18,7 @@ const page = () => {
     address: address,
     email: email,
     phone: phone,
-    imageLink: imageLink || "/images/Test_Center/2.jpg",
+    imageLink: imageLink || "/images/Test_Center/2.JPG",
   };
   // const { id } = router.query;
   return (
