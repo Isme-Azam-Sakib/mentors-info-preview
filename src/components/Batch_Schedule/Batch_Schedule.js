@@ -38,7 +38,6 @@ function Batch_Schedule() {
         if (data.success) {
           setCourses([]);
           // Process courses to extract unique part after '-'
-          console.log(data?.data);
           // const processedCourses = data.data.map((courseItem) => {
           //   const parts = courseItem?.batch_course.split("-");
           //   return parts.length > 1
@@ -92,7 +91,6 @@ function Batch_Schedule() {
 
       if (response.ok) {
         const data = JSON.parse(text); // Parse only if it's valid JSON
-        console.log(data);
         if (data.success && data.data.length > 0) {
           setResults(data.data);
           setNotFound(false); // Results found

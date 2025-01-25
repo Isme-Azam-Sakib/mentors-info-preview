@@ -14,7 +14,7 @@ const BranchDetails = ({ branchData }) => {
                 <Image
                   width={1000}
                   height={700}
-                  src={branchData?.imageLink || "/images/Test_Center/2.jpg"}
+                  src={branchData?.imageLink || "/images/Test_Center/2.JPG"}
                   alt="branch_image"
                   className="rounded-t-lg w-full"
                 />

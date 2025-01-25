@@ -91,7 +91,7 @@ const Event = () => {
   const handleLearnMore = (eventId) => {
     router.push(`/events/${eventId}`);
   };
-  console.log(filteredEvents);
+
   return (
     <div className={styles.container}>
       <div className={styles.sidebar}>

@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 const nextConfig = {
   optimizeFonts: false,
   reactStrictMode: false,
+  images: {
+    domains: ["145.223.20.213"],
+  },
 };
 module.exports = nextConfig;
 
