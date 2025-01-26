@@ -97,38 +97,34 @@ const ScrollEffectComponent = () => {
   const [loading, setLoading] = useState(false);
   const [notFound, setNotFound] = useState(false);
   const [courses, setCourses] = useState([]); // State for unique courses
+  function trimCourseName(fullName) {
+    const parts = fullName.split("-");
+    return parts.length > 1 ? parts.slice(1).join("-").trim() : fullName.trim();
+  }
   // Fetch unique courses when the component mounts
   useEffect(() => {
     const fetchCourses = async () => {
-      if (location != "") {
-        try {
-          const response = await fetch("/api/getCourses");
-          const data = await response.json();
+      try {
+        const response = await fetch(
+          `/api/getCourses?branch_name=${encodeURIComponent(location)}`
+        );
+        const data = await response.json();
 
-          if (data.success) {
-            // Process courses to extract unique part after '-'
-            const processedCourses = data.data.map((courseItem) => {
-              const parts = courseItem.batch_course.split("-");
-              return parts.length > 1
-                ? parts[1].trim()
-                : courseItem.batch_course.trim();
-            });
-
-            // Deduplicate courses
-            const uniqueCourses = [...new Set(processedCourses)];
-            setCourses(uniqueCourses);
-          } else {
-            setCourses([]);
-          }
-        } catch (error) {
-          console.log("Error fetching courses:", error);
+        if (data.success) {
+          setCourses([]);
+          setCourses(data?.data);
+        } else {
           setCourses([]);
         }
+      } catch (error) {
+        console.log(error);
+        setCourses([]);
       }
     };
-
-    fetchCourses();
-  }, []);
+    if (location !== "") {
+      fetchCourses();
+    }
+  }, [location]);
 
   const handleSearch = async () => {
     // Input validation
@@ -273,6 +269,7 @@ const ScrollEffectComponent = () => {
                       <option value="Mouchak">Mouchak</option>
                       <option value="Uttara Campus 1">Uttara 1</option>
                       <option value="Uttara Campus 2">Uttara 2</option>
+                      <option value="Online">Online</option>
                     </select>
                   </div>
 
@@ -286,15 +283,12 @@ const ScrollEffectComponent = () => {
                       onChange={(e) => setCourse(e.target.value)}
                     >
                       <option value="">Select Course</option>
-                      {courses.length > 0 ? (
+                      {courses.length > 0 &&
                         courses.map((courseItem, index) => (
-                          <option key={index} value={courseItem}>
-                            {courseItem}
+                          <option key={index} value={courseItem?.batch_course}>
+                            {trimCourseName(courseItem?.batch_course)}
                           </option>
-                        ))
-                      ) : (
-                        <option value="">Loading courses...</option>
-                      )}
+                        ))}
                     </select>
                   </div>
 
