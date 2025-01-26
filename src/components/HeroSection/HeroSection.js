@@ -7,14 +7,30 @@ import { useRouter } from "next/navigation";
 const HeroSection = () => {
   const router = useRouter(); // Initialize the router
   const images = [
-    { mage: "/images/herosection/ielts 1.png", text: "/images/herosection/Group 243.png" },
-    { mage: "/images/herosection/ielts 2.png", text: "/images/herosection/Group 238.png" },
-    { mage: "/images/herosection/MSA 2.png", text: "/images/herosection/Group 237.png" },
-    { mage: "/images/herosection/MSA 1.png", text: "/images/herosection/Group 245.png" },
-    { mage: "/images/herosection/learning 1.png", text: "/images/herosection/Group 235.png" },
-    { mage: "/images/herosection/learning 2.png", text: "/images/herosection/Group 250.png" },
-    
-    
+    {
+      mage: "/images/herosection/ielts 1.png",
+      text: "/images/herosection/Group 243.png",
+    },
+    {
+      mage: "/images/herosection/ielts 2.png",
+      text: "/images/herosection/Group 238.png",
+    },
+    {
+      mage: "/images/herosection/MSA 2.png",
+      text: "/images/herosection/Group 237.png",
+    },
+    {
+      mage: "/images/herosection/MSA 1.png",
+      text: "/images/herosection/Group 245.png",
+    },
+    {
+      mage: "/images/herosection/learning 1.png",
+      text: "/images/herosection/Group 235.png",
+    },
+    {
+      mage: "/images/herosection/learning 2.png",
+      text: "/images/herosection/Group 250.png",
+    },
   ];
   const handleNavigation = (path) => {
     router.push(path); // Navigate to the given path
@@ -44,18 +60,22 @@ const HeroSection = () => {
             <h1>
               Welcome To <span className="cl_red">Mentors&apos;</span>
               <br />
-              <span>Strive. Learn. Upgrade - Explore new horizons with us!</span>
+              <span>
+                Strive. Learn. Upgrade - Explore new horizons with us!
+              </span>
             </h1>
             <p>
               Mentors&apos; is the most reputed educational institution and
               admission consulting house dedicated to preparing students in
-              their admissions, standardized tests, and academic studies. We
-              are a student-focused institution that offers a vibrant and
+              their admissions, standardized tests, and academic studies. We are
+              a student-focused institution that offers a vibrant and
               inspirational learning environment.
             </p>
             <button
               className={styles.btn_course}
-              onClick={() => onclick(window.open("https://mentorslearning.com/", "_blank"))} // Navigate to courses page
+              onClick={() =>
+                window.open("https://mentorslearning.com/", "_blank")
+              } // Navigate to courses page
             >
               Our Courses
             </button>
