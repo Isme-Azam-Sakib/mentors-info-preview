@@ -32,12 +32,12 @@
 .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 15px;
+  gap: 10px;
 }
 
 .card {
   background-color: white;
-  padding: 15px;
+  padding: 10px;
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   cursor: pointer;
@@ -45,7 +45,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
 }
 
 .card:hover {
@@ -60,7 +60,7 @@
 }
 
 .card p {
-  font-size: 13px;
+  font-size: 12px;
   margin: 5px 0;
 }
 
@@ -80,37 +80,37 @@
 
 @media only screen and (max-width: 1399px) {
   .card h3 {
-      font-size: 1em;
-      margin-bottom: 0px;
+    font-size: 1em;
+    margin-bottom: 0px;
   }
 
   .card p {
-      font-size: 11px;
+    font-size: 11px;
   }
 }
 
 @media only screen and (max-width: 1199px) {
   .locations {
-      width: 75%;
+    width: 75%;
   }
 
   .locations h1 {
-      font-size: 2em;
+    font-size: 2em;
   }
 }
 
 @media only screen and (max-width: 991px) {
   .locations {
-      width: 90%;
+    width: 90%;
   }
 }
 
 @media only screen and (max-width: 575px) {
   .cards {
-      grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
   }
 
   .container {
-      height: 115vh;
+    height: 115vh;
   }
 }

@@ -146,6 +146,7 @@ const Page = () => {
           <option value="Mirpur">Mirpur</option>
           <option value="Uttara 1">Uttara 1</option>
           <option value="Uttara 2">Uttara 2</option>
+          <option value="Wari">Wari</option>
         </select>
 
         <h3>Qualification:</h3>
@@ -217,8 +218,16 @@ const Page = () => {
           onChange={handleChange}
         >
           <option value="">Select Country</option>
-          <option value="USA">USA</option>
+          <option value="Australia">Australia</option>
           <option value="Canada">Canada</option>
+          <option value="Denmark">Denmark</option>
+          <option value="Ireland">Ireland</option>
+          <option value="Japan">Japan</option>
+          <option value="Malaysia">Malaysia</option>
+          <option value="New_Zealand">New Zealand</option>
+          <option value="Sweden">Sweden</option>
+          <option value="UAE">UAE</option>
+          <option value="USA">USA</option>
           <option value="UK">UK</option>
         </select>
 
