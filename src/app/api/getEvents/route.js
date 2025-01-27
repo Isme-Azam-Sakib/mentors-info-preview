@@ -12,6 +12,7 @@ export async function GET(req) {
              created_at, user_id, venue, active, is_upcoming,event_date
       FROM posts
       WHERE active=1
+      ORDER BY event_date DESC
     `;
 
     const params = [];
