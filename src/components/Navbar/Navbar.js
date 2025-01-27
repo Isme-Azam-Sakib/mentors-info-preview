@@ -124,12 +124,12 @@ export default function Navbar() {
   const educationItems = [
     { text: "IELTS", url: "/education/ielts" },
     { text: "Spoken English", url: "/education/spoken_english" },
-    { text: "Grammer & Writing", url: "/education/grammer_writing" },
+    { text: "Grammar & Writing", url: "/education/grammar_writing" },
     { text: "GED", url: "/education/ged" },
     { text: "IBA-BBA", url: "/education/iba_bba" },
     { text: "IBA-MBA", url: "/education/iba_mba" },
     // { text: 'Digital Learning', url: '/education/digital_learning' },
-    { text: "Kid's English", url: "/education/kids_engish" },
+    { text: "Kid's English", url: "/education/kids_english" },
     // { text: 'MELT', url: '/education/melt' },
     { text: "PTE", url: "/education/pte" },
     { text: "SAT", url: "/education/sat" },
@@ -207,9 +207,8 @@ export default function Navbar() {
     {
       branchName: "Wari",
       branchUrl: "/ielts/wari",
-      address:
-        "Level 4, Millenium Tower, House- 02, Road- 07, Sector- 03, Uttara, Dhaka",
-      education: "8933410-11,01713243438, 01713243439",
+      address: "7 Folder Street (Wari Abed High School Building) Wari, Dhaka",
+      education: "8933410-11,01713243438, 01713243439, 01713243404",
       educationFBPageLink: "https://www.facebook.com/Mentorsbd",
       studyAbroad: "01713243420",
       studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
@@ -320,8 +319,8 @@ export default function Navbar() {
           key: "1-6",
           label: "Wari",
           address:
-            "Level 4, Millenium Tower, House- 02, Road- 07, Sector- 03, Uttara, Dhaka",
-          education: "8933410-11,01713243438, 01713243439",
+            "7 Folder Street (Wari Abed High School Building) Wari, Dhaka",
+          education: "8933410-11,01713243438, 01713243439, 01713243404",
           email: "info@mentors.com.bd",
           imageLink: "/images/Test_Center/6.JPG",
         },
@@ -345,7 +344,7 @@ export default function Navbar() {
           label: "Chittagong",
           address:
             "Mannan Bhaban 156, Nur Ahmed Road, Jubilee Road, Chattogram, Postal Code: 4000",
-          education: "01713243432",
+          education: "01713243432, 01688454545",
           email: "info@mentors.com.bd",
           imageLink: "/images/Test_Center/17.JPG",
         },

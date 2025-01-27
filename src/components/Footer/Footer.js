@@ -193,7 +193,7 @@ export default function Footer() {
                 <li>
                   <a
                     onClick={(e) => {
-                      router.push("/apply_online");
+                      router.push("/admission_online");
                       e.preventDefault();
                     }}
                   >

@@ -1,3 +1,4 @@
+"use client";
 import styles from "./page.module.css";
 import HeroSection from "@/components/HeroSection/HeroSection";
 import GBreak1 from "@/components/GraphicalBreak/GBreak1";
@@ -9,8 +10,10 @@ import Meta from "@/components/Meta";
 import OtherLocation from "@/components/OtherLocation/OtherLocation";
 import BlogSlider from "@/components/Blog_slider/BlogSlider";
 import ScrollEffectComponent from "@/components/ScrollEffect/ScrollEffectComponent";
+import { useRef } from "react";
 
 export default function Home() {
+  const otherLocationRef = useRef(null);
   const slides = [
     {
       id: 1,
@@ -75,8 +78,12 @@ export default function Home() {
       </div>
       <Gbreak2 />
       <Testimony />
-      <Location />
-      <OtherLocation />
+      <Location
+        scrollToOtherLocation={() =>
+          otherLocationRef.current.scrollIntoView({ behavior: "smooth" })
+        }
+      />
+      <OtherLocation ref={otherLocationRef} />
     </main>
   );
 }

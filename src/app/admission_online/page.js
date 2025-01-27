@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import styles from "./admission.module.css";
+import { toast, ToastContainer } from "react-toastify";
 
 const Page = () => {
   const [formData, setFormData] = useState({
@@ -20,7 +21,6 @@ const Page = () => {
     course: "",
     disability: "No",
     agree: false,
-    
   });
 
   const [submittedData, setSubmittedData] = useState([]); // State for storing submitted data
@@ -29,7 +29,8 @@ const Page = () => {
     const { name, value, type, checked, files } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : type === "file" ? files[0] : value,
+      [name]:
+        type === "checkbox" ? checked : type === "file" ? files[0] : value,
     }));
   };
 
@@ -48,7 +49,9 @@ const Page = () => {
       const result = await response.json();
 
       if (response.ok && result.success) {
-        alert("Form submitted successfully!");
+        toast.success("From Submitted Successfully!!", {
+          autoClose: 2000,
+        });
         // Reset form data after successful submission
         setFormData({
           name: "",
@@ -67,7 +70,6 @@ const Page = () => {
           course: "",
           disability: "No",
           agree: false,
-         
         });
       } else {
         alert(result.message || "An error occurred while submitting the form.");
@@ -80,6 +82,7 @@ const Page = () => {
 
   return (
     <div className={styles.formContainer}>
+      <ToastContainer />
       <h1>ADMISSION ONLINE</h1>
       <p>***PLEASE COMPLETE EACH SECTION USING BLOCK LETTERS***</p>
       <form onSubmit={handleSubmit}>
@@ -171,6 +174,9 @@ const Page = () => {
         >
           <option value="">Select your last study level</option>
           <option value="highSchool">High School</option>
+          <option value="highSchool">Primary School</option>
+          <option value="highSchool">SSC</option>
+          <option value="highSchool">HSC</option>
           <option value="bachelors">Bachelors</option>
           <option value="masters">Masters</option>
         </select>
@@ -219,7 +225,6 @@ const Page = () => {
           value={formData.cgpa}
           onChange={handleChange}
         />
-        
 
         <label className={styles.label}>Passing Year *</label>
         <input
@@ -248,9 +253,10 @@ const Page = () => {
           <option value="mirpur">Mirpur</option>
           <option value="uttara 1">Uttara 1</option>
           <option value="uttara 2">Uttara 2</option>
+          <option value="wari">Wari</option>
         </select>
 
-        <label className={styles.label}>Courses *</label>
+        <label className={styles.label}>Interested Courses *</label>
         <select
           className={styles.select}
           name="course"
@@ -259,8 +265,18 @@ const Page = () => {
           onChange={handleChange}
         >
           <option value="">Select Course</option>
-          <option value="course1">Course 1</option>
-          <option value="course2">Course 2</option>
+          <option value="ielts">IELTS</option>
+          <option value="after_ssc">After SSC</option>
+          <option value="bba">BBA</option>
+          <option value="mba">MBA</option>
+          <option value="foundation_grammar_writing">
+            Foundation Grammar & Writing
+          </option>
+          <option value="spoken_english">Spoken English</option>
+          <option value="pte">PTE</option>
+          <option value="sat">SAT</option>
+          <option value="ged">GED</option>
+          <option value="kid's_english">Kids&apos; English</option>
         </select>
 
         <label className={styles.label}>Do you have any disability? *</label>
@@ -297,11 +313,19 @@ const Page = () => {
           />
           <label>
             By continuing, you agree to the following{" "}
-            <a href="/footer/rules_and_regulations" className={styles.link}>
+            <a
+              href="/footer/rules_and_regulations"
+              target="_blank"
+              className={styles.link}
+            >
               Rules and Regulations
             </a>{" "}
             and{" "}
-            <a href="/footer/privacy_policy" className={styles.link}>
+            <a
+              href="/footer/privacy_policy"
+              target="_blank"
+              className={styles.link}
+            >
               Privacy Policy
             </a>
           </label>

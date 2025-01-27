@@ -43,7 +43,9 @@ const BlogDetails = ({ blogData }) => {
             <div className={styles.subtitle}>
               <p
                 className="fs_18"
-                dangerouslySetInnerHTML={{ __html: `<b>${blogData.sub_description}</b>` }}
+                dangerouslySetInnerHTML={{
+                  __html: `<b>${blogData.sub_description}</b>`,
+                }}
               ></p>
             </div>
           )}
@@ -71,7 +73,11 @@ const BlogDetails = ({ blogData }) => {
             Go Back
           </button>
         </div>
-        <img src={blogData.imageUrl} alt={blogData.title} className={styles.image} />
+        <img
+          src={blogData.imageUrl}
+          alt={blogData.title}
+          className={styles.image}
+        />
       </div>
       <div>
         <h1 className="fs_26">View More Related Blogs</h1>

@@ -143,6 +143,7 @@ const Event = () => {
                     <Image
                       className={styles.slide_Image}
                       src={
+                        event?.cover_image != null &&
                         event?.cover_image != "" &&
                         event?.cover_image.startsWith("/")
                           ? event?.cover_image || "/images/default.png"

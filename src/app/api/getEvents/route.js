@@ -11,7 +11,7 @@ export async function GET(req) {
       SELECT id, title, content, tags, category, cover_image, 
              created_at, user_id, venue, active, is_upcoming,event_date
       FROM posts
-      WHERE 1=1
+      WHERE active=1
     `;
 
     const params = [];
@@ -30,10 +30,10 @@ export async function GET(req) {
     const [rows] = await db.query(query, params);
 
     if (rows.length > 0) {
-      return new Response(
-        JSON.stringify({ success: true, data: rows }),
-        { status: 200, headers: { "Content-Type": "application/json" } }
-      );
+      return new Response(JSON.stringify({ success: true, data: rows }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
     } else {
       return new Response(
         JSON.stringify({ success: false, message: "No events found." }),
