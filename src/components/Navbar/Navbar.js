@@ -498,7 +498,7 @@ export default function Navbar() {
                     onClick={() => handleDropdownToggle("education")}
                   >
                     <Link href="#">
-                      Education <FontAwesomeIcon icon={faCaretDown} />
+                      Courses <FontAwesomeIcon icon={faCaretDown} />
                     </Link>
                     {dropdownOpen.education && (
                       <div className={styles.dropdownContent}>
