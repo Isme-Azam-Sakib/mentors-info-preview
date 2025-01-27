@@ -64,7 +64,7 @@ const buttonContent = {
     list: ["Interactive Lessons", "Certified Teachers", "Progress Tracking"],
     iconlist: ["/images/icon3.png", "/images/icon2.png", "/images/icon.png"],
     subline: "Build a strong foundation in English.",
-    button_link: "/education/kids_engish",
+    button_link: "/education/kids_english",
   },
   "Batch Schedule": {
     schedule: [
