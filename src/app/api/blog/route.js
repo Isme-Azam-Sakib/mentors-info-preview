@@ -14,14 +14,14 @@ export async function GET(req) {
         id, 
         title, 
         cover_image AS imageUrl, 
-        DATE_FORMAT(created_at, '%Y-%m-%d') AS date, 
+        DATE_FORMAT(event_date, '%Y-%m-%d') AS date, 
         sub_content AS sub_description, 
         content as description,
         venue, 
         user_id 
       FROM posts 
       WHERE category = ? AND active = 1
-      ORDER BY created_at DESC
+      ORDER BY event_date DESC
       LIMIT ?
     `;
 
@@ -31,10 +31,10 @@ export async function GET(req) {
     const [rows] = await db.query(query, params);
 
     if (rows.length > 0) {
-      return new Response(
-        JSON.stringify({ success: true, data: rows }),
-        { status: 200, headers: { "Content-Type": "application/json" } }
-      );
+      return new Response(JSON.stringify({ success: true, data: rows }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
     } else {
       return new Response(
         JSON.stringify({ success: false, message: "No blog posts found" }),
