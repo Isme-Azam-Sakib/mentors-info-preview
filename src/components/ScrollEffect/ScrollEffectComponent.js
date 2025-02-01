@@ -269,6 +269,7 @@ const ScrollEffectComponent = () => {
                       <option value="Mouchak">Mouchak</option>
                       <option value="Uttara Campus 1">Uttara 1</option>
                       <option value="Uttara Campus 2">Uttara 2</option>
+                      <option value="Wari">Wari</option>
                       <option value="Online">Online</option>
                     </select>
                   </div>
