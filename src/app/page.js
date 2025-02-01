@@ -73,8 +73,8 @@ export default function Home() {
       <GBreak1 />
       <Event />
       <div className="section_gap">
-        <h1 className="section_title">Our Blogs</h1>
-        <BlogSlider slides={slides} />
+        {/* <h1 className="section_title">Our Blogs</h1>
+        <BlogSlider slides={slides} /> */}
       </div>
       <Gbreak2 />
       <Testimony />
