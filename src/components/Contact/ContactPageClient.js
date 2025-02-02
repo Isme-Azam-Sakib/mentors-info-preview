@@ -45,7 +45,7 @@ const ContactPageClient = () => {
       title: "Mouchak",
       address:
         "128/2 New Circular Road (West Side of Mouchak Market), Mouchak,Dhaka-1219.",
-      studyAbroadNumbers: ["01713243409", "01713243415"],
+      studyAbroadNumbers: ["01713243415"],
       educationNumbers: ["222238059", "01713243405", "01701215990"],
       email: "info@mentors.com.bd",
       url: "https://www.google.com/maps/place/Mentors'+Mouchak/@23.7461825,90.4084931,17z/data=!3m1!4b1!4m6!3m5!1s0x3755b889942b72b5:0x76c9c1180531145d!8m2!3d23.7461776!4d90.411068!16s%2Fg%2F1pp2tklf4?entry=ttu",

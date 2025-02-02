@@ -8,6 +8,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMapPin, faStopwatch } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/navigation";
+import Loader from "../Loader/loader";
 
 const sliderSettings = {
   infinite: true,
@@ -128,7 +129,7 @@ const Event = () => {
       </div>
       <div className="ic_container">
         {loading ? (
-          <p>Loading events...</p>
+          <Loader />
         ) : error ? (
           <p className={styles.error}>{error}</p>
         ) : filteredEvents.length > 0 ? (

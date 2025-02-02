@@ -159,11 +159,11 @@ export default function Footer() {
                 <li>
                   <a
                     onClick={(e) => {
-                      router.push("/blog_page");
+                      router.push("/event_page");
                       e.preventDefault();
                     }}
                   >
-                    Blog
+                    Events
                   </a>
                 </li>
                 {/* added break due to no content */}

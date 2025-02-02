@@ -466,6 +466,14 @@ export default function Navbar() {
                   >
                     Apply Online
                   </button>
+                  <button
+                    className={styles.button}
+                    onClick={() => {
+                      router.push("/admission_online");
+                    }}
+                  >
+                    Admission Online
+                  </button>
                 </div>
               </div>
             </nav>

@@ -24,7 +24,7 @@ const locations = [
     name: "Mouchak Branch",
     address:
       "128/2 New Circular Road (West Side Of Mouchak Market), Mouchak, Dhaka-1219",
-    cell: "222238059, 01713243409",
+    cell: "222238059",
     url: "https://www.google.com/maps/place/%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%B0%E0%A7%8D%E0%A6%B8+%E0%A6%AE%E0%A7%8C%E0%A6%9A%E0%A6%BE%E0%A6%95/@23.7461825,90.4084931,17z/data=!3m1!4b1!4m6!3m5!1s0x3755b889942b72b5:0x76c9c1180531145d!8m2!3d23.7461776!4d90.411068!16s%2Fg%2F1pp2tklf4?entry=ttu&g_ep=EgoyMDI0MTEyNC4xIKXMDSoASAFQAw%3D%3D",
     image: "/images/location4.png",
   },
