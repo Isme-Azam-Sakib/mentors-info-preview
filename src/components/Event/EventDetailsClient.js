@@ -11,7 +11,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import styles from "./EventDetails.module.css";
 import { useRouter } from "next/navigation";
-import Loader from "@/components/Loader/loader";
+import Loader from "@/components/Loader/Loader";
 
 const EventDetailsClient = ({ eventId }) => {
   const [event, setEvent] = useState(null);
