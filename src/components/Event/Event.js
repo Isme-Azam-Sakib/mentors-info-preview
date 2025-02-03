@@ -100,7 +100,9 @@ const Event = () => {
           Have A Look At <br />
           Our Events
         </h1>
-        <div className={styles.buttons}>
+        <div
+          className={`${styles.buttons} left-[0px] md:left-[-40px] absolute md:relative`}
+        >
           <button
             onClick={() => filterEvents("recent")}
             className={`${styles.button} fs_18 ${

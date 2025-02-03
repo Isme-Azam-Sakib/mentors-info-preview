@@ -12,7 +12,7 @@ export default function Footer() {
         <footer className={styles.footer}>
           <div className={styles.f_container}>
             <div className={styles.footerSection}>
-              <h3>Legal</h3>
+              <h3 className="cursor-default">Legal</h3>
               <ul className={styles.footerList}>
                 <li>
                   <a href="/footer/privacy_policy">Privacy Policy</a>
@@ -31,7 +31,7 @@ export default function Footer() {
               </ul>
             </div>
             <div className={styles.footerSection}>
-              <h3>Test Centers</h3>
+              <h3 className="cursor-default">Test Centers</h3>
               <ul className={styles.footerList}>
                 <li>
                   <a
@@ -144,7 +144,7 @@ export default function Footer() {
             </div>
 
             <div className={styles.footerSection}>
-              <h3>Mentors&apos;</h3>
+              <h3 className="cursor-default">Mentors&apos;</h3>
               <ul className={styles.footerList}>
                 <li>
                   <a
@@ -188,7 +188,7 @@ export default function Footer() {
             </div>
 
             <div className={styles.footerSection}>
-              <h3>Apply</h3>
+              <h3 className="cursor-default">Apply</h3>
               <ul className={styles.footerList}>
                 <li>
                   <a

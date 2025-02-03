@@ -13,6 +13,7 @@ import { newzealandDetails } from "@/components/Data/newzealand";
 import { swedenDetails } from "@/components/Data/sweden";
 import { denmarkDetails } from "@/components/Data/denmark";
 import { irelandDetails } from "@/components/Data/ireland";
+import { redirect } from "next/navigation";
 
 const countryPages = {
   usa: usaDetails,
@@ -38,11 +39,11 @@ export default async function CountryPage({ params }) {
   // Await params to ensure it is resolved before destructuring
   const resolvedParams = await params;
   const { country } = resolvedParams;
-  
+
   const countryDetails = countryPages[country] || null;
 
   if (!countryDetails) {
-    return <div>Country not found</div>;
+    return redirect("/404");
   }
 
   return (
