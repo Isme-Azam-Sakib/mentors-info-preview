@@ -4,6 +4,7 @@ import React from "react";
 import StudyAbroadHeroSection from "./StudyAbroad/StudyAbroadHeroSection/StudyAbroadHeroSection";
 import BreadcrumbBanner from "./Breadcrumb/BreadcrumbBanner";
 import Pattern from "./StudyAbroad/StudyAbroadVerticalScrollClass/Pattern";
+import { redirect } from "next/navigation";
 
 function GeneralCountryPage({ countryDetails }) {
   const {
@@ -21,7 +22,7 @@ function GeneralCountryPage({ countryDetails }) {
   } = countryDetails;
 
   if (!countryDetails) {
-    return <div>Country not found.</div>;
+    return redirect("/404");
   }
 
   return (
