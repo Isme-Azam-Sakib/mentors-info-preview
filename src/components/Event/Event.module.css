@@ -32,21 +32,25 @@
 }
 
 .button {
-  background-color: rgba(19, 52, 66, 1);
+  background-color: rgb(255, 255, 255);
   /* Blue */
   border: 1px solid rgba(70, 174, 188, 1);
-  padding: 10px 20px;
+  padding: 10px;
   margin: 5px 10px 5px 5px;
   border-radius: 15px;
   cursor: pointer;
-  color: white;
+  color: black;
   white-space: nowrap;
+  font-size: 15px;
 }
 
 .button:hover {
-  background-color: transparent;
+  background-color: rgb(255, 202, 202);
 }
-
+.active {
+  background-color: rgb(218, 91, 91);
+  color: white;
+}
 .upcoming {
   position: absolute;
   top: 0px;

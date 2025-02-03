@@ -8,6 +8,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMapPin, faStopwatch } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/navigation";
+import Loader from "../Loader/loader";
 
 const sliderSettings = {
   infinite: true,
@@ -99,7 +100,9 @@ const Event = () => {
           Have A Look At <br />
           Our Events
         </h1>
-        <div className={styles.buttons}>
+        <div
+          className={`${styles.buttons} left-[0px] md:left-[-40px] absolute md:relative`}
+        >
           <button
             onClick={() => filterEvents("recent")}
             className={`${styles.button} fs_18 ${
@@ -128,7 +131,7 @@ const Event = () => {
       </div>
       <div className="ic_container">
         {loading ? (
-          <p>Loading events...</p>
+          <Loader />
         ) : error ? (
           <p className={styles.error}>{error}</p>
         ) : filteredEvents.length > 0 ? (

@@ -11,6 +11,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import styles from "./EventDetails.module.css";
 import { useRouter } from "next/navigation";
+import Loader from "../Loader/loader";
 
 const EventDetailsClient = ({ eventId }) => {
   const [event, setEvent] = useState(null);
@@ -99,7 +100,7 @@ const EventDetailsClient = ({ eventId }) => {
   const toggleDescription = () => setShowFullDescription(!showFullDescription);
 
   if (loading) {
-    return <p>Loading event details...</p>;
+    return <Loader />;
   }
 
   if (error) {
