@@ -8,7 +8,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMapPin, faStopwatch } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/navigation";
-import Loader from "../Loader/loader";
+import Loader from "@/components/Loader/Loader";
 
 const sliderSettings = {
   infinite: true,
