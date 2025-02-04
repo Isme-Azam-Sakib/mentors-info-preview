@@ -112,7 +112,7 @@ function Batch_Schedule() {
   return (
     <div className={styles.container}>
       {/* Filters */}
-      <div className={styles.filters}>
+      <div className={`${styles.filters} mt-10 mx-4`}>
         <div className={styles.selectContainer}>
           <FontAwesomeIcon icon={faBuildingColumns} className={styles.icon} />
           <select
@@ -156,7 +156,7 @@ function Batch_Schedule() {
           Batches not found for the selected location and course.
         </p>
       ) : results.length > 0 ? (
-        <table className={styles.result_table}>
+        <table className={`${styles.result_table} w-full`}>
           <thead>
             <tr>
               <th className="fs_16">
@@ -192,12 +192,18 @@ function Batch_Schedule() {
           <tbody>
             {results.map((result, index) => (
               <tr key={index}>
-                <td>
+                <td className="text-xs md:text-sm lg:text-lg">
                   <b>{result.batch_no}</b>
                 </td>
-                <td>{result.batch_timing}</td>
-                <td>{result.batch_day}</td>
-                <td>{result.start_date}</td>
+                <td className="text-xs md:text-sm lg:text-lg">
+                  {result.batch_timing}
+                </td>
+                <td className="text-xs md:text-sm lg:text-lg">
+                  {result.batch_day}
+                </td>
+                <td className="text-xs md:text-sm lg:text-lg">
+                  {result.start_date}
+                </td>
               </tr>
             ))}
           </tbody>

@@ -57,7 +57,6 @@
   width: 350px;
   /* Adjust the width to force the text to break into two lines */
   white-space: normal;
-
 }
 
 .btns {
@@ -110,25 +109,22 @@
 }
 
 .btn4 {
-  left:29.4%;
+  left: 29.4%;
   background-color: rgb(48, 34, 8);
   border: 1px solid rgb(156, 93, 12);
- 
-  /* Blue */
 
+  /* Blue */
 }
 
 .btn5 {
   left: 37.3%;
   background-color: rgba(40, 13, 13, 1);
   border: 1px solid rgba(126, 39, 39, 1);
-
 }
 .btn6 {
   left: 47.8%;
   background-color: rgba(40, 13, 26, 1);
   border: 1px solid rgba(126, 39, 80, 1);
-
 }
 .btn1Scrolled {
   top: 180px;
@@ -191,9 +187,9 @@
   opacity: 0; /* Optionally fade out */
 }
 .batchcontainer {
-  width:90%;
-  margin: auto;
-  padding: 50px  20px;
+  width: 100%;
+  /* margin: auto; */
+  /* padding: 50px 20px; */
   text-align: center;
 }
 
@@ -222,8 +218,6 @@
   width: 100%;
 }
 
-
-
 .selectContainer select:focus {
   border-color: #a52a2a;
   box-shadow: 0 0 5px rgba(165, 42, 42, 0.5);
@@ -251,7 +245,7 @@
 }
 
 .result_table {
-  width: 100%;
+  /* width: 100%; */
   border-collapse: separate;
   border-spacing: 0 10px; /* Adds space between rows */
   overflow: hidden;
@@ -281,7 +275,7 @@
 .result_table tr:nth-child(odd) {
   background-color: #fffbfb;
 }
-.tableIcon{
+.tableIcon {
   margin-right: 10px;
 }
 @media only screen and (max-width: 1399px) {
@@ -302,98 +296,89 @@
   }
   .btn6 {
     left: 56%;
-  }.btn1Scrolled {
-  top: 180px;
-  left: 60px;
-}
+  }
+  .btn1Scrolled {
+    top: 180px;
+    left: 60px;
+  }
 
-.btn2Scrolled {
-  top: 240px;
-  left: 60px;
-}
+  .btn2Scrolled {
+    top: 240px;
+    left: 60px;
+  }
 
-.btn3Scrolled {
-  top: 300px;
-  left: 60px;
-}
+  .btn3Scrolled {
+    top: 300px;
+    left: 60px;
+  }
 
-.btn4Scrolled {
-  top: 360px;
-  left: 60px;
-}
+  .btn4Scrolled {
+    top: 360px;
+    left: 60px;
+  }
 
-.btn5Scrolled {
-  top: 420px;
-  left: 60px;
-}
-.btn6Scrolled {
-  top: 480px;
-  left: 60px;
-}
-.btnContainerH3Scrolled {
-  width: 230px;
-}
+  .btn5Scrolled {
+    top: 420px;
+    left: 60px;
+  }
+  .btn6Scrolled {
+    top: 480px;
+    left: 60px;
+  }
+  .btnContainerH3Scrolled {
+    width: 230px;
+  }
 }
 @media only screen and (max-width: 5120px) {
   .wrapper {
     height: 32.3vh;
- 
   }
-  
 }
 @media only screen and (max-width: 3073px) {
   .wrapper {
     height: 52.3vh;
- 
   }
-  
 }
 @media only screen and (max-width: 2304px) {
   .wrapper {
     height: 62.3vh;
- 
   }
 }
 @media only screen and (max-width: 1920px) {
   .wrapper {
     height: 72.3vh;
- 
   }
 }
 @media only screen and (max-width: 1697px) {
   .wrapper {
-    height:92.3vh;
- 
+    height: 92.3vh;
   }
 }
-@media only screen and (max-width:1537){
+@media only screen and (max-width: 1537) {
   .sidebar {
-    
     top: 0;
     left: 0;
     width: 30%;
   }
-  
+
   .slider_Container {
     top: 0;
-    left: 26%; 
+    left: 26%;
   }
   .wrapper {
-    height:92.3vh;
- 
+    height: 92.3vh;
   }
 }
-@media only screen and (max-width:1399){
+@media only screen and (max-width: 1399) {
   .wrapper {
-    height:102.3vh;
- 
+    height: 102.3vh;
   }
 }
 @media only screen and (max-width: 1199px) {
-
-  .btnContainer,.btnContainerScrolled {
+  .btnContainer,
+  .btnContainerScrolled {
     display: flex;
-    height: 110px; 
+    height: 110px;
     align-items: center;
     padding-left: 5%; /* Add some padding for spacing */
     width: 100%;
@@ -407,17 +392,17 @@
     z-index: 1;
   }
 
- .btnContainerH3, .btnContainerH3Scrolled {
+  .btnContainerH3,
+  .btnContainerH3Scrolled {
     font-size: 25px;
     width: 100%;
     position: absolute;
     top: 15px;
     left: 5%;
-    transition: none; 
+    transition: none;
     text-align: left;
   }
 
- 
   /* .btn1,
   .btn2,
   .btn3,
@@ -448,12 +433,11 @@
   .btn5 {
     left: 37.5%;
   } */
-  
+
   .btns {
     display: flex; /* Use flexbox for button layout */
     gap: 10px; /* Space between buttons */
     margin-top: 7%;
-    
   }
 
   .btn1,
@@ -475,12 +459,11 @@
     transition: none; /* Remove transition */
   }
 
-
   .wrapper {
     height: 100.3vh; /* To enable scrolling */
   }
   .logoContainer {
-    height:0px;
+    height: 0px;
     width: 0%;
     background-color: #000000;
   }
@@ -489,7 +472,7 @@
   .btnContainer,
   .btnContainerScrolled {
     display: flex;
-     /* Enable horizontal scrolling */
+    /* Enable horizontal scrolling */
     height: 110px; /* Adjust height as needed */
     align-items: center;
     padding-left: 17px; /* Add some padding for spacing */
@@ -501,7 +484,6 @@
     margin-top: 5%;
     padding: 5% 0;
     overflow-x: auto;
-    
   }
 
   .btn1,
@@ -513,7 +495,7 @@
     position: relative; /* Remove absolute positioning */
     top: auto; /* Reset top value */
     left: auto; /* Reset left value */
-    padding: 10px 15px;
+    padding: 5px 15px;
     flex-shrink: 0; /* Prevent buttons from shrinking */
     font-size: 13px;
   }
@@ -523,15 +505,15 @@
     font-size: 18px;
   }
 
-  .btnContainer,.btnContainerScrolled {
+  .btnContainer,
+  .btnContainerScrolled {
     height: 130px;
- 
   }
   .btnContainerH3 {
-    top:7px;
+    top: 7px;
     font-size: 23px;
   }
-  
+
   .btn1,
   .btn2,
   .btn3,
@@ -542,12 +524,10 @@
   }
   .wrapper {
     height: 122.3vh;
-   
   }
-  
+
   .container {
     height: 100%;
-  
   }
   /* .btn2 {
     left: 13.5%;
@@ -568,31 +548,30 @@
     display: flex; /* Use flexbox for button layout */
     gap: 10px; /* Space between buttons */
     margin-top: 5%;
-    
   }
 }
 @media only screen and (max-width: 767px) {
-  
   .selectContainer select {
-        padding: 8px 15px 
-    }
-    
-    .tableIcon, .icon{
-        display: none;
-    }
-    
-    .result_table th,
-.result_table td {
-    padding: 9px 6px;
-}
-  .btns {
-    margin-top: 13%; 
-     padding-bottom: 5%;
-    overflow-x: auto;
-    
+    padding: 8px 15px;
   }
- 
-  .btnContainer,.btnContainerScrolled {
+
+  .tableIcon,
+  .icon {
+    display: none;
+  }
+
+  .result_table th,
+  .result_table td {
+    padding: 9px 6px;
+  }
+  .btns {
+    margin-top: 13%;
+    padding-bottom: 5%;
+    overflow-x: auto;
+  }
+
+  .btnContainer,
+  .btnContainerScrolled {
     height: 110px;
     width: 90%;
     /* overflow-x: auto;  */
@@ -612,12 +591,9 @@
   .btn5 {
     left: 54.7%;
   } */
-  
-  
- 
+
   .wrapper {
     height: 122.3vh;
-   
   }
   .btn1,
   .btn2,
@@ -627,8 +603,8 @@
   .btn6 {
     font-size: 14px;
   }
-  
-}@media only screen and (max-width: 575px) {
+}
+@media only screen and (max-width: 575px) {
   .btns {
     margin-top: 10%;
   }
@@ -686,13 +662,9 @@
   .btns {
     margin-top: 25%;
   }
-  
 }
 @media only screen and (max-width: 350px) {
   .btns {
-    
     margin-top: 25%;
-  
-    
   }
 }

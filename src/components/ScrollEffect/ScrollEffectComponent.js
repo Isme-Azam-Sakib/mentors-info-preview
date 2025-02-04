@@ -250,9 +250,9 @@ const ScrollEffectComponent = () => {
             }
           >
             {selectedButton === "Batch Schedule" ? (
-              <div className={styles.batchcontainer}>
+              <div className={`${styles.batchcontainer} w-full mt-10`}>
                 <h1 className="fs_24 mb_10 txt_center">Batch Schedule</h1>
-                <div className={styles.filters}>
+                <div className={`${styles.filters} mx-4`}>
                   <div className={styles.selectContainer}>
                     <FontAwesomeIcon
                       icon={faBuildingColumns}
@@ -307,7 +307,7 @@ const ScrollEffectComponent = () => {
                     No batches found for the selected location and course.
                   </p>
                 ) : results.length > 0 ? (
-                  <table className={styles.result_table}>
+                  <table className={`${styles.result_table} w-full`}>
                     <thead>
                       <tr>
                         <th className="fs_16">

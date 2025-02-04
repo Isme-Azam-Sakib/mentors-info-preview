@@ -56,7 +56,7 @@ const locations = [
     address: "7 Folder Street (Wari Abed High School Building) Wari, Dhaka",
     cell: "01713243404",
     url: "https://maps.app.goo.gl/x6YRvPybUj7f7t1S6",
-    image: "/images/location.png",
+    image: "/images/location7.png",
   },
   {
     name: "Other Branches",

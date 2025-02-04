@@ -96,12 +96,12 @@ const Event = () => {
   return (
     <div className={styles.container}>
       <div className={styles.sidebar}>
-        <h1 className="text-xl my-2">
+        <h1 className="text-sm md:text-xl my-2">
           Have A Look At <br />
           Our Events
         </h1>
         <div
-          className={`${styles.buttons} left-[0px] md:left-[-40px] absolute md:relative`}
+          className={`${styles.buttons} left-[0px] md:left-[-40px] relative`}
         >
           <button
             onClick={() => filterEvents("recent")}
