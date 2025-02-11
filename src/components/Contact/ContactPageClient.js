@@ -193,10 +193,10 @@ const ContactPageClient = () => {
       is_main: 0,
       id: 2,
       title: "Australia",
-      address: "28 Patricia Loop, Keysborough, VIC 3173",
+      address: "25 Soho Court, Keysborough VIC 3173, Melbourne, Australia",
       phone: ["01713243420"],
       email: "info@mentors.com.bd",
-      url: "https://www.google.com/maps/place/28+Patricia+Lp,+Keysborough+VIC+3173,+Australia/@-38.0044002,145.1695505,17z/data=!3m1!4b1!4m6!3m5!1s0x6ad6130f8cb9e96d:0x3062e22d00fe9fc5!8m2!3d-38.0044045!4d145.1721254!16s%2Fg%2F11l76hdzqd?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
+      url: "https://maps.app.goo.gl/QmZ5N6uZfZd7zJG68",
     },
   ];
 
