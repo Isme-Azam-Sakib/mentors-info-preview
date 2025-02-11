@@ -2,7 +2,12 @@
 import React, { useState } from "react";
 import styles from "./Location.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPhoneAlt } from "@fortawesome/free-solid-svg-icons";
+import {
+  faBullhorn,
+  faEnvelope,
+  faPhoneAlt,
+} from "@fortawesome/free-solid-svg-icons";
+import { usePathname } from "next/navigation";
 
 const locations = [
   {
@@ -69,7 +74,7 @@ const locations = [
 
 const Location = ({ scrollToOtherLocation }) => {
   const [hoveredImage, setHoveredImage] = useState("/images/location.png"); // Default background image
-
+  const currentPath = usePathname();
   const handleLocationClick = (url) => {
     if (url == "#") {
       scrollToOtherLocation();
@@ -118,16 +123,43 @@ const Location = ({ scrollToOtherLocation }) => {
                       className={styles.placeholder}
                     ></img>
                     <div className={styles.card_content}>
-                      <h3>{location.name}</h3>
-                      <p>{location.address}</p>
-                      {location.name != "Other Branches" && (
-                        <p>
-                          <FontAwesomeIcon
-                            icon={faPhoneAlt}
-                            className={styles.icon}
-                          />
-                          <strong> {location.cell}</strong>
-                        </p>
+                      <h3>{location?.name}</h3>
+                      <p>{location?.address}</p>
+                      {location?.name != "Other Branches" && (
+                        <>
+                          {currentPath == "/" ? (
+                            <>
+                              <p>
+                                <FontAwesomeIcon
+                                  icon={faBullhorn}
+                                  // className={styles.icon}
+                                />
+                                <span className="ml-2 font-bold">
+                                  09610883388
+                                </span>
+                              </p>
+                              <p>
+                                <FontAwesomeIcon
+                                  icon={faEnvelope}
+                                  // className={styles.icon}
+                                />
+                                <span className="ml-2 font-bold">
+                                  info@mentors.com.bd
+                                </span>
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <p>
+                                <FontAwesomeIcon
+                                  icon={faPhoneAlt}
+                                  className={styles.icon}
+                                />
+                                <strong> {location?.cell}</strong>
+                              </p>
+                            </>
+                          )}
+                        </>
                       )}
                     </div>
                   </div>
