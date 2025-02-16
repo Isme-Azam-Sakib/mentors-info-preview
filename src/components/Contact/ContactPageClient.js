@@ -115,19 +115,19 @@ const ContactPageClient = () => {
     },
   ];
   const location_outside_dhaka = [
+    // {
+    //   is_main: 0,
+    //   id: 1,
+    //   title: "Sylhet",
+    //   address: "Alhamra (6th Floor), Zindabazar, Sylhet.",
+    //   educationNumbers: ["01713243426"],
+    //   studyAbroadNumbers: [],
+    //   email: "info@mentors.com.bd",
+    //   url: "https://www.google.com/maps/place/Mentors+Sylhet/@24.8973212,91.8654648,17z/data=!3m2!4b1!5s0x3750552a724e8e31:0xff9c237d128139e2!4m6!3m5!1s0x3750552bc9ae9563:0xcffd4a86f801b49a!8m2!3d24.8973164!4d91.8680397!16s%2Fg%2F1hc39h4dz?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
+    // },
     {
       is_main: 0,
       id: 1,
-      title: "Sylhet",
-      address: "Alhamra (6th Floor), Zindabazar, Sylhet.",
-      educationNumbers: ["01713243426"],
-      studyAbroadNumbers: [],
-      email: "info@mentors.com.bd",
-      url: "https://www.google.com/maps/place/Mentors+Sylhet/@24.8973212,91.8654648,17z/data=!3m2!4b1!5s0x3750552a724e8e31:0xff9c237d128139e2!4m6!3m5!1s0x3750552bc9ae9563:0xcffd4a86f801b49a!8m2!3d24.8973164!4d91.8680397!16s%2Fg%2F1hc39h4dz?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
-    },
-    {
-      is_main: 0,
-      id: 2,
       title: "Rajshahi",
       address: "Giyas Plaza (2nd Floor), Shaheb Bazar, Zero Point, Rajshahi.",
       educationNumbers: ["01713384394"],
@@ -137,7 +137,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 3,
+      id: 2,
       title: "Moulvibazar",
       address: "Court Road, Aptech Computer Education, Moulvibazar.",
       educationNumbers: ["01713384392"],
@@ -147,7 +147,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 4,
+      id: 3,
       title: "Rangpur",
       address:
         "Joy Tower, House# 02, Road# 01, Dhap Engineer Para Near RDRS Mor, Rangpur.",
@@ -158,7 +158,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 5,
+      id: 4,
       title: "Khulna",
       address:
         "Milton Tower, 64 KDA Avenue, 2nd Floor (Tetul Tola Mor), Khulna.",
@@ -169,7 +169,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 6,
+      id: 5,
       title: "Faridpur",
       address:
         "Ashik View 3rd Floor, In front of Rainbow School, Jhiltuli, Faridpur.",
