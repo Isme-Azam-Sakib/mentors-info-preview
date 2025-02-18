@@ -1,7 +1,5 @@
 # Mentors Information Site
 
-# Next.js Project with MySQL
-
 ## Project Overview
 
 This is a Next.js project using the App Router and MySQL as the database. The project runs on port `3000` and interacts directly with the database using SQL queries.
