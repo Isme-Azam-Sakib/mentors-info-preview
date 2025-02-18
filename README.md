@@ -73,3 +73,8 @@ For production deployment:
 1. Set up the `.env.production` file.
 2. Build the project using `npm run build`.
 3. Start the server with `npm run start`.
+
+## Project Owner
+
+**Name:** Mentors' Learning  
+**Website:** https://www.mentorslearning.com/
