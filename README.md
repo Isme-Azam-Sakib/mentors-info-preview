@@ -76,5 +76,5 @@ For production deployment:
 
 ## Project Owner
 
-**Name:** Mentors' Learning  
+**Mentors' Learning**  
 **Website:** https://www.mentorslearning.com/
