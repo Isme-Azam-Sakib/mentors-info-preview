@@ -4,7 +4,6 @@
   margin: 20px 0;
 }
 
-
 .heroSection {
   display: flex;
   flex-direction: row;
@@ -21,11 +20,11 @@
   display: flex;
   flex-direction: row;
   gap: 9%;
+  margin-top: 1rem;
 }
 
 .heroImage {
   flex: 1;
-
 }
 
 .heroImage img {
@@ -42,7 +41,6 @@
   color: var(--red);
   cursor: pointer;
 }
-
 
 .countdownContainer {
   text-align: center;
@@ -75,7 +73,6 @@
 }
 
 .eventSlide {
-
   padding: 10px;
 }
 
@@ -177,10 +174,9 @@
   .countdownMainContainer {
     width: 90%;
   }
-  .event{
+  .event {
     height: 400px;
   }
-
 }
 
 @media only screen and (max-width: 991px) {
@@ -202,21 +198,16 @@
 }
 
 @media only screen and (max-width: 767px) {
-
   .countdownMainContainer {
     text-align: center;
     flex-direction: column;
     width: 90%;
   }
-
-
 }
 
 @media only screen and (max-width: 575px) {
-
   .event {
     height: 400px;
-
   }
 
   .eventSlide {
@@ -228,11 +219,11 @@
     display: flex;
     flex-direction: column;
     gap: 2%;
+    margin-top: 1rem;
   }
 
   .eventDetails {
     align-items: center;
-
   }
 
   .heroImage img {

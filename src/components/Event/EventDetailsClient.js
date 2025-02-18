@@ -203,28 +203,28 @@ const EventDetailsClient = ({ eventId }) => {
           <div className={styles.heroText}>
             <h1 className="fs_26">{event.title}</h1>
             <div className={styles.heroDetails}>
-              <p className="fs_16">
+              <p className="fs_16 font-bold">
                 <FontAwesomeIcon
                   icon={faCalendarDays}
                   className={styles.icon}
                 />{" "}
                 {eventDate}
               </p>
-              <p className="fs_16">
+              <p className="fs_16 font-bold">
                 <FontAwesomeIcon icon={faClock} className={styles.icon} />{" "}
                 {eventTime}
               </p>
-              <p className="fs_16">
+              <p className="fs_16 font-bold">
                 <FontAwesomeIcon icon={faLocationDot} className={styles.icon} />{" "}
                 {event.venue}
               </p>
             </div>
             <p
-              className="fs_16"
+              className="fs_16 my-5"
               dangerouslySetInnerHTML={{
                 __html:
                   stripHtmlTags(event?.content).length > 50
-                    ? `${stripHtmlTags(event?.content).slice(0, 50)}...`
+                    ? `${stripHtmlTags(event?.content).slice(0, 5000)}...`
                     : stripHtmlTags(event?.content),
               }}
             ></p>
