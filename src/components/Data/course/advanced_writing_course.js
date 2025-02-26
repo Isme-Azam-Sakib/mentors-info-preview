@@ -1,5 +1,5 @@
 export const advanced_writing_course = {
-  bannerImage: '/images/breadcrumb_banner/4.jpg',
+  bannerImage: '/images/breadcrumb_banner/10.jpg',
   title: 'Enhance Your Writing Skills for Academic & Professional Success',
   description:
     'Are you looking to master advanced writing techniques for academic and professional success? The Advanced Writing Course (AWC) is designed to elevate your writing abilities, enabling you to write with precision, clarity, and confidence. Whether you are preparing for exams, writing professional documents, or enhancing your academic papers, this course will equip you with the skills needed to excel.',

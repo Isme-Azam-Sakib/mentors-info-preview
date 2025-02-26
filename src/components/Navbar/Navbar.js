@@ -124,6 +124,7 @@ export default function Navbar() {
   const educationItems = [
     { text: "IELTS", url: "/education/ielts" },
     { text: "Spoken English", url: "/education/spoken_english" },
+    { text: "Advanced Writing", url: "/education/advanced-writing-course" },
     { text: "Grammar & Writing", url: "/education/grammar_writing" },
     { text: "GED", url: "/education/ged" },
     { text: "IBA-BBA", url: "/education/iba_bba" },
