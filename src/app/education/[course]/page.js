@@ -34,7 +34,6 @@ export default async function CoursePage({ params }) {
   const { course } = resolvedParams;
 
   const courseDetails = coursePages[course] || null;
-  console.log('courseDetails', courseDetails)
   if (!courseDetails) {
     return <div>Course not found</div>;
   }
