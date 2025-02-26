@@ -81,7 +81,7 @@ function Batch_Schedule() {
 
     try {
       const response = await fetch(
-        `/api/batch-schedule?location=${encodeURIComponent(location)}&course=${encodeURIComponent(course)}`,
+        `/api/batch-schedule?location=${location}&course=${course}`,
         {
           method: "GET",
         }
@@ -131,19 +131,6 @@ function Batch_Schedule() {
           </select>
         </div>
 
-        {/* <div className={styles.selectContainer}>
-          <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
-          <select value={course} onChange={(e) => setCourse(e.target.value)}>
-            <option value="">Select Course</option>
-            {courses.length > 0 &&
-              courses.map((courseItem, index) => (
-                <option key={index} value={courseItem?.batch_course}>
-                  {trimCourseName(courseItem?.batch_course)}
-                </option>
-              ))}
-          </select>
-        </div> */}
-
         <div className={styles.selectContainer}>
           <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
           <select value={course} onChange={(e) => setCourse(e.target.value)}>
@@ -151,7 +138,7 @@ function Batch_Schedule() {
             {courses.length > 0 &&
               courses.map((courseItem, index) => (
                 <option key={index} value={courseItem?.batch_course}>
-                  {courseItem?.course_fullname}
+                  {trimCourseName(courseItem?.batch_course)}
                 </option>
               ))}
           </select>
