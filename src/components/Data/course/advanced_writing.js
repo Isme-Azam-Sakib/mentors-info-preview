@@ -42,23 +42,23 @@ export const advanced_writing = {
             }
           ]
         },
-        {
-          title: "Online",
-          modules:[
-            {
-              label: "Duration",
-              value: "6 weeks"
-            },
-            {
-              label: "Schedule",
-              value: "3 sessions per week, 2 hours per session"
-            },
-            {
-              label: "Total Lectures",
-              value: "14"
-            }
-          ]
-        },
+        // {
+        //   title: "Online",
+        //   modules:[
+        //     {
+        //       label: "Duration",
+        //       value: "6 weeks"
+        //     },
+        //     {
+        //       label: "Schedule",
+        //       value: "3 sessions per week, 2 hours per session"
+        //     },
+        //     {
+        //       label: "Total Lectures",
+        //       value: "14"
+        //     }
+        //   ]
+        // },
       ]
     },
     {
@@ -174,29 +174,6 @@ export const advanced_writing = {
           ]
         },
       ],
-      // benefits: {
-      //   academic: [
-      //     "Enhance clarity and coherence in essays, research papers, and reports.",
-      //     "Develop strong argumentation and critical thinking skills.",
-      //     "Improve grades and academic performance.",
-      //     "Master citation styles and avoid plagiarism.",
-      //     "Prepare effectively for standardized tests and entrance exams."
-      //   ],
-      //   professional: [
-      //     "Write clear, concise, and persuasive emails, reports, and proposals.",
-      //     "Improve business communication and professional credibility.",
-      //     "Strengthen your resume and cover letters for job applications.",
-      //     "Create impactful presentations and marketing content.",
-      //     "Increase chances of career advancement and leadership opportunities."
-      //   ],
-      //   personal_social: [
-      //     "Build confidence in expressing ideas effectively.",
-      //     "Enhance storytelling and creative writing skills.",
-      //     "Improve networking and collaboration through written communication.",
-      //     "Develop the ability to persuade and influence others.",
-      //     "Enhancing your writing skills can open doors to academic success, career growth, and personal development. Investing in advanced writing courses can help you master these essential skills and achieve your goals."
-      //   ]
-      // }
     },
     {
       position: 9,
