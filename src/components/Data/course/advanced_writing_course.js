@@ -2,7 +2,7 @@ export const advanced_writing_course = {
   bannerImage: '/images/breadcrumb_banner/10.jpg',
   title: 'Enhance Your Writing Skills for Academic & Professional Success',
   description:
-    'Are you looking to master advanced writing techniques for academic and professional success? The Advanced Writing Course (AWC) is designed to elevate your writing abilities, enabling you to write with precision, clarity, and confidence. Whether you are preparing for exams, writing professional documents, or enhancing your academic papers, this course will equip you with the skills needed to excel.',
+    'Are you looking to master advanced writing techniques for academic and professional success? The Advanced Writing Course (AWC) is designed to elevate your writing abilities and enable you to write with precision, clarity, and confidence. Whether you are preparing for exams, writing professional documents, or enhancing your academic papers, this course will equip you with the skills needed to excel.',
   image1: '/images/Tests/ielts main 1.png',
   module1title: 'Course Overview',
   module1des:
@@ -58,20 +58,20 @@ export const advanced_writing_course = {
       name: 'Offline/On campus ',
       module: {
         module1: {
-          name: 'Course Duration',
+          name: 'Duration',
           classes: '6 weeks',
         },
         module2: {
-          name: 'Lectures',
+          name: 'Total Lectures',
           classes: '14',
         },
         module4: {
-          name: 'Class Duration',
-          classes: '2 Hours (3 sessions per week)',
+          name: 'Schedule',
+          classes: '3 sessions per week',
         },
         module5: {
-          name: 'Class Duration',
-          classes: '2 hrs',
+          name: 'Duration',
+          classes: '2 hours per session',
         },
       },
     },
@@ -79,20 +79,20 @@ export const advanced_writing_course = {
       name: 'Online ',
       module: {
         module1: {
-          name: 'Course Duration',
+          name: 'Duration',
           classes: '6 weeks',
         },
         module2: {
-          name: 'Lectures',
+          name: 'Total Lectures',
           classes: '14',
         },
         module4: {
-          name: 'Class Duration',
-          classes: '2 Hours (3 sessions per week)',
+          name: 'Schedule',
+          classes: '3 sessions per week',
         },
         module5: {
-          name: 'Class Duration',
-          classes: '2 hrs',
+          name: 'Duration',
+          classes: '2 hours per session',
         },
       },
     },

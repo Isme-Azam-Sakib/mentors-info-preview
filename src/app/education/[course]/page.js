@@ -4,6 +4,7 @@ import { pte } from "@/components/Data/course/pte";
 import { kids_english } from "@/components/Data/course/kids_english";
 import { spoken_english } from "@/components/Data/course/spoken_english";
 import { advanced_writing_course } from "@/components/Data/course/advanced_writing_course";
+import { advanced_writing } from "@/components/Data/course/advanced_writing";
 import { digital_learning } from "@/components/Data/course/digital_learning";
 import { melt } from "@/components/Data/course/melt";
 import { ibaBba } from "@/components/Data/course/iba_bba";
@@ -11,12 +12,14 @@ import { ibaMba } from "@/components/Data/course/iba_mba";
 import { grammar_writing } from "@/components/Data/course/grammar_writing";
 import { sat } from "@/components/Data/course/sat";
 import GeneralCoursePageWrapper from "@/components/GeneralCoursePageWrapper";
+import AdvancedWriting from "@/components/PageComponent/AdvancedWriting";
 import { Suspense } from "react";
 
 const coursePages = {
   ielts: ielts,
   spoken_english: spoken_english,
-  "advanced-writing-course": advanced_writing_course,
+  // "advanced-writing-course": advanced_writing_course,
+  "advanced-writing-course": advanced_writing,
   grammar_writing: grammar_writing,
   ged: ged,
   pte: pte,
@@ -32,6 +35,7 @@ export default async function CoursePage({ params }) {
   // Ensure params is awaited before accessing properties
   const resolvedParams = await params;
   const { course } = resolvedParams;
+  console.log('course:', course)
 
   const courseDetails = coursePages[course] || null;
   
@@ -41,7 +45,12 @@ export default async function CoursePage({ params }) {
 
   return (
     <Suspense fallback={<p>Loading...</p>}>
-      <GeneralCoursePageWrapper courseDetails={courseDetails} />
+      {course == 'advanced-writing-course' ? (
+        <AdvancedWriting data={courseDetails} />
+      ):(
+        <GeneralCoursePageWrapper courseDetails={courseDetails} />
+      )}
+      {/* <GeneralCoursePageWrapper courseDetails={courseDetails} /> */}
     </Suspense>
   );
 }
