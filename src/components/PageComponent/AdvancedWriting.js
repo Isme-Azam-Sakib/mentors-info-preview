@@ -44,20 +44,6 @@ const AdvancedWriting = ({data }) => {
               <LeftImgRightContent section={section} />
             );
 
-          // case "why_choose_us":
-          //   return (
-          //     <div key={index} className="why-choose-us py-8">
-          //       <h2 className="text-2xl font-bold">{section.heading}</h2>
-          //       <img src={section.image} alt={section.heading} className="mx-auto mt-4" />
-          //       {section?.content.map((reason, idx) => (
-          //         <div key={idx} className="border p-4 mt-4">
-          //           <h3 className="text-xl font-semibold">{reason.title}</h3>
-          //           <p>{reason.description}</p>
-          //         </div>
-          //       ))}
-          //     </div>
-          //   );
-
           case "why_improve_writing":
             return (
               <div key={index} className="why-improve-writing py-8">

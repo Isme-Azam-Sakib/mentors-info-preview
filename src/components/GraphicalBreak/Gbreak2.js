@@ -4,6 +4,7 @@ import styles from "./Gbreak2.module.css";
 import Link from "next/link";
 
 const Gbreak2 = () => {
+  
   const images = [
     "/images/GBreak_2_Images/1.png",
     "/images/GBreak_2_Images/2.png",

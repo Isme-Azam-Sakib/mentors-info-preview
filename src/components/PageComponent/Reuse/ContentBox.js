@@ -10,9 +10,9 @@ const ContentBox = ({ section }) => {
         {section?.topics.map((item, index) => (
           <p
             key={index}
-            className="bg-gray-50 rounded-lg p-8 flex items-center justify-center hover:bg-gray-100 transition-colors"
+            className="bg-gray-50 rounded-lg p-5 flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
-            <h2 className="text-xl text-red-600 font-medium text-center">{item}</h2>
+            <h4 className=" text-red-600 text-center">{item}</h4>
           </p>
         ))}
       </div>

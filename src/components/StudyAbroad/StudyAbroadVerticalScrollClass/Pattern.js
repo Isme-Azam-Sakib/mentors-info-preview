@@ -262,11 +262,17 @@ const Pattern = ({ generalInformation, partnerInstitutes, scholarships, scholars
 
                                         </div>
                                         <ul className={styles.scholarshipList}>
-                                            {scholarships.map((scholarship, index) => (
-                                                <li key={index} className="fs_16">
+                                        {Array.isArray(scholarships) && scholarships.length > 0 ? (
+                                              <ul>
+                                                {scholarships.map((scholarship, index) => (
+                                                  <li key={index} className="fs_16">
                                                     <strong>{scholarship.name}</strong> - {scholarship.description}
-                                                </li>
-                                            ))}
+                                                  </li>
+                                                ))}
+                                              </ul>
+                                            ) : (
+                                              <p>{scholarships || "No scholarships available"}</p>
+                                            )}
                                         </ul>
                                     </>
                                 ) : (
