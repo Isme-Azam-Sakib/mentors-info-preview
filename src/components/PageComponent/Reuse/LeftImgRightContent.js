@@ -16,12 +16,14 @@ const LeftImgRightContent = ({ section }) => {
   console.log("restContent:", restContent);
 
   return (
-    <>
-      <h2 class="fs_40 text-[#b51d21] mb-3">Why {`Mentors'`}</h2>
+    <div>
+      <div className={styles.padding_left_60}>
+        <h2 class="fs_40 text-[#b51d21] mb-3">Why {`Mentors'`}</h2>
 
-      <div className="mb-3">
-        {firstItem?.title && <h1 className="fs_26">{firstItem?.title}</h1>}
-        <p className="fs_16">{firstItem?.description}</p>
+        <div className="mb-3">
+          {firstItem?.title && <h1 className="fs_26">{firstItem?.title}</h1>}
+          <p className="fs_16">{firstItem?.description}</p>
+        </div>
       </div>
 
       <div className={styles.education_top}>
@@ -61,15 +63,17 @@ const LeftImgRightContent = ({ section }) => {
           )}
         </div>
       </div>
-      <div className={styles.ic_info_item_wrap}>
-        {restContent?.map((item, index) => (
-          <div key={index} className={`${styles.ic_info_item} mb-3`}>
-            {item?.title && <h1 className="fs_26">{item?.title}</h1>}
-            <p className="fs_16">{item?.description}</p>
-          </div>
-        ))}
+      <div className={styles.padding_left_60}>
+        <div className={styles.ic_info_item_wrap}>
+          {restContent?.map((item, index) => (
+            <div key={index} className={`${styles.ic_info_item} mb-3`}>
+              {item?.title && <h1 className="fs_26">{item?.title}</h1>}
+              <p className="fs_16">{item?.description}</p>
+            </div>
+          ))}
+        </div>
       </div>
-    </>
+    </div>
   );
 };
 
