@@ -40,16 +40,17 @@
   justify-content: center; /* Center items in case they don't fill the row */
   padding: 20px 20px 20px 0px;
 }
-/* .ic_why_enroll_image {
+.ic_why_enroll_image {
   height: 100%;
-} */
+  object-fit: cover;
+}
 
 .ic_info_item_wrap {
   display: flex;
   flex-wrap: wrap;
 }
 .ic_info_item {
-  width: 100%;
+  width: calc(50% - 8px);
 }
 @media only screen and (max-width: 1399px) {
   .right img {
@@ -94,6 +95,9 @@
     width: 90%;
     flex-direction: column;
     gap: 2%;
+  }
+  .ic_info_item {
+    width: calc(100% - 8px);
   }
 }
 @media only screen and (max-width: 575.98px) {
