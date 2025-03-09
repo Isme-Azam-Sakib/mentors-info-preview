@@ -30,7 +30,7 @@ export const advanced_writing = {
           modules:[
             {
               label: "Duration",
-              value: "6 weeks"
+              value: "5 weeks"
             },
             {
               label: "Schedule",
