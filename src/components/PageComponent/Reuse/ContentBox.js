@@ -3,7 +3,7 @@ import styles from "./EducationHeroSection.module.css";
 
 const ContentBox = ({ section }) => {
   return (
-    <div className=" py-8">
+    <div className={styles.padding_left_60}>
       <h1 className="text-4xl font-medium text-red-600 mb-8">
         {section?.heading}
       </h1>
