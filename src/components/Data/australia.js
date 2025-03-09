@@ -2,7 +2,7 @@ export const australiaDetails = {
     title: "Study in the Australia",
     bannerImage: "/images/breadcrumb_banner/Flags/australia-01.png",
     heroTitle: "Australia at a Glance",
-    heroDescription: "The Australian Education System has a Strong International Reputation. Qualifications Globally Recognised. Australia is one of the best places to live, English Widely Spoken, safe, friendly and harmonious country. Australia has approx 40 govt. Universities & many government-funded & Private Institutes providing Vocational, Undergraduate, Post Graduate Program.",
+    heroDescription: "The Australian Education System has a Strong International Reputation. Qualifications Globally Recognised. Australia is one of the best places to live, English Widely Spoken, safe, friendly and harmonious country. Australia is home to 42 universities, with 37 public Australian, three private Australian and two private international universities & many government-funded & Private Institutes providing Vocational, Undergraduate, Post Graduate Program.",
     heroTitle_image: "/images/country/water-dwelling.jpg",
     visaProcessing: {
         image: "/images/herosection/ielts 1.png",
@@ -42,14 +42,14 @@ export const australiaDetails = {
         list: [
             "Capital City: Canberra",
             "US States: There are many large cities in the Australia. Two of them are, Sydney & Melbourne",
-            "Population: 22, 692, 191 (BD-162, 221, 000)",
+            "Population: 27,204,809 (BD-173,562,364)",
             "Official Languages: English",
-            "Currency: Australian Dollar (AUD 1 = BDT 60.00)"
+            "Currency: Australian Dollar (AUD 1 = BDT 78)"
         ],
         list2: [
-            "Average Range: AU$20k to $35k ( Scholarship available) for undergraduate program and AU$22k to $35k( Scholarship available) for post graduate program",
+            "Average Range: 10% to 100% scholarship available based on academic result, extra-curricular activities and so on",
             "Course Duration: 3 Years(Science, Commerce, Liberal Arts,Law), 6-8 years(Medicine), 4 years(Engineering) for undergraduate program and 2 Years(Science, Commerce, Liberal Arts,Law) for post graduate program.",
-            "Part Time Job Option: 40 hrs per fortnight(During Semester), fulltime(During Vacation)",
+            "Part Time Job Option: 44 hrs per fortnight(During Semester), fulltime(During Vacation)",
             "Post Duty Work: 2 Years to 4 Years",
         ],
         list3: [
@@ -60,9 +60,9 @@ export const australiaDetails = {
         table: {
             headers: ["Admission Intake", "Undergraduate", "Post Graduate"],
             rows: [
-                ["Semester 1", "January to March", "February to March"],
-                ["Semester 2", "May to July", "June to July"],
-                ["Semester 3", "October to November", "October to November"]
+                ["Semester 1", "Feb/March", "Feb/Mar"],
+                ["Semester 2", "June/Jul", "July"],
+                ["Semester 3", "Oct/Nov", "Nov"]
             ]
         },
         subline: " At least four months prior to class start date"
@@ -102,7 +102,7 @@ export const australiaDetails = {
         },
         {
             name: "Southern Cross University",
-            location: "Queensland and NSW",
+            location: "Brisbane, QLD & Sydney, NSW & Melbourne, VIC & Perth, WA",
             image: "/images/southern_cross_university.png"
         },
         {
@@ -215,44 +215,60 @@ export const australiaDetails = {
     scholarships: [
         {
             name: "Deakin University Scholarship",
-            description: "Up to 25% scholarship on tuition fees for all undergraduate and postgraduate students."
+            description: "Up to 25% scholarship on tuition fees for all undergraduate and postgraduate students.Student may apply for 100% competitive scholarship"
         },
-        {
-            name: "Federation University Scholarship",
-            description: "Scholarship of $5000 per year for eligible students."
-        },
-        {
-            name: "Griffith University Scholarship",
-            description: "Scholarships covering 25% and 50% of tuition fees for deserving students."
-        },
+        // {
+        //     name: "Federation University Scholarship",
+        //     description: "Scholarship of $5000 per year for eligible students."
+        // },
+        // {
+        //     name: "Griffith University Scholarship",
+        //     description: "Scholarships covering 25% and 50% of tuition fees for deserving students."
+        // },
         {
             name: "La Trobe University Scholarship",
-            description: "15%-30% scholarship on tuition fees for undergraduate and postgraduate students."
+            description: "15%-25% scholarship on tuition fees for undergraduate and postgraduate students."
         },
         {
             name: "Macquarie University Scholarship",
             description: "$10,000 annually for all programs except Masters of Management ($5000)."
         },
-        {
-            name: "Monash University Engineering Scholarship",
-            description: "Engineering International Excellence Undergraduate Scholarship valued at $10,000 per year."
-        },
-        {
-            name: "Murdoch University Scholarship",
-            description: "International Welcome Scholarship up to $12,000 for eligible students."
-        },
-        {
-            name: "Swinburne University of Technology Scholarship",
-            description: "Up to 25% scholarship on tuition fees for undergraduate and postgraduate students."
-        },
-        {
-            name: "The University of Adelaide Scholarship",
-            description: "Up to 15% scholarship on tuition fees for undergraduate and postgraduate students."
-        },
+        // {
+        //     name: "Monash University Engineering Scholarship",
+        //     description: "Engineering International Excellence Undergraduate Scholarship valued at $10,000 per year."
+        // },
+        // {
+        //     name: "Murdoch University Scholarship",
+        //     description: "International Welcome Scholarship up to $12,000 for eligible students."
+        // },
+        // {
+        //     name: "Swinburne University of Technology Scholarship",
+        //     description: "Up to 25% scholarship on tuition fees for undergraduate and postgraduate students."
+        // },
+        // {
+        //     name: "The University of Adelaide Scholarship",
+        //     description: "Up to 15% scholarship on tuition fees for undergraduate and postgraduate students."
+        // },
         {
             name: "The University of Tasmania Scholarship",
             description: "Up to 25% scholarship on tuition fees for undergraduate and postgraduate students."
-        }
+        },
+        {
+            name: "University of Western Australia",
+            description: "AUD 3000 to AUD 12000 scholarship available on tuition fees for all undergraduate and postgraduate students."
+        },
+        {
+            name: "Curtin University",
+            description: "Up to 25% scholarship on tuition fees for undergraduate and postgraduate students."
+        },
+        {
+            name: "Charles Darwin University",
+            description: "30% scholarship on tuition fees for undergraduate and postgraduate students."
+        },
+        {
+            name: "University of New England",
+            description: "20% scholarship on tuition fees for undergraduate and postgraduate students"
+        },
     ],
     scholarshipIntroduction: `Mentors strive to achieve the best for students. Come with us and get access to excellent scholarship opportunities from top universities. Below is a list of scholarships offered by various universities for international students to support their academic journey.`,
 
