@@ -28,9 +28,6 @@ export default function Footer() {
                 <li>
                   <a href="/mission_statement">Mission Statement</a>
                 </li>
-                <li>
-                  <a href="/footer/feedback_form">Feedback</a>
-                </li>
               </ul>
             </div>
             <div className={styles.footerSection}>
@@ -183,6 +180,9 @@ export default function Footer() {
                 </li> */}
                 <li>
                   <a href="/contact">Site map</a>
+                </li>
+                <li>
+                  <a href="/footer/feedback_form">Feedback</a>
                 </li>
                 {/* <li>
                   <a href="https://mentors.com.bd/job-opportunities/">Career</a>

@@ -3,7 +3,7 @@ import React from "react";
 const MissionStatement = () => {
   return (
     <div>
-      <div className="my-5">
+      <div className="my-5 px-10 lg:px-0">
         <h1 className="text-xl font-semibold my-2">Mission Statement</h1>
         <p className="text-gray-700 text-justify">
           The main aim of Mentors&apos; Study Abroad is to offer the right
