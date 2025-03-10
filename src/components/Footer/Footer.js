@@ -26,6 +26,9 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
+                  <a href="/mission_statement">Mission Statement</a>
+                </li>
+                <li>
                   <a href="/footer/feedback_form">Feedback</a>
                 </li>
               </ul>
