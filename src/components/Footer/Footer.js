@@ -18,15 +18,15 @@ export default function Footer() {
                   <a href="/footer/privacy_policy">Privacy Policy</a>
                 </li>
                 <li>
-                  <a href="/footer/franchise">Franchise</a>
-                </li>
-                <li>
                   <a href="/footer/rules_and_regulations">
                     Rules and Regulation
                   </a>
                 </li>
                 <li>
-                  <a href="/footer/feedback_form">Feedback</a>
+                  <a href="/mission_statement">Mission Statement</a>
+                </li>
+                <li>
+                  <a href="/about_us">About Us</a>
                 </li>
               </ul>
             </div>
@@ -166,8 +166,10 @@ export default function Footer() {
                     Events
                   </a>
                 </li>
+                <li>
+                  <a href="/footer/franchise">Franchise</a>
+                </li>
                 {/* added break due to no content */}
-                <br />
                 <br />
                 {/* added break due to no content */}
                 <li>
@@ -180,6 +182,9 @@ export default function Footer() {
                 </li> */}
                 <li>
                   <a href="/contact">Site map</a>
+                </li>
+                <li>
+                  <a href="/footer/feedback_form">Feedback</a>
                 </li>
                 {/* <li>
                   <a href="https://mentors.com.bd/job-opportunities/">Career</a>
