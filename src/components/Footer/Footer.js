@@ -181,7 +181,7 @@ export default function Footer() {
                   <a href="https://mentors.com.bd/publications/">Publication</a>
                 </li> */}
                 <li>
-                  <a href="/contact">Site map</a>
+                  <a href="/contact">Contact Us</a>
                 </li>
                 <li>
                   <a href="/footer/feedback_form">Feedback</a>

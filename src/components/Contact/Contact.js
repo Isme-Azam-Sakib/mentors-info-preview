@@ -47,29 +47,34 @@ const Contact = ({
         <span className={styles.line_design}>{address}</span>
       </p>
       {currentPath == "/" ? (
-        <p className={styles.cardNumbers}>
-          <FontAwesomeIcon icon={faPhoneAlt} className={styles.icon} />
-          <strong>Hotline: </strong>
-          <span className={styles.line_design}>09610883388</span>
-        </p>
-      ) : (
         <>
-          {studyAbroadNumbers && (
-            <p className={styles.cardNumbers}>
-              <FontAwesomeIcon icon={faGraduationCap} className={styles.icon} />
-              <strong>Study Abroad: </strong>
-              <span className={styles.line_design}>
-                {studyAbroadNumbers.join(", ")}
-              </span>
-            </p>
-          )}
-
           {educationNumbers && (
             <p className={styles.cardNumbers}>
               <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
               <strong>Education: </strong>
               <span className={styles.line_design}>
                 {educationNumbers.join(", ")}
+              </span>
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          {educationNumbers && (
+            <p className={styles.cardNumbers}>
+              <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
+              <strong>Education: </strong>
+              <span className={styles.line_design}>
+                {educationNumbers.join(", ")}
+              </span>
+            </p>
+          )}
+          {studyAbroadNumbers && (
+            <p className={styles.cardNumbers}>
+              <FontAwesomeIcon icon={faGraduationCap} className={styles.icon} />
+              <strong>Study Abroad: </strong>
+              <span className={styles.line_design}>
+                {studyAbroadNumbers.join(", ")}
               </span>
             </p>
           )}

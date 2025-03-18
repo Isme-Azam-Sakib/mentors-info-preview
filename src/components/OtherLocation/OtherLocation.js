@@ -12,7 +12,7 @@ const OtherLocation = forwardRef((props, ref) => {
       title: "Chattogram",
       address:
         "Mannan Bhaban, 156 Nur Ahmed Road, Jubilee Road, Chattogram, Postal Code: 4000.",
-      educationNumbers: ["01713243432", "01688454545"],
+      educationNumbers: ["01713243432"],
       studyAbroadNumbers: ["01713206698"],
       email: "info@mentors.com.bd",
       url: "https://www.google.com/maps/place/Mentors'+Chittagong+Branch/@22.3419149,91.8250186,17z/data=!3m1!4b1!4m6!3m5!1s0x30acd8853265551d:0x4a9db1c8e0df5e2!8m2!3d22.34191!4d91.8275935!16s%2Fg%2F11dx9xgrwz?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
@@ -23,7 +23,7 @@ const OtherLocation = forwardRef((props, ref) => {
       title: "Khulna",
       address:
         "Milton Tower, 64 KDA Avenue, 2nd Floor (Tetul Tola Mor), Khulna.",
-      educationNumbers: ["01973892592"],
+      educationNumbers: ["01329640872"],
       studyAbroadNumbers: [],
       email: "info@mentors.com.bd",
       url: "https://www.google.com/maps/place/Mentors%E2%80%99+Khulna/@22.8184103,89.5035436,13z/data=!4m10!1m2!2m1!1sMentors+Khulna!3m6!1s0x39ff91eeabd8fdf9:0x60606211e044dab!8m2!3d22.8184103!4d89.5530678!15sCg5NZW50b3JzIEtodWxuYZIBEGVkdWNhdGlvbl9jZW50ZXLgAQA!16s%2Fg%2F11v5wln175?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
@@ -45,7 +45,7 @@ const OtherLocation = forwardRef((props, ref) => {
       title: "Faridpur",
       address:
         "Ashik View 3rd Floor, In front of Rainbow School, Jhiltuli, Faridpur.",
-      educationNumbers: ["01329640895", "01329640896"],
+      educationNumbers: ["01329640895"],
       studyAbroadNumbers: [],
       email: "info@mentors.com.bd",
       url: "https://www.google.com/maps/place/%E0%A6%8F%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BE%E0%A6%B0+%E0%A6%8F%E0%A6%95%E0%A6%BE%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A6%BF%E0%A6%95+%E0%A6%93+%E0%A6%8F%E0%A6%A1%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A6%A8+%E0%A6%95%E0%A7%87%E0%A7%9F%E0%A6%BE%E0%A6%B0/@23.6001991,89.8324271,17z/data=!4m10!1m2!2m1!1sAshik+View+,jhilatuli,+faridpur!3m6!1s0x39fe3b91bc29f579:0x6ae57c11fc3da35d!8m2!3d23.6001991!4d89.8368045!15sCh5Bc2hpayBWaWV3ICxqaGlsdHVsaSwgZmFyaWRwdXKSARZlZHVjYXRpb25hbF9jb25zdWx0YW504AEA!16s%2Fg%2F11v_4r_69s?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
