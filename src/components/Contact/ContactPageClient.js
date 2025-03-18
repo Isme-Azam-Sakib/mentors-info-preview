@@ -29,7 +29,7 @@ const ContactPageClient = () => {
       title: "Banani",
       address:
         "Taneem Square (1st Fl), 158/E Kamal Ataturk Avenue,Banani, Dhaka-1213.",
-      studyAbroadNumbers: ["01713243416", "01713243424"],
+      studyAbroadNumbers: ["01713243416"],
       educationNumbers: [
         "48811738",
         "01713243428",
@@ -93,12 +93,7 @@ const ContactPageClient = () => {
       title: "Wari",
       address: "7 Folder Street (Wari Abed High School Building) Wari, Dhaka",
       studyAbroadNumbers: ["01713243420"],
-      educationNumbers: [
-        "8933410-11",
-        "01713243438",
-        "01713243439",
-        "01713243404",
-      ],
+      educationNumbers: ["01713243404"],
       email: "info@mentors.com.bd",
       url: "https://maps.app.goo.gl/hhdxJ3ZXRm8fAYmV6",
     },
