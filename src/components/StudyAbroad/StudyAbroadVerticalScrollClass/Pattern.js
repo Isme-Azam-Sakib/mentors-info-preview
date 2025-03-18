@@ -255,17 +255,22 @@ const Pattern = ({
                       ))}
                     </ul>
                   </div>
-                  <h3 className="fs_30 mb_3">Step 2</h3>{" "}
-                  {/* Applying fs_30 class */}
-                  <div className={styles.step}>
-                    <ul>
-                      {visaProcessing.list1.map((item, index) => (
-                        <li key={index} className="fs_16">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {visaProcessing?.list1 && (
+                      <div>
+                        <h3 className="fs_30 mb_3">Step 2</h3>{" "}
+                        {/* Applying fs_30 class */}
+                        <div className={styles.step}>
+                          <ul>
+                            {visaProcessing.list1.map((item, index) => (
+                              <li key={index} className="fs_16">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                  )}
+
                   {visaProcessing.list2 && (
                     <div>
                       <h3 className="fs_30 mb_3">Step 3</h3>

@@ -7,33 +7,41 @@ export const australiaDetails = {
     visaProcessing: {
         image: "/images/herosection/ielts 1.png",
         title: "Visa Processing",
-        list: ["Submit financial documents to the university for verification.",
-            "After verification, the university will conduct a GTE (Genuine Temporary Entrant) interview.",
-            "Upon approval, the university issues a final offer letter.",
-            "Students can pay tuition fees and OSHC through bank transfer (only pay directly to the university's account).",
-            "Receive an eCOE (Electronic Confirmation of Enrolment) from the university.",
-        ],
-        list1: ["Apply for the Student Visa (subclass 500) online via the DHA portal.",
-            "Processing time: 4-12 weeks (may vary).",
-            "Requirements:For students under 18 years, evidence of welfare and consent arrangements,Visa fees: AUD 630 (payable via credit or debit card with the required limit).",
-            "Note: Ensure all financial documents and sponsor details are accurate and complete for smooth processing."]
+        list: ["After receiving eCoE, students need to share some updated documents like updated bank statements",
+            "Submit additional required documents: Police clearance certificate, Relation proof documents (e.g., birth certificate, national ID)",
+            "Apply for the Student Visa (subclass 500) online via the DHA portal",
+            "Pay visa fee AUD 1600",
+            "After submitting the visa application, students need to complete biometrics & medical tests from DHA-appointed centers",
+            "Processing time: 4-16 weeks (may vary)",
+            "For students under 18 years, evidence of welfare and consent arrangements is mandatory",
+            "Note: Ensure all financial documents and sponsor details are accurate and complete for smooth processing"
+        ]
+        // list1: ["Apply for the Student Visa (subclass 500) online via the DHA portal.",
+        //     "Processing time: 4-12 weeks (may vary).",
+        //     "Requirements:For students under 18 years, evidence of welfare and consent arrangements,Visa fees: AUD 630 (payable via credit or debit card with the required limit).",
+        //     "Note: Ensure all financial documents and sponsor details are accurate and complete for smooth processing."]
     },
     admission: {
         image: "/images/country/Layer1.png",
         title: "Admission",
-        list: ["Get free initial counselling, explore available options, and receive tips on choosing a suitable university/institution.",
-            "Submit the following documents:Certified copies of academic certificates, mark sheets, and professional certificates.IELTS/TOEFL/PTE result.CV, Statement of Purpose (SOP), and work experience certificates (if applicable).",
+        list: ["Get free initial counseling, explore available options, and receive tips on choosing a suitable university/institution.",
+            "Submit the following documents: Certified copies of academic certificates, mark sheets, and professional certificates. IELTS/TOEFL/PTE result. CV, Statement of Purpose (SOP), and work experience certificates (if applicable) & salary bank statement/pay slips of last 6 months.",
             "Copy of passport.",
             "Evidence of any education gap (if required).",
+            "Immigration history of the applicant."
         ],
         list1: ["Institutions may take 3 to 6 weeks to confirm admission.",
-            "Provide the sponsor's papers (any close relative can sponsor, but first-blood sponsors are preferred).",
-            "Receive the Offer Letter from the institution.",],
-        list2: ["Submit financial documents to support your application: Minimum funds to show: 1-year tuition fees + 1-year living costs + travel costs + full overseas student health cover (OSHC).",
-            "Sponsor documentation may vary based on the sponsor's relation and number of dependents.",
-            "Basic documents include:Bank certificate/statement,TIN certificate,Salary certificate, job certificate, or trade license, Property/revenue information, Affidavit of financial support.",
-            "Sources of funds depend on the individual case, such as:Job income, business ownership income, or house rent.Income from abroad, agriculture, or land valuation certificates.",
-            "Submit additional required documents: Police clearance certificate, Medical report,Relation proof documents (e.g., birth certificate, national ID)."],
+            "Receive the Offer Letter from the institution.",
+            "Provide the sponsor's papers (any close relative can sponsor, but first-blood sponsors are highly preferred). Moreover, it is a must to show minimum funds for 1-year tuition fees + 1-year living costs + travel costs.",
+            "Sponsor documentation may vary based on the sponsor's profession & income source.",
+            "Basic sponsor’s documents include: Bank certificate/statement, - Tax certificate & return copy, Salary certificate, job certificate, or trade license, Property/revenue information, and Affidavit of financial support.",
+            "Sources of funds depend on the individual case, such as Job income, business ownership income, or house rent. Income from abroad, agriculture, or land valuation certificates.",
+            "Submit financial documents to the university for GSR (Genuine Student Requirement) assessment.",
+            "In the GSR process, the university may conduct a GS interview.",
+            "Upon GSR approval, the university issues an unconditional offer letter"
+          ],
+        list2: ["After receiving an unconditional offer letter, students can pay tuition fees and OSHC (Overseas Student Health Cover) through bank transfer (only pay directly to the university's account).",
+            "Receive an eCOE (Electronic Confirmation of Enrolment) from the university and get ready for the visa application"],
     },
 
     generalInformation: {
@@ -122,7 +130,7 @@ export const australiaDetails = {
         },
         {
             name: "NAVITAS - Charles Sturt University Sydney",
-            location: "Sydney, NSW",
+            location: "Melbourne-Sydney, NSW & Melbourne, VIC",
             image: "/images/navitas_charles_sturt_university_sydney.png"
         },
         {

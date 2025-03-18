@@ -26,14 +26,43 @@ export const grammar_writing = {
           classes: "2 months (8 weeks)",
         },
         module2: {
+          name: "Mode of  teaching",
+          classes: "On-campus",
+        },
+        module3: {
           name: "Number of classes",
           classes: "22",
         },
-        module3: {
+        module4: {
           name: "Number of Exams",
           classes: "02",
         },
+        module5: {
+          name: "Class Duration",
+          classes: "2 Hours (3 days a week)",
+        },
+      },
+    },
+    p2: {
+      name: "Grammar and Writing FEATURES",
+      module: {
+        module1: {
+          name: "Course Duration",
+          classes: "2 months (8 weeks)",
+        },
+        module2: {
+          name: "Mode of  teaching",
+          classes: "Online",
+        },
+        module3: {
+          name: "Number of classes",
+          classes: "22",
+        },
         module4: {
+          name: "Number of Exams",
+          classes: "02",
+        },
+        module5: {
           name: "Class Duration",
           classes: "2 Hours (3 days a week)",
         },
@@ -63,8 +92,24 @@ export const grammar_writing = {
   },
   price: {
     type1: {
-      name: "Grammar & Writing Course",
+      // name: "Grammar & Writing Course",
+      name: "On Campus Pricing",
       money: "6,440",
+      is_popular: false,
+      list: [
+        "2 Months",
+        "3 Days/Week",
+        "20 Classes",
+        "2hr per class",
+        "2 review lectures",
+        "2 exams",
+        "Small class sizes for personalized attention",
+      ],
+    },
+    type2: {
+      // name: "Grammar & Writing Course",
+      name: "Online Pricing",
+      money: "3,800",
       is_popular: false,
       list: [
         "2 Months",
