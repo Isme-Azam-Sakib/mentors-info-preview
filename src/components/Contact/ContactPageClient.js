@@ -97,17 +97,6 @@ const ContactPageClient = () => {
       email: "info@mentors.com.bd",
       url: "https://maps.app.goo.gl/hhdxJ3ZXRm8fAYmV6",
     },
-    {
-      is_main: 1,
-      id: 8,
-      title: "Chattogram",
-      address:
-        "Mannan Bhaban, 156 Nur Ahmed Road, Jubilee Road, Chattogram, Postal Code: 4000.",
-      educationNumbers: ["01713243432"],
-      studyAbroadNumbers: ["01713206698"],
-      email: "info@mentors.com.bd",
-      url: "https://www.google.com/maps/place/Mentors'+Chittagong+Branch/@22.3419149,91.8250186,17z/data=!3m1!4b1!4m6!3m5!1s0x30acd8853265551d:0x4a9db1c8e0df5e2!8m2!3d22.34191!4d91.8275935!16s%2Fg%2F11dx9xgrwz?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
-    },
   ];
   const location_outside_dhaka = [
     // {
@@ -123,6 +112,17 @@ const ContactPageClient = () => {
     {
       is_main: 0,
       id: 1,
+      title: "Chattogram",
+      address:
+        "Mannan Bhaban, 156 Nur Ahmed Road, Jubilee Road, Chattogram, Postal Code: 4000.",
+      educationNumbers: ["01713243432"],
+      studyAbroadNumbers: ["01713206698"],
+      email: "info@mentors.com.bd",
+      url: "https://www.google.com/maps/place/Mentors'+Chittagong+Branch/@22.3419149,91.8250186,17z/data=!3m1!4b1!4m6!3m5!1s0x30acd8853265551d:0x4a9db1c8e0df5e2!8m2!3d22.34191!4d91.8275935!16s%2Fg%2F11dx9xgrwz?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D",
+    },
+    {
+      is_main: 0,
+      id: 2,
       title: "Rajshahi",
       address: "Giyas Plaza (2nd Floor), Shaheb Bazar, Zero Point, Rajshahi.",
       educationNumbers: ["01713384394"],
@@ -132,7 +132,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 2,
+      id: 3,
       title: "Moulvibazar",
       address: "Court Road, Aptech Computer Education, Moulvibazar.",
       educationNumbers: ["01713384392"],
@@ -142,7 +142,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 3,
+      id: 4,
       title: "Rangpur",
       address:
         "Joy Tower, House# 02, Road# 01, Dhap Engineer Para Near RDRS Mor, Rangpur.",
@@ -153,7 +153,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 4,
+      id: 5,
       title: "Khulna",
       address:
         "Milton Tower, 64 KDA Avenue, 2nd Floor (Tetul Tola Mor), Khulna.",
@@ -164,7 +164,7 @@ const ContactPageClient = () => {
     },
     {
       is_main: 0,
-      id: 5,
+      id: 6,
       title: "Faridpur",
       address:
         "Ashik View 3rd Floor, In front of Rainbow School, Jhiltuli, Faridpur.",
@@ -227,6 +227,7 @@ const ContactPageClient = () => {
                 educationNumbers={center.educationNumbers}
                 email={center.email}
                 url={center.url}
+                locationInsideDhaka={true}
               />
             ))}
           </div>
