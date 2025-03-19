@@ -1,4 +1,3 @@
-"use client";
 import styles from "./page.module.css";
 import HeroSection from "@/components/HeroSection/HeroSection";
 import GBreak1 from "@/components/GraphicalBreak/GBreak1";
@@ -8,12 +7,19 @@ import Location from "@/components/Location/Location";
 import Event from "@/components/Event/Event";
 import Meta from "@/components/Meta";
 import OtherLocation from "@/components/OtherLocation/OtherLocation";
-import BlogSlider from "@/components/Blog_slider/BlogSlider";
 import ScrollEffectComponent from "@/components/ScrollEffect/ScrollEffectComponent";
-import { useRef } from "react";
 
-export default function Home() {
-  const otherLocationRef = useRef(null);
+export default async function Home() {
+  //get location
+  const locationDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-active-branches`,
+    {
+      cache: "no-store",
+    }
+  );
+  const locationData = await locationDataRes.json();
+  console.log("Location Data: ", locationData);
+
   const slides = [
     {
       id: 1,
@@ -78,12 +84,8 @@ export default function Home() {
       </div>
       <Gbreak2 />
       <Testimony />
-      <Location
-        scrollToOtherLocation={() =>
-          otherLocationRef.current.scrollIntoView({ behavior: "smooth" })
-        }
-      />
-      <OtherLocation ref={otherLocationRef} />
+      <Location />
+      <OtherLocation />
     </main>
   );
 }

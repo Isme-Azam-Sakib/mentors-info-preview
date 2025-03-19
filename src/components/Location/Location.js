@@ -77,7 +77,8 @@ const Location = ({ scrollToOtherLocation }) => {
   const currentPath = usePathname();
   const handleLocationClick = (url) => {
     if (url == "#") {
-      scrollToOtherLocation();
+      // scrollToOtherLocation();
+      otherLocationRef.current.scrollIntoView({ behavior: "smooth" });
     }
     if (
       url != "#" &&

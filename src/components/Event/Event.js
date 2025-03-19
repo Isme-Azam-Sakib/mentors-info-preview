@@ -41,37 +41,13 @@ const sliderSettings = {
   ],
 };
 
-const Event = () => {
+const Event = ({ eventData }) => {
   const [allEvents, setAllEvents] = useState([]); // All events fetched from the API
   const [filteredEvents, setFilteredEvents] = useState([]); // Events displayed based on the active filter
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeFilter, setActiveFilter] = useState("all"); // Tracks the active filter
   const router = useRouter();
-
-  const fetchEvents = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const response = await fetch(`/api/getEvents`);
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setAllEvents(data.data);
-        setFilteredEvents(data.data); // Set initial events to display all
-      } else {
-        setError(data.message || "Failed to fetch events.");
-      }
-    } catch (err) {
-      setError("An error occurred while fetching events.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchEvents();
-  }, []);
 
   const filterEvents = (filter) => {
     setActiveFilter(filter);
@@ -92,6 +68,8 @@ const Event = () => {
   const handleLearnMore = (eventId) => {
     router.push(`/events/${eventId}`);
   };
+
+  console.log("Event Data: ", eventData);
 
   return (
     <div className={styles.container}>
@@ -130,80 +108,60 @@ const Event = () => {
         </div>
       </div>
       <div className="ic_container">
-        {loading ? (
+        <div className={styles.slider_Container}>
+          <Slider {...sliderSettings}>
+            {eventData?.map((event) => (
+              <div className={styles.slide} key={event.event_id || event.id}>
+                <div className={styles.grey_holder}>
+                  {event?.is_upcoming ? (
+                    <div className={styles.upcoming}>Upcoming</div>
+                  ) : null}
+                  {/* <Image
+                    className={styles.slide_Image}
+                    src={event?.image || event?.cover_image}
+                    width={60}
+                    height={60}
+                    layout="responsive"
+                    alt={`Slide Image`}
+                  /> */}
+                  {event?.image}
+                  <div className={styles.grey_content}>
+                    <h3 className="fs_18">{event.title}</h3>
+                    <p className="fs_16">
+                      <FontAwesomeIcon
+                        icon={faMapPin}
+                        className={styles.stars}
+                      />
+                      {event?.location}
+                    </p>
+                    <p className="fs_16">
+                      <FontAwesomeIcon
+                        icon={faStopwatch}
+                        className={styles.stars}
+                      />
+                      {event?.date}, {event?.time}
+                    </p>
+                    <button
+                      className={styles.learnMore}
+                      onClick={() => handleLearnMore(event.id)}
+                    >
+                      Learn More
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </Slider>
+        </div>
+        {/* {loading ? (
           <Loader />
         ) : error ? (
           <p className={styles.error}>{error}</p>
         ) : filteredEvents.length > 0 ? (
-          <div className={styles.slider_Container}>
-            <Slider {...sliderSettings}>
-              {filteredEvents.map((event) => (
-                <div className={styles.slide} key={event.event_id || event.id}>
-                  <div className={styles.grey_holder}>
-                    {event.is_upcoming ? (
-                      <div className={styles.upcoming}>Upcoming</div>
-                    ) : null}
-                    <Image
-                      className={styles.slide_Image}
-                      src={
-                        event?.cover_image != null &&
-                        event?.cover_image != "" &&
-                        event?.cover_image.startsWith("/")
-                          ? event?.cover_image || "/images/default.png"
-                          : "/images/default.png"
-                      }
-                      width={60}
-                      height={60}
-                      layout="responsive"
-                      alt={`Slide Image`}
-                    />
-                    <div className={styles.grey_content}>
-                      <h3 className="fs_18">{event.title}</h3>
-                      <p className="fs_16">
-                        <FontAwesomeIcon
-                          icon={faMapPin}
-                          className={styles.stars}
-                        />
-                        {event.venue}
-                      </p>
-                      <p className="fs_16">
-                        <FontAwesomeIcon
-                          icon={faStopwatch}
-                          className={styles.stars}
-                        />
-                        {new Date(event.event_date).toLocaleDateString(
-                          "en-GB",
-                          {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          }
-                        )}
-                        ,{" "}
-                        {new Date(event.event_date).toLocaleTimeString(
-                          "en-GB",
-                          {
-                            hour: "numeric",
-                            minute: "2-digit",
-                            hour12: true,
-                          }
-                        )}
-                      </p>
-                      <button
-                        className={styles.learnMore}
-                        onClick={() => handleLearnMore(event.id)}
-                      >
-                        Learn More
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </Slider>
-          </div>
+         
         ) : (
           <p>No events found.</p>
-        )}
+        )} */}
       </div>
     </div>
   );

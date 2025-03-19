@@ -1,10 +1,10 @@
 "use client";
-
 import React, { forwardRef } from "react";
 import Contact from "@/components/Contact/Contact";
 import styles from "@/app/contact/contact.module.css";
 
-const OtherLocation = forwardRef((props, ref) => {
+const OtherLocation = forwardRef((props) => {
+  // const otherLocationRef = useRef(null);
   const location_outside_dhaka = [
     {
       is_main: 0,
@@ -103,7 +103,7 @@ const OtherLocation = forwardRef((props, ref) => {
   ];
 
   return (
-    <div ref={ref}>
+    <div>
       <div className={styles.background}>
         <div className="bg-white mb-12">
           <h1 className="fs_40 text-center mt-20">Our Other Branches</h1>
