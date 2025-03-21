@@ -10,7 +10,6 @@ const page = async () => {
     }
   );
   const eventData = await eventDataRes.json();
-  console.log("Event Data: ", eventData);
 
   return (
     <div>

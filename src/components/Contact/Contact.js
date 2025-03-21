@@ -10,6 +10,7 @@ import {
   faGraduationCap,
   faPhone,
   faPhoneAlt,
+  faBullhorn,
 } from "@fortawesome/free-solid-svg-icons";
 
 const Contact = ({
@@ -20,9 +21,9 @@ const Contact = ({
   email,
   is_main,
   phone,
+  locationInsideDhaka,
 }) => {
   const currentPath = usePathname();
-
   // Apply the 'darkMode' class conditionally if the key is 0
   const cardClass =
     is_main == 0 ? `${styles.card} ${styles.darkMode}` : styles.card;
@@ -46,7 +47,8 @@ const Contact = ({
         <FontAwesomeIcon icon={faLocationDot} className={styles.icon} />
         <span className={styles.line_design}>{address}</span>
       </p>
-      {currentPath == "/" ? (
+
+      {locationInsideDhaka ? (
         <>
           {educationNumbers && (
             <p className={styles.cardNumbers}>

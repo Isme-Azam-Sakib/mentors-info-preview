@@ -73,8 +73,6 @@ const Event = ({ eventData }) => {
     router.push(`/events/${eventId}`);
   };
 
-  console.log("Event Data: ", allEvents);
-
   return (
     <div className={styles.container}>
       <div className={styles.sidebar}>

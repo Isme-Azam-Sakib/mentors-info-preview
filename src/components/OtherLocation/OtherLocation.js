@@ -6,8 +6,6 @@ import styles from "@/app/contact/contact.module.css";
 const OtherLocation = forwardRef(({ otherBranches, overseasBranches }) => {
   // const otherLocationRef = useRef(null);
 
-  console.log("otherBranches", otherBranches);
-
   return (
     <div>
       <div className={styles.background}>

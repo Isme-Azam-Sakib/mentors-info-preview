@@ -67,8 +67,6 @@ const Page = () => {
 
       const result = await response.json();
 
-      console.log("Form submission result:", result);
-
       if (response.ok && result.success) {
         toast.success("From Submitted Successfully!!", {
           autoClose: 2000,
@@ -112,9 +110,6 @@ const Page = () => {
       setIsSubmitting(""); // Reset the submission state
     }
   };
-
-  console.log("Form Data: ", formData);
-  console.log("Branches: ", branches);
 
   return (
     <div className={styles.formContainer}>

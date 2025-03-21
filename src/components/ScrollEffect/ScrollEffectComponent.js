@@ -117,7 +117,6 @@ const ScrollEffectComponent = () => {
           setCourses([]);
         }
       } catch (error) {
-        console.log(error);
         setCourses([]);
       }
     };
@@ -168,7 +167,6 @@ const ScrollEffectComponent = () => {
         setNotFound(true); // Handle as "Not Found"
       }
     } catch (error) {
-      console.log("Error fetching batch schedule:", error);
       setNotFound(true); // Handle as "Not Found"
     } finally {
       setLoading(false);

@@ -99,7 +99,7 @@ const FranchiseForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     // Handle form submission (e.g., send data to an API endpoint)
-    console.log(formData);
+
     try {
       const res = await fetch("/api/franchise", {
         method: "POST",
@@ -110,7 +110,6 @@ const FranchiseForm = () => {
       });
 
       const data = await res.json();
-      console.log(data);
 
       if (data.success) {
         toast.success("Application submitted successfully!");

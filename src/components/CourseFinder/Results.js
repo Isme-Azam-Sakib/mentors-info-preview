@@ -17,13 +17,11 @@ function ResultsComponent() {
     const program = urlParams.get("program")?.toLowerCase().trim();
     const category = urlParams.get("category")?.toLowerCase().trim();
 
-    console.log("Query Params:", { country, program, category }); // Debugging
-
     if (country && program && category) {
       const results = dynamicCourseFinder[country]?.[program]?.filter(
         (item) => item.category.toLowerCase() === category
       );
-      console.log("Filtered Results:", results); // Debugging
+
       setFilteredResults(results || []);
     }
   }, [router]); // Dependency on router

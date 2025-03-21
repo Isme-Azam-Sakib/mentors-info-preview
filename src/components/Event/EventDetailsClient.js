@@ -60,8 +60,6 @@ const EventDetailsClient = ({ eventId, eventData, upcomingEvents }) => {
     }
   }, [date]);
 
-  console.log("countdown", countdown);
-
   const toggleDescription = () => setShowFullDescription(!showFullDescription);
 
   // const truncatedDescription =

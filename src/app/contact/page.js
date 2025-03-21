@@ -11,8 +11,6 @@ export default async function Page() {
   );
   const locationData = await locationDataRes.json();
 
-  console.log("Location Data: ", locationData);
-
   const dhakaBranches = locationData?.data?.["Other"];
   const otherBranches = locationData?.data?.["Our Other Branches"];
   const overseasBranches = locationData?.data?.["Overseas Office"];

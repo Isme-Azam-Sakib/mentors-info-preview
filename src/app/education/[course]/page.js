@@ -35,19 +35,18 @@ export default async function CoursePage({ params }) {
   // Ensure params is awaited before accessing properties
   const resolvedParams = await params;
   const { course } = resolvedParams;
-  console.log('course:', course)
 
   const courseDetails = coursePages[course] || null;
-  
+
   if (!courseDetails) {
     return <div>Course not found</div>;
   }
 
   return (
     <Suspense fallback={<p>Loading...</p>}>
-      {course == 'advanced-writing-course' ? (
+      {course == "advanced-writing-course" ? (
         <AdvancedWriting data={courseDetails} />
-      ):(
+      ) : (
         <GeneralCoursePageWrapper courseDetails={courseDetails} />
       )}
       {/* <GeneralCoursePageWrapper courseDetails={courseDetails} /> */}

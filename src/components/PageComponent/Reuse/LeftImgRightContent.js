@@ -4,16 +4,9 @@ import styles from "./EducationHeroSection.module.css";
 const LeftImgRightContent = ({ section }) => {
   const { content, image } = section;
 
-  console.log("section:", section);
-
   const firstItem = content?.[0];
   const first3Content = content?.slice(1, 3);
   const restContent = content?.slice(3);
-
-  console.log("firstItem:", firstItem);
-
-  console.log("first3Content:", first3Content);
-  console.log("restContent:", restContent);
 
   return (
     <div>

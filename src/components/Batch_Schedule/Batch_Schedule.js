@@ -51,7 +51,6 @@ function Batch_Schedule() {
           setCourses([]);
         }
       } catch (error) {
-        console.log(error);
         setCourses([]);
       }
     };
@@ -102,7 +101,6 @@ function Batch_Schedule() {
         setNotFound(true); // Handle as "Not Found"
       }
     } catch (error) {
-      console.log("Error fetching batch schedule:", error);
       setNotFound(true); // Handle as "Not Found"
     } finally {
       setLoading(false);
