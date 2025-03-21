@@ -13,7 +13,7 @@ import styles from "./EventDetails.module.css";
 import { useRouter } from "next/navigation";
 import Loader from "@/components/Loader/Loader";
 
-const EventDetailsClient = ({ eventId }) => {
+const EventDetailsClient = ({ eventId, eventData, upcomingEvents }) => {
   const [event, setEvent] = useState(null);
   const [relatedEvents, setRelatedEvents] = useState([]);
   const [recentEvents, setRecentEvents] = useState([]);
@@ -26,58 +26,21 @@ const EventDetailsClient = ({ eventId }) => {
     router.push(`/events/${eventId}`);
   };
 
-  // Fetch event details and related events
-  useEffect(() => {
-    if (!eventId) {
-      setError("Event ID is missing.");
-      setLoading(false);
-      return;
-    }
-
-    const fetchEventDetails = async () => {
-      setLoading(true);
-      try {
-        const response = await fetch(`/api/getEventDetails?id=${eventId}`);
-        const data = await response.json();
-
-        if (response.ok && data.success) {
-          setEvent(data.event);
-          setRelatedEvents(data.relatedEvents || []);
-        } else {
-          setError(data.message || "Failed to fetch event details.");
-        }
-      } catch (err) {
-        setError("An error occurred while fetching event details.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchEventDetails();
-  }, [eventId]);
-
-  // Fetch recent events
-  useEffect(() => {
-    const fetchRecentEvents = async () => {
-      try {
-        const response = await fetch(`/api/getRecentEvents`);
-        const data = await response.json();
-
-        if (response.ok && data.success) {
-          setRecentEvents(data.data);
-        }
-      } catch (err) {
-        console.error("An error occurred while fetching recent events:", err);
-      }
-    };
-
-    fetchRecentEvents();
-  }, []);
+  const {
+    title,
+    description,
+    image,
+    location,
+    date,
+    time,
+    meta_description,
+    meta_title,
+  } = eventData?.data || {};
 
   // Countdown logic
   useEffect(() => {
-    if (event?.event_date) {
-      const targetDate = new Date(event.event_date);
+    if (date) {
+      const targetDate = new Date(date);
       const interval = setInterval(() => {
         const now = new Date();
         const difference = targetDate - now;
@@ -95,41 +58,31 @@ const EventDetailsClient = ({ eventId }) => {
       }, 1000);
       return () => clearInterval(interval);
     }
-  }, [event?.event_date]);
+  }, [date]);
+
+  console.log("countdown", countdown);
 
   const toggleDescription = () => setShowFullDescription(!showFullDescription);
 
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <p className={styles.error}>{error}</p>;
-  }
-
-  if (!event) {
-    return <p className={styles.error}>Event not found.</p>;
-  }
-
-  const truncatedDescription =
-    event.content.length > 350
-      ? `${event.content.substring(0, 350)}...`
-      : event.content;
-  const stripHtmlTags = (htmlString) => {
-    const div = document.createElement("div");
-    div.innerHTML = htmlString;
-    return div.textContent || div.innerText || "";
-  };
-  const eventDate = new Date(event.event_date).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-  const eventTime = new Date(event.event_date).toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  });
+  // const truncatedDescription =
+  //   event.content.length > 350
+  //     ? `${event.content.substring(0, 350)}...`
+  //     : event.content;
+  // const stripHtmlTags = (htmlString) => {
+  //   const div = document.createElement("div");
+  //   div.innerHTML = htmlString;
+  //   return div.textContent || div.innerText || "";
+  // };
+  // const eventDate = new Date(event.event_date).toLocaleDateString("en-US", {
+  //   year: "numeric",
+  //   month: "long",
+  //   day: "numeric",
+  // });
+  // const eventTime = new Date(event.event_date).toLocaleTimeString("en-US", {
+  //   hour: "2-digit",
+  //   minute: "2-digit",
+  //   hour12: true,
+  // });
 
   const sliderSettings = {
     infinite: false,
@@ -168,7 +121,7 @@ const EventDetailsClient = ({ eventId }) => {
         {countdown && (
           <div className={styles.countdownMainContainer}>
             <div className={styles.event_title}>
-              <h2 className="fs_26 cl_white">{event.title}</h2>
+              <h2 className="fs_26 cl_white">{title}</h2>
             </div>
             <div className={styles.countdownContainer}>
               <p>Event starts in:</p>
@@ -198,36 +151,28 @@ const EventDetailsClient = ({ eventId }) => {
         )}
         <div className={styles.heroSection}>
           <div className={styles.heroImage}>
-            <img src={event.cover_image} alt={event.title} />
+            <img src={image} alt={"details"} />
           </div>
           <div className={styles.heroText}>
-            <h1 className="fs_26">{event.title}</h1>
+            <h1 className="fs_26">{title || ""}</h1>
             <div className={styles.heroDetails}>
               <p className="fs_16 font-bold">
                 <FontAwesomeIcon
                   icon={faCalendarDays}
                   className={styles.icon}
                 />{" "}
-                {eventDate}
+                {date}
               </p>
               <p className="fs_16 font-bold">
                 <FontAwesomeIcon icon={faClock} className={styles.icon} />{" "}
-                {eventTime}
+                {time}
               </p>
               <p className="fs_16 font-bold">
                 <FontAwesomeIcon icon={faLocationDot} className={styles.icon} />{" "}
-                {event.venue}
+                {location}
               </p>
             </div>
-            <p
-              className="fs_16 my-5"
-              dangerouslySetInnerHTML={{
-                __html:
-                  stripHtmlTags(event?.content).length > 50
-                    ? `${stripHtmlTags(event?.content).slice(0, 5000)}...`
-                    : stripHtmlTags(event?.content),
-              }}
-            ></p>
+            <p className="fs_16 my-5">{description}</p>
           </div>
         </div>
 
@@ -235,11 +180,11 @@ const EventDetailsClient = ({ eventId }) => {
         <div className={styles.moreEvents}>
           <h2 className="fs_24">View Upcoming Events</h2>
           <Slider {...sliderSettings}>
-            {recentEvents.map((e) => (
+            {upcomingEvents?.map((e) => (
               <div key={e.id} className={styles.eventSlide}>
                 <div className={styles.event}>
                   <img
-                    src={e.cover_image}
+                    src={e.image}
                     alt={e.title}
                     className={styles.eventSlideImage}
                   />
@@ -250,19 +195,11 @@ const EventDetailsClient = ({ eventId }) => {
                         icon={faCalendarDays}
                         className={styles.icon}
                       />{" "}
-                      {new Date(e.event_date).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
+                      {e?.date}
                     </p>
                     <p className="fs_14">
                       <FontAwesomeIcon icon={faClock} className={styles.icon} />{" "}
-                      {new Date(e.event_date).toLocaleTimeString("en-US", {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        hour12: true,
-                      })}
+                      {e?.time}
                     </p>
                   </div>
                   <p className="fs_14">
@@ -270,7 +207,7 @@ const EventDetailsClient = ({ eventId }) => {
                       icon={faLocationDot}
                       className={styles.icon}
                     />{" "}
-                    {e.venue}
+                    {e?.location}
                   </p>
                   <button
                     className={styles.learnMore}

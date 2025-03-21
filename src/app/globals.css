@@ -30,6 +30,9 @@
   --grey9: #8f95b2;
   --grey10: #d8dae5;
 }
+body {
+  scroll-behavior: smooth;
+}
 .cl_red {
   color: var(--red) !important;
 }

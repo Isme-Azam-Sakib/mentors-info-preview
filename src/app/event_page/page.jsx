@@ -2,7 +2,7 @@ import React from "react";
 import Event from "@/components/Event/Event";
 
 const page = async () => {
-  //get location
+  //get event
   const eventDataRes = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/get-active-events`,
     {
@@ -14,7 +14,7 @@ const page = async () => {
 
   return (
     <div>
-      <Event eventData={eventData?.data?.data} />
+      <Event eventData={eventData?.data} />
     </div>
   );
 };

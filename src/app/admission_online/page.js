@@ -1,29 +1,51 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./admission.module.css";
 import { toast, ToastContainer } from "react-toastify";
 
 const Page = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [branches, setBranches] = useState([]);
   const [formData, setFormData] = useState({
     name: "",
     dob: "",
-    mobile: "",
     email: "",
-    emergencyContact: "",
-    emergencyMobile: "",
-    address: "",
-    lastStudyLevel: "",
+    phone: "",
+    emergency_contact: "",
+    emergency_phone: "",
+    contact_address: "",
+    qualification_level: "",
     institution: "",
     group: "",
-    cgpa: "",
-    passingYear: "",
-    branch: "",
-    course: "",
-    disability: "No",
-    agree: false,
+    grade: "",
+    year_of_passing: "",
+    branch_id: "",
+    interested_course: "",
+    disability: false,
+    is_agree: false,
   });
 
-  const [submittedData, setSubmittedData] = useState([]); // State for storing submitted data
+  const [submittedData, setSubmittedData] = useState(null); // State for storing submitted data
+
+  //get branch list from api
+
+  useEffect(() => {
+    const fetchBranches = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/get-active-branches`
+        );
+        const data = await response.json();
+        const dhakaBranches = data?.data?.["Other"];
+        setBranches(dhakaBranches);
+
+        // setBranches(data);
+      } catch (error) {
+        console.error("Error fetching branches:", error);
+      }
+    };
+    fetchBranches();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value, type, checked, files } = e.target;
@@ -36,19 +58,26 @@ const Page = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setIsSubmitting("true");
     try {
-      const response = await fetch("/api/admission_submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/online-admission`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            ...formData,
+            is_agree: formData.is_agree ? "true" : "false",
+          }),
+        }
+      );
 
       const result = await response.json();
 
       if (response.ok && result.success) {
+        setSubmittedData(result?.data);
         toast.success("From Submitted Successfully!!", {
           autoClose: 2000,
         });
@@ -56,27 +85,39 @@ const Page = () => {
         setFormData({
           name: "",
           dob: "",
-          mobile: "",
+          phone: "",
           email: "",
-          emergencyContact: "",
-          emergencyMobile: "",
-          address: "",
-          lastStudyLevel: "",
+          emergency_contact: "",
+          emergency_phone: "",
+          contact_address: "",
+          qualification_level: "",
           institution: "",
           group: "",
-          cgpa: "",
-          passingYear: "",
-          branch: "",
-          course: "",
-          disability: "No",
-          agree: false,
+          grade: "",
+          year_of_passing: "",
+          branch_id: "",
+          interested_course: "",
+          disability: false,
+          is_agree: false,
         });
       } else {
-        alert(result.message || "An error occurred while submitting the form.");
+        setIsSubmitting(false);
+        toast.warning(
+          result?.message || "Something went wrong. Please try again.",
+          {
+            autoClose: 2000,
+          }
+        );
       }
     } catch (error) {
-      console.error("Error submitting the form:", error);
-      alert("An error occurred. Please try again.");
+      toast.error(
+        "An error occurred while submitting the form. Please try again.",
+        {
+          autoClose: 2000,
+        }
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -110,9 +151,9 @@ const Page = () => {
         <input
           className={styles.input}
           type="tel"
-          name="mobile"
+          name="phone"
           required
-          value={formData.mobile}
+          value={formData.phone}
           onChange={handleChange}
         />
 
@@ -130,8 +171,8 @@ const Page = () => {
         <input
           className={styles.input}
           type="tel"
-          name="emergencyContact"
-          value={formData.emergencyContact}
+          name="emergency_contact"
+          value={formData.emergency_contact}
           onChange={handleChange}
         />
 
@@ -139,18 +180,18 @@ const Page = () => {
         <input
           className={styles.input}
           type="tel"
-          name="emergencyMobile"
-          value={formData.emergencyMobile}
+          name="emergency_phone"
+          value={formData.emergency_phone}
           onChange={handleChange}
         />
 
         <label className={styles.label}>Contact Address *</label>
         <textarea
           className={styles.textarea}
-          name="address"
+          name="contact_address"
           rows="3"
           required
-          value={formData.address}
+          value={formData.contact_address}
           onChange={handleChange}
         />
 
@@ -167,9 +208,9 @@ const Page = () => {
         <label className={styles.label}>Level *</label>
         <select
           className={styles.select}
-          name="lastStudyLevel"
+          name="qualification_level"
           required
-          value={formData.lastStudyLevel}
+          value={formData.qualification_level}
           onChange={handleChange}
         >
           <option value="">Select your last study level</option>
@@ -220,9 +261,9 @@ const Page = () => {
           className={styles.input}
           type="number"
           step="0.01"
-          name="cgpa"
+          name="grade"
           required
-          value={formData.cgpa}
+          value={formData.grade}
           onChange={handleChange}
         />
 
@@ -230,9 +271,9 @@ const Page = () => {
         <input
           className={styles.input}
           type="number"
-          name="passingYear"
+          name="year_of_passing"
           required
-          value={formData.passingYear}
+          value={formData.year_of_passing}
           onChange={handleChange}
         />
 
@@ -241,27 +282,25 @@ const Page = () => {
         <label className={styles.label}>Branch / Online *</label>
         <select
           className={styles.select}
-          name="branch"
+          name="branch_id"
           required
-          value={formData.branch}
+          value={formData.branch_id}
           onChange={handleChange}
         >
-          <option value="">Select Branch</option>
-          <option value="kalabagan">Kalabagan</option>
-          <option value="banani">Banani</option>
-          <option value="mouchak">Mouchak</option>
-          <option value="mirpur">Mirpur</option>
-          <option value="uttara 1">Uttara 1</option>
-          <option value="uttara 2">Uttara 2</option>
-          <option value="wari">Wari</option>
+          <option value="">Select Office</option>
+          {branches?.map((branch) => (
+            <option key={branch?.id} value={branch?.id}>
+              {branch?.name}
+            </option>
+          ))}
         </select>
 
         <label className={styles.label}>Interested Courses *</label>
         <select
           className={styles.select}
-          name="course"
+          name="interested_course"
           required
-          value={formData.course}
+          value={formData.interested_course}
           onChange={handleChange}
         >
           <option value="">Select Course</option>
@@ -285,8 +324,8 @@ const Page = () => {
             <input
               type="radio"
               name="disability"
-              value="Yes"
-              checked={formData.disability === "Yes"}
+              value={true}
+              checked={formData.disability === "true"}
               onChange={handleChange}
             />{" "}
             Yes
@@ -295,8 +334,8 @@ const Page = () => {
             <input
               type="radio"
               name="disability"
-              value="No"
-              checked={formData.disability === "No"}
+              value={false}
+              checked={formData.disability === "false"}
               onChange={handleChange}
             />{" "}
             No
@@ -306,9 +345,9 @@ const Page = () => {
         <div className={styles.checkboxContainer}>
           <input
             type="checkbox"
-            name="agree"
+            name="is_agree"
             required
-            checked={formData.agree}
+            checked={formData.is_agree}
             onChange={handleChange}
           />
           <label>
@@ -331,37 +370,41 @@ const Page = () => {
           </label>
         </div>
 
-        <button type="submit" className={styles.button}>
-          Submit
+        <button
+          type="submit"
+          className={styles.button}
+          disabled={isSubmitting === "true" ? true : false}
+        >
+          {isSubmitting ? "Submitting..." : "Submit"}
         </button>
       </form>
 
       {/* Display Submitted Data as a Table */}
-      {submittedData.length > 0 && (
+      {submittedData && (
         <div className={styles.tableContainer}>
-          <h2>Submitted Data</h2>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Mobile</th>
-                <th>Email</th>
-                <th>Course</th>
-                <th>Branch</th>
-              </tr>
-            </thead>
-            <tbody>
-              {submittedData.map((data, index) => (
-                <tr key={index}>
-                  <td>{data.name}</td>
-                  <td>{data.mobile}</td>
-                  <td>{data.email}</td>
-                  <td>{data.course}</td>
-                  <td>{data.branch}</td>
+          <h2 className="mb-4">Submitted Data</h2>
+          <div className={styles.table_responsive}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Email</th>
+                  <th>Course</th>
+                  <th>Branch</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{submittedData?.name}</td>
+                  <td>{submittedData?.phone}</td>
+                  <td>{submittedData?.email}</td>
+                  <td>{submittedData?.interested_course}</td>
+                  <td>{submittedData?.branch_name}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

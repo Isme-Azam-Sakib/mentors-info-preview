@@ -19,9 +19,6 @@ export async function GET(req) {
       );
     }
 
-    console.log("Location:", location);
-    console.log("Course (Partial Match):", course);
-
     const [rows] = await db.query(
       `SELECT batch_no, batch_timing, batch_day, start_date
        FROM batch 

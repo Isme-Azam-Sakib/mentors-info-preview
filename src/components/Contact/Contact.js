@@ -52,9 +52,7 @@ const Contact = ({
             <p className={styles.cardNumbers}>
               <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
               <strong>Education: </strong>
-              <span className={styles.line_design}>
-                {educationNumbers.join(", ")}
-              </span>
+              <span className={styles.line_design}>{educationNumbers}</span>
             </p>
           )}
         </>
@@ -64,18 +62,14 @@ const Contact = ({
             <p className={styles.cardNumbers}>
               <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
               <strong>Education: </strong>
-              <span className={styles.line_design}>
-                {educationNumbers.join(", ")}
-              </span>
+              <span className={styles.line_design}>{educationNumbers}</span>
             </p>
           )}
           {studyAbroadNumbers && (
             <p className={styles.cardNumbers}>
               <FontAwesomeIcon icon={faGraduationCap} className={styles.icon} />
               <strong>Study Abroad: </strong>
-              <span className={styles.line_design}>
-                {studyAbroadNumbers.join(", ")}
-              </span>
+              <span className={styles.line_design}>{studyAbroadNumbers}</span>
             </p>
           )}
 
@@ -83,7 +77,7 @@ const Contact = ({
             <p className={styles.cardNumbers}>
               <FontAwesomeIcon icon={faPhone} className={styles.icon} />
               <strong>Contact: </strong>
-              <span className={styles.line_design}>{phone.join(", ")}</span>
+              <span className={styles.line_design}>{phone}</span>
             </p>
           )}
         </>

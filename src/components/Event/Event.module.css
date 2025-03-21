@@ -112,6 +112,15 @@
   background-color: #000000;
   /* Darker blue */
 }
+.noEvent {
+  text-align: center;
+  color: #fff;
+  padding: 40px 0px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 @media only screen and (max-width: 5120px) {
   .sidebar {
     top: 0;
@@ -231,6 +240,9 @@
   }
   .sidebar {
     gap: 7%;
+  }
+  .noEvent {
+    min-height: auto;
   }
 }
 

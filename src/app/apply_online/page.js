@@ -1,29 +1,49 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./studyAbroadform.module.css";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const Page = () => {
   const [isSubmitting, setIsSubmitting] = useState("");
+  const [branches, setBranches] = useState([]);
   const [formData, setFormData] = useState({
     name: "",
     dob: "",
     email: "",
-    mobile: "",
-    office: "",
-    lastStudyLevel: "",
+    phone: "",
+    branch_id: "",
+    qualification_level: "",
     institution: "",
     group: "",
-    cgpa: "",
-    passingYear: "",
-    country: "",
-    instituteType: "",
-    month: "",
-    year: "",
-    subject: "",
+    grade: "",
+    year_of_passing: "",
+    preferred_country: "",
+    preferred_institute_type: "",
+    session_month: "",
+    session_year: "",
+    session_subject: "",
   });
 
+  //get branch list from api
+
+  useEffect(() => {
+    const fetchBranches = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/get-active-branches`
+        );
+        const data = await response.json();
+        const dhakaBranches = data?.data?.["Other"];
+        setBranches(dhakaBranches);
+
+        // setBranches(data);
+      } catch (error) {
+        console.error("Error fetching branches:", error);
+      }
+    };
+    fetchBranches();
+  }, []);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -34,15 +54,20 @@ const Page = () => {
     setIsSubmitting("true"); // Set the submission state to true
 
     try {
-      const response = await fetch("/api/apply", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json", // JSON-based submission
-        },
-        body: JSON.stringify(formData), // Convert form data to JSON
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/apply-online`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json", // JSON-based submission
+          },
+          body: JSON.stringify(formData), // Convert form data to JSON
+        }
+      );
 
       const result = await response.json();
+
+      console.log("Form submission result:", result);
 
       if (response.ok && result.success) {
         toast.success("From Submitted Successfully!!", {
@@ -54,23 +79,26 @@ const Page = () => {
           name: "",
           dob: "",
           email: "",
-          mobile: "",
-          office: "",
-          lastStudyLevel: "",
+          phone: "",
+          branch_id: "",
+          qualification_level: "",
           institution: "",
           group: "",
-          cgpa: "",
-          passingYear: "",
-          country: "",
-          instituteType: "",
-          month: "",
-          year: "",
-          subject: "",
+          grade: "",
+          year_of_passing: "",
+          preferred_country: "",
+          preferred_institute_type: "",
+          session_month: "",
+          session_year: "",
+          session_subject: "",
         });
       } else {
-        toast.warning("Something went wrong. Please try again.", {
-          autoClose: 2000,
-        });
+        toast.warning(
+          result?.message || "Something went wrong. Please try again.",
+          {
+            autoClose: 2000,
+          }
+        );
       }
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -84,6 +112,10 @@ const Page = () => {
       setIsSubmitting(""); // Reset the submission state
     }
   };
+
+  console.log("Form Data: ", formData);
+  console.log("Branches: ", branches);
+
   return (
     <div className={styles.formContainer}>
       <ToastContainer />
@@ -123,9 +155,9 @@ const Page = () => {
         <input
           className={styles.input}
           type="tel"
-          name="mobile"
+          name="phone"
           required
-          value={formData.mobile}
+          value={formData.phone}
           onChange={handleChange}
         />
 
@@ -134,19 +166,17 @@ const Page = () => {
         </label>
         <select
           className={styles.select}
-          name="office"
+          name="branch_id"
           required
-          value={formData.office}
+          value={formData.branch_id}
           onChange={handleChange}
         >
           <option value="">Select Office</option>
-          <option value="Banani">Banani</option>
-          <option value="Kalabagan">Kalabagan</option>
-          <option value="Mouchak">Mouchak</option>
-          <option value="Mirpur">Mirpur</option>
-          <option value="Uttara 1">Uttara 1</option>
-          <option value="Uttara 2">Uttara 2</option>
-          <option value="Wari">Wari</option>
+          {branches?.map((branch) => (
+            <option key={branch?.id} value={branch?.id}>
+              {branch?.name}
+            </option>
+          ))}
         </select>
 
         <h3>Qualification:</h3>
@@ -154,9 +184,9 @@ const Page = () => {
         <label className={styles.label}>Level *</label>
         <select
           className={styles.select}
-          name="lastStudyLevel"
+          name="qualification_level"
           required
-          value={formData.lastStudyLevel}
+          value={formData.qualification_level}
           onChange={handleChange}
         >
           <option value="">Select Last Educational Level</option>
@@ -194,9 +224,9 @@ const Page = () => {
           className={styles.input}
           type="number"
           step="0.01"
-          name="cgpa"
+          name="grade"
           required
-          value={formData.cgpa}
+          value={formData.grade}
           onChange={handleChange}
         />
 
@@ -204,17 +234,17 @@ const Page = () => {
         <input
           className={styles.input}
           type="number"
-          name="passingYear"
+          name="year_of_passing"
           required
-          value={formData.passingYear}
+          value={formData.year_of_passing}
           onChange={handleChange}
         />
 
         <label className={styles.label}>Preferred Country</label>
         <select
           className={styles.select}
-          name="country"
-          value={formData.country}
+          name="preferred_country"
+          value={formData.preferred_country}
           onChange={handleChange}
         >
           <option value="">Select Country</option>
@@ -234,9 +264,9 @@ const Page = () => {
         <label className={styles.label}>Institute Type *</label>
         <select
           className={styles.select}
-          name="instituteType"
+          name="preferred_institute_type"
           required
-          value={formData.instituteType}
+          value={formData.preferred_institute_type}
           onChange={handleChange}
         >
           <option value="">Select Institute Type</option>
@@ -249,9 +279,9 @@ const Page = () => {
         <label className={styles.label}>Month *</label>
         <select
           className={styles.select}
-          name="month"
+          name="session_month"
           required
-          value={formData.month}
+          value={formData.session_month}
           onChange={handleChange}
         >
           <option value="">Select Month</option>
@@ -273,9 +303,9 @@ const Page = () => {
         <input
           className={styles.input}
           type="number"
-          name="year"
+          name="session_year"
           required
-          value={formData.year}
+          value={formData.session_year}
           onChange={handleChange}
         />
 
@@ -283,9 +313,9 @@ const Page = () => {
         <input
           className={styles.input}
           type="text"
-          name="subject"
+          name="session_subject"
           required
-          value={formData.subject}
+          value={formData.session_subject}
           onChange={handleChange}
         />
 

@@ -8,6 +8,7 @@ import {
   faPhoneAlt,
 } from "@fortawesome/free-solid-svg-icons";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const locations = [
   {
@@ -72,12 +73,11 @@ const locations = [
   },
 ];
 
-const Location = ({ scrollToOtherLocation }) => {
+const Location = ({ dhakaBranches }) => {
   const [hoveredImage, setHoveredImage] = useState("/images/location.png"); // Default background image
   const currentPath = usePathname();
   const handleLocationClick = (url) => {
     if (url == "#") {
-      // scrollToOtherLocation();
       otherLocationRef.current.scrollIntoView({ behavior: "smooth" });
     }
     if (
@@ -111,12 +111,14 @@ const Location = ({ scrollToOtherLocation }) => {
                 Find Us <span className={styles.highlight}>Here</span>
               </h1>
               <div className={styles.cards}>
-                {locations.map((location, index) => (
+                {dhakaBranches?.map((location, index) => (
                   <div
                     key={index}
                     className={styles.card}
-                    onClick={() => handleLocationClick(location.url)}
-                    onMouseEnter={() => handleMouseEnter(location.image)}
+                    onClick={() => handleLocationClick(location?.map_url)}
+                    onMouseEnter={() =>
+                      handleMouseEnter(location?.map_image_url)
+                    }
                     onMouseLeave={handleMouseLeave}
                   >
                     <img
@@ -126,45 +128,56 @@ const Location = ({ scrollToOtherLocation }) => {
                     <div className={styles.card_content}>
                       <h3>{location?.name}</h3>
                       <p>{location?.address}</p>
-                      {location?.name != "Other Branches" && (
-                        <>
-                          {currentPath == "/" ? (
-                            <>
-                              <p>
-                                <FontAwesomeIcon
-                                  icon={faBullhorn}
-                                  // className={styles.icon}
-                                />
-                                <span className="ml-2 font-bold">
-                                  09610883388
-                                </span>
-                              </p>
-                              <p>
-                                <FontAwesomeIcon
-                                  icon={faEnvelope}
-                                  // className={styles.icon}
-                                />
-                                <span className="ml-2 font-bold">
-                                  info@mentors.com.bd
-                                </span>
-                              </p>
-                            </>
-                          ) : (
-                            <>
-                              <p>
-                                <FontAwesomeIcon
-                                  icon={faPhoneAlt}
-                                  className={styles.icon}
-                                />
-                                <strong> {location?.cell}</strong>
-                              </p>
-                            </>
-                          )}
-                        </>
-                      )}
+
+                      <>
+                        {currentPath == "/" ? (
+                          <>
+                            <p>
+                              <FontAwesomeIcon
+                                icon={faBullhorn}
+                                // className={styles.icon}
+                              />
+                              <span className="ml-2 font-bold">
+                                {location?.hotline}
+                              </span>
+                            </p>
+                            <p>
+                              <FontAwesomeIcon
+                                icon={faEnvelope}
+                                // className={styles.icon}
+                              />
+                              <span className="ml-2 font-bold">
+                                {location?.email}
+                              </span>
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p>
+                              <FontAwesomeIcon
+                                icon={faPhoneAlt}
+                                className={styles.icon}
+                              />
+                              <strong> {location?.hotline}</strong>
+                            </p>
+                          </>
+                        )}
+                      </>
                     </div>
                   </div>
                 ))}
+                <Link href="#other-branches">
+                  <div className={styles.card}>
+                    <img
+                      src="/images/placeholder.png"
+                      className={styles.placeholder}
+                    ></img>
+                    <div className={styles.card_content}>
+                      <h3>Others Branch</h3>
+                      <p>See our other branches...</p>
+                    </div>
+                  </div>
+                </Link>
               </div>
             </div>
           </div>

@@ -18,58 +18,19 @@ export default async function Home() {
     }
   );
   const locationData = await locationDataRes.json();
-  console.log("Location Data: ", locationData);
 
-  const slides = [
+  const dhakaBranches = locationData?.data?.["Other"];
+  const otherBranches = locationData?.data?.["Our Other Branches"];
+  const overseasBranches = locationData?.data?.["Overseas Office"];
+
+  //get event
+  const eventDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-active-events`,
     {
-      id: 1,
-      title: "Hello world!",
-      date: "Jan 10, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 2,
-      imageUrl: "/images/dummy_event/1.png",
-    },
-    {
-      id: 2,
-      title: "Donec egestas quam at mi sagittis",
-      date: "Mar 06, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Nullam sodales fermentum nulla, duis fringilla sem ornare sit amet.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 1,
-      imageUrl: "/images/dummy_event/2.jpg",
-    },
-    {
-      id: 3,
-      title: "Post Title Number Three",
-      date: "Apr 22, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Quisque arcu quam eu est rutrum faucibus. Cura nunc non risus arcu lorem dapibus.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 1,
-      imageUrl: "/images/dummy_event/3.jpg",
-    },
-    {
-      id: 4,
-      title: "Post Title Number Four",
-      date: "Apr 22, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Quisque arcu quam eu est rutrum faucibus. Cura nunc non risus arcu lorem dapibus.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 1,
-      imageUrl: "/images/dummy_event/4.jpg",
-    },
-  ];
+      cache: "no-store",
+    }
+  );
+  const eventData = await eventDataRes.json();
 
   return (
     <main className={styles.main}>
@@ -77,15 +38,20 @@ export default async function Home() {
       <HeroSection />
       <ScrollEffectComponent />
       <GBreak1 />
-      <Event />
+      <Event eventData={eventData?.data} />
       <div className="section_gap">
         {/* <h1 className="section_title">Our Blogs</h1>
         <BlogSlider slides={slides} /> */}
       </div>
       <Gbreak2 />
       <Testimony />
-      <Location />
-      <OtherLocation />
+      <Location dhakaBranches={dhakaBranches} />
+      <section id="other-branches">
+        <OtherLocation
+          otherBranches={otherBranches}
+          overseasBranches={overseasBranches}
+        />
+      </section>
     </main>
   );
 }
