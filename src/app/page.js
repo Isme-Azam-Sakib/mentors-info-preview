@@ -31,20 +31,60 @@ export default async function Home() {
     }
   );
   const eventData = await eventDataRes.json();
+  //pages data
+  const pagesDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-page-details/home`,
+    {
+      cache: "no-store",
+    }
+  );
+  const pagesData = await pagesDataRes.json();
+
+  const pageContent = pagesData?.data?.page_contents;
+  //banner data
+  const bannerData = pageContent?.find(
+    (content) => content?.module_name === "home_banner"
+  );
+  //platform data
+  const platformData = pageContent?.find(
+    (content) => content?.module_name === "our_platform"
+  );
+  //event data
+  const eventSecData = pageContent?.find(
+    (content) => content?.module_name === "our_events"
+  );
+  //online learning data
+  const onlineLearningData = pageContent?.find(
+    (content) => content?.module_name === "online_learning"
+  );
+
+  //education platform data
+
+  const educationPlatformData = pageContent?.find(
+    (content) => content?.module_name === "education_platform"
+  );
+
+  //testimonial data
+  const testimonialData = pageContent?.find(
+    (content) => content?.module_name === "say_about_us"
+  );
 
   return (
     <main className={styles.main}>
       <Meta title="Mentors' Information Site" />
-      <HeroSection />
-      <ScrollEffectComponent />
-      <GBreak1 />
-      <Event eventData={eventData?.data} />
+      <HeroSection bannerData={bannerData?.content} />
+      <ScrollEffectComponent platformData={platformData?.content} />
+      <GBreak1 educationPlatformData={educationPlatformData?.content} />
+      <Event
+        eventData={eventData?.data}
+        title={eventSecData?.content?.header}
+      />
       <div className="section_gap">
         {/* <h1 className="section_title">Our Blogs</h1>
         <BlogSlider slides={slides} /> */}
       </div>
-      <Gbreak2 />
-      <Testimony />
+      <Gbreak2 onlineLearningData={onlineLearningData?.content} />
+      <Testimony testimonialData={testimonialData?.content} />
       <Location dhakaBranches={dhakaBranches} />
       <section id="other-branches">
         <OtherLocation

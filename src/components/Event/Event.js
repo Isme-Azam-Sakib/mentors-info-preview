@@ -41,7 +41,7 @@ const sliderSettings = {
   ],
 };
 
-const Event = ({ eventData }) => {
+const Event = ({ eventData, title }) => {
   const [allEvents, setAllEvents] = useState(eventData); // All events fetched from the API
   const [filteredEvents, setFilteredEvents] = useState([]); // Events displayed based on the active filter
   const [activeFilter, setActiveFilter] = useState("all"); // Tracks the active filter
@@ -76,10 +76,7 @@ const Event = ({ eventData }) => {
   return (
     <div className={styles.container}>
       <div className={styles.sidebar}>
-        <h1 className="text-sm md:text-xl my-2">
-          Have A Look At <br />
-          Our Events
-        </h1>
+        <h1 className="text-sm md:text-xl my-2">{title}</h1>
         <div
           className={`${styles.buttons} left-[0px] md:left-[-40px] relative`}
         >
@@ -116,7 +113,7 @@ const Event = ({ eventData }) => {
               {allEvents?.map((event) => (
                 <div className={styles.slide} key={event.event_id || event.id}>
                   <div className={styles.grey_holder}>
-                    {event?.is_upcoming ? (
+                    {event?.event_type === "upcoming" ? (
                       <div className={styles.upcoming}>Upcoming</div>
                     ) : null}
 

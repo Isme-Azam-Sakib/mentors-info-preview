@@ -2,40 +2,44 @@ import React from "react";
 import styles from "./GBreak1.module.css";
 import Link from "next/link";
 
-function GBreak1() {
+function GBreak1({ educationPlatformData }) {
   return (
     <div className="ic_container">
       <div className="section_gap">
         <main className={styles.main}>
           <div className={styles.header}>
             <h1>
-              {" "}
+              {educationPlatformData?.header}
+              {/* {" "}
               Countries top <span className={styles.highlight}>learning </span>
               and <span className={styles.highlight}>
                 education{" "}
-              </span>platform{" "}
+              </span>platform{" "} */}
             </h1>
-            <p>
-              Mentors’ is the premier online education platform in offering a
-              comprehensive suite of learning resources and tools with features
-              like personalized learning paths, virtual classrooms, and
-              collaborative tools, Mentors’ empowers learners to study at their
-              own pace and engage with content in innovative ways. Whether
-              preparing for exams, advancing career skills, or pursuing lifelong
-              learning, It is the go-to destination for quality education and
-              skill development{" "}
-            </p>
+            <p
+              dangerouslySetInnerHTML={{
+                __html: educationPlatformData?.description,
+              }}
+            ></p>
           </div>
           <div className={styles.grid}>
-            <Link className={styles.card} href="/education/ielts">
-              <img
-                src="/images/icons/resume.png"
-                className={styles.icon}
-                alt="IELTS"
-              />
-              <h3>IELTS</h3>
-            </Link>
-            <Link className={styles.card} href="/studyabroad">
+            {educationPlatformData?.items?.map((item, index) => (
+              <Link
+                className={styles.card}
+                href={item?.link_url}
+                key={index}
+                target={item?.link_type === "external" ? "_blank" : "_self"}
+              >
+                <img
+                  src={item?.image}
+                  className={styles.icon}
+                  alt={item?.text}
+                />
+                <h3>{item?.text}</h3>
+              </Link>
+            ))}
+
+            {/* <Link className={styles.card} href="/studyabroad">
               <img
                 src="/images/icons/globe.png"
                 className={styles.icon}
@@ -74,7 +78,7 @@ function GBreak1() {
                 alt="Corporate Training"
               />
               <h3>Corporate Training</h3>
-            </Link>
+            </Link> */}
           </div>
         </main>
       </div>

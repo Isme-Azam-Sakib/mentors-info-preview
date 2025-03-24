@@ -41,14 +41,14 @@ function Element({
         )}
 
         <ul className={styles.list}>
-          {list.map((item, index) => (
+          {list?.map((item, index) => (
             <li key={index} className={styles.listItem}>
               <img
-                src={iconlist[index]}
+                src={item?.icon}
                 alt={`icon-${index}`}
                 className={styles.icon}
               />
-              <span>{item}</span>
+              <span>{item?.text}</span>
             </li>
           ))}
         </ul>
