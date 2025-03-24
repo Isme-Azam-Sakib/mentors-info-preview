@@ -61,6 +61,13 @@ export default function FeeStructureTable({ feesData }) {
                     ))}
                   </tbody>
                 </table>
+                <div className="mb-8">
+                  {fees?.special_notes?.map((note) => (
+                    <p className="text-sm  text-[#a00]" key={note}>
+                      ** {note}
+                    </p>
+                  ))}
+                </div>
               </>
             )}
 
