@@ -13,7 +13,7 @@ export async function GET(request) {
     const query = `
     SELECT course_fullname, batch_course FROM batch WHERE course_fullname IS NOT NULL
     AND branch = '${branchName}'
-    GROUP BY course_fullname ORDER BY batch_course ASC;
+    GROUP BY course_fullname,batch_course ORDER BY batch_course ASC;
 `;
 
     const [results] = await db.query(query);
