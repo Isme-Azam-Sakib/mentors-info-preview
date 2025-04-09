@@ -20,7 +20,6 @@ const BlogDetailsWrapper = ({ blogId }) => {
           setError(data.message || "Failed to load blog details");
         }
       } catch (error) {
-        console.log(error);
         setError("An error occurred while fetching blog data");
       } finally {
         setLoading(false);

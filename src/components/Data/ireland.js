@@ -70,7 +70,7 @@ export const irelandDetails = {
       ],
     },
     subline:
-      "Applications should be submitted at least 3 months prior to the course commencement date to allow for processing of admission and visa requirements.",
+      "Applications should be submitted at least 7 months prior to the course commencement date to allow for processing of admission and visa requirements.",
   },
 
   partnerInstitutes: [

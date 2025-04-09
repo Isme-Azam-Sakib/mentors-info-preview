@@ -1,10 +1,19 @@
 import React from "react";
 import Event from "@/components/Event/Event";
 
-const page = () => {
+const page = async () => {
+  //get event
+  const eventDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-active-events`,
+    {
+      cache: "no-store",
+    }
+  );
+  const eventData = await eventDataRes.json();
+
   return (
     <div>
-      <Event />
+      <Event eventData={eventData?.data} />
     </div>
   );
 };

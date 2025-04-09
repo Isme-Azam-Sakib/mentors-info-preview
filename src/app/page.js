@@ -1,4 +1,3 @@
-"use client";
 import styles from "./page.module.css";
 import HeroSection from "@/components/HeroSection/HeroSection";
 import GBreak1 from "@/components/GraphicalBreak/GBreak1";
@@ -8,82 +7,91 @@ import Location from "@/components/Location/Location";
 import Event from "@/components/Event/Event";
 import Meta from "@/components/Meta";
 import OtherLocation from "@/components/OtherLocation/OtherLocation";
-import BlogSlider from "@/components/Blog_slider/BlogSlider";
 import ScrollEffectComponent from "@/components/ScrollEffect/ScrollEffectComponent";
-import { useRef } from "react";
 
-export default function Home() {
-  const otherLocationRef = useRef(null);
-  const slides = [
+export default async function Home() {
+  //get location
+  const locationDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-active-branches`,
     {
-      id: 1,
-      title: "Hello world!",
-      date: "Jan 10, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 2,
-      imageUrl: "/images/dummy_event/1.png",
-    },
+      cache: "no-store",
+    }
+  );
+  const locationData = await locationDataRes.json();
+
+  const dhakaBranches = locationData?.data?.["Other"];
+  const otherBranches = locationData?.data?.["Our Other Branches"];
+  const overseasBranches = locationData?.data?.["Overseas Office"];
+
+  //get event
+  const eventDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-active-events`,
     {
-      id: 2,
-      title: "Donec egestas quam at mi sagittis",
-      date: "Mar 06, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Nullam sodales fermentum nulla, duis fringilla sem ornare sit amet.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 1,
-      imageUrl: "/images/dummy_event/2.jpg",
-    },
+      cache: "no-store",
+    }
+  );
+  const eventData = await eventDataRes.json();
+  //pages data
+  const pagesDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-page-details/home`,
     {
-      id: 3,
-      title: "Post Title Number Three",
-      date: "Apr 22, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Quisque arcu quam eu est rutrum faucibus. Cura nunc non risus arcu lorem dapibus.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 1,
-      imageUrl: "/images/dummy_event/3.jpg",
-    },
-    {
-      id: 4,
-      title: "Post Title Number Four",
-      date: "Apr 22, 2023",
-      category: "Category One, Uncategorized",
-      description:
-        "Quisque arcu quam eu est rutrum faucibus. Cura nunc non risus arcu lorem dapibus.",
-      sub_description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ac placerat mi.",
-      comments: 1,
-      imageUrl: "/images/dummy_event/4.jpg",
-    },
-  ];
+      cache: "no-store",
+    }
+  );
+  const pagesData = await pagesDataRes.json();
+
+  const pageContent = pagesData?.data?.page_contents;
+  //banner data
+  const bannerData = pageContent?.find(
+    (content) => content?.module_name === "home_banner"
+  );
+  //platform data
+  const platformData = pageContent?.find(
+    (content) => content?.module_name === "our_platform"
+  );
+  //event data
+  const eventSecData = pageContent?.find(
+    (content) => content?.module_name === "our_events"
+  );
+  //online learning data
+  const onlineLearningData = pageContent?.find(
+    (content) => content?.module_name === "online_learning"
+  );
+
+  //education platform data
+
+  const educationPlatformData = pageContent?.find(
+    (content) => content?.module_name === "education_platform"
+  );
+
+  //testimonial data
+  const testimonialData = pageContent?.find(
+    (content) => content?.module_name === "say_about_us"
+  );
 
   return (
     <main className={styles.main}>
       <Meta title="Mentors' Information Site" />
-      <HeroSection />
-      <ScrollEffectComponent />
-      <GBreak1 />
-      <Event />
+      <HeroSection bannerData={bannerData?.content} />
+      <ScrollEffectComponent platformData={platformData?.content} />
+      <GBreak1 educationPlatformData={educationPlatformData?.content} />
+      <Event
+        eventData={eventData?.data}
+        title={eventSecData?.content?.header}
+      />
       <div className="section_gap">
         {/* <h1 className="section_title">Our Blogs</h1>
         <BlogSlider slides={slides} /> */}
       </div>
-      <Gbreak2 />
-      <Testimony />
-      <Location
-        scrollToOtherLocation={() =>
-          otherLocationRef.current.scrollIntoView({ behavior: "smooth" })
-        }
-      />
-      <OtherLocation ref={otherLocationRef} />
+      <Gbreak2 onlineLearningData={onlineLearningData?.content} />
+      <Testimony testimonialData={testimonialData?.content} />
+      <Location dhakaBranches={dhakaBranches} />
+      <section id="other-branches">
+        <OtherLocation
+          otherBranches={otherBranches}
+          overseasBranches={overseasBranches}
+        />
+      </section>
     </main>
   );
 }

@@ -11,13 +11,9 @@ export async function GET(request) {
 
     // SQL query to fetch distinct courses filtered by branch_name
     const query = `
-    SELECT DISTINCT batch_course, course_fullname
-    FROM batch
-    WHERE batch_course IS NOT NULL
-    AND course_fullname IS NOT NULL
-    AND course_fullname != ''
+    SELECT course_fullname  FROM batch WHERE course_fullname IS NOT NULL
     AND branch = '${branchName}'
-    ORDER BY course_fullname ASC;
+    GROUP BY course_fullname ORDER BY course_fullname ASC;
 `;
 
     const [results] = await db.query(query);

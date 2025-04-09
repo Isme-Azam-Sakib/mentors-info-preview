@@ -51,7 +51,6 @@ function Batch_Schedule() {
           setCourses([]);
         }
       } catch (error) {
-        console.log(error);
         setCourses([]);
       }
     };
@@ -80,11 +79,10 @@ function Batch_Schedule() {
     setNotFound(false); // Reset "Not Found" state
 
     try {
+      const encodedLocation = encodeURIComponent(location);
+      const encodedCourse = encodeURIComponent(course);
       const response = await fetch(
-        `/api/batch-schedule?location=${encodeURIComponent(location)}&course=${encodeURIComponent(course)}`,
-        {
-          method: "GET",
-        }
+        `/api/batch-schedule?location=${encodedLocation}&course=${encodedCourse}`
       );
 
       const text = await response.text();
@@ -102,7 +100,6 @@ function Batch_Schedule() {
         setNotFound(true); // Handle as "Not Found"
       }
     } catch (error) {
-      console.log("Error fetching batch schedule:", error);
       setNotFound(true); // Handle as "Not Found"
     } finally {
       setLoading(false);
@@ -131,26 +128,13 @@ function Batch_Schedule() {
           </select>
         </div>
 
-        {/* <div className={styles.selectContainer}>
-          <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
-          <select value={course} onChange={(e) => setCourse(e.target.value)}>
-            <option value="">Select Course</option>
-            {courses.length > 0 &&
-              courses.map((courseItem, index) => (
-                <option key={index} value={courseItem?.batch_course}>
-                  {trimCourseName(courseItem?.batch_course)}
-                </option>
-              ))}
-          </select>
-        </div> */}
-
         <div className={styles.selectContainer}>
           <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
           <select value={course} onChange={(e) => setCourse(e.target.value)}>
             <option value="">Select Course</option>
             {courses.length > 0 &&
               courses.map((courseItem, index) => (
-                <option key={index} value={courseItem?.batch_course}>
+                <option key={index} value={courseItem?.course_fullname}>
                   {courseItem?.course_fullname}
                   // {courseItem?.batch_course}
                 </option>

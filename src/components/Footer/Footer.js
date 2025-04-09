@@ -3,7 +3,7 @@ import React from "react";
 import styles from "./Footer.module.css";
 import { useRouter } from "next/navigation";
 
-export default function Footer() {
+export default function Footer({ socialData }) {
   const router = useRouter();
   const currentYear = new Date().getFullYear();
   return (
@@ -18,15 +18,15 @@ export default function Footer() {
                   <a href="/footer/privacy_policy">Privacy Policy</a>
                 </li>
                 <li>
-                  <a href="/footer/franchise">Franchise</a>
-                </li>
-                <li>
                   <a href="/footer/rules_and_regulations">
                     Rules and Regulation
                   </a>
                 </li>
                 <li>
-                  <a href="/footer/feedback_form">Feedback</a>
+                  <a href="/mission_statement">Mission Statement</a>
+                </li>
+                <li>
+                  <a href="/about_us">About Us</a>
                 </li>
               </ul>
             </div>
@@ -166,8 +166,10 @@ export default function Footer() {
                     Events
                   </a>
                 </li>
+                <li>
+                  <a href="/footer/franchise">Franchise</a>
+                </li>
                 {/* added break due to no content */}
-                <br />
                 <br />
                 {/* added break due to no content */}
                 <li>
@@ -179,7 +181,10 @@ export default function Footer() {
                   <a href="https://mentors.com.bd/publications/">Publication</a>
                 </li> */}
                 <li>
-                  <a href="/contact">Site map</a>
+                  <a href="/contact">Contact Us</a>
+                </li>
+                <li>
+                  <a href="/footer/feedback_form">Feedback</a>
                 </li>
                 {/* <li>
                   <a href="https://mentors.com.bd/job-opportunities/">Career</a>
@@ -219,48 +224,26 @@ export default function Footer() {
                 <span>
                   <p className={styles.connect_with_us}>Connect with us :</p>
                 </span>
-                <a href="mailto:info@mentors.com.bd">
-                  <img src="/images/social_media/gmail.png" alt="Gmail" />
-                </a>
-                <a href="https://www.youtube.com/channel/UCUuhh02bJ5Uj0_Cczbbavag">
-                  <img src="/images/social_media/youtube.png" alt="Youtube" />
-                </a>
-                <a href="https://bd.linkedin.com/company/mentorseducation">
-                  <img src="/images/social_media/linkedin.png" alt="LinkedIn" />
-                </a>
-                <a href="https://www.facebook.com/Mentorsbd">
-                  <img src="/images/social_media/facebook.png" alt="Facebook" />
-                </a>
-                {/* <a href="#">
-                  <img src="/images/social_media/whatsapp.png" alt="WhatsApp" />
-                </a> */}
-                <a href="https://www.instagram.com/mentorsgram/">
-                  <img
-                    src="/images/social_media/instagram.png"
-                    alt="Instagram"
-                  />
-                </a>
+                {socialData?.contact_us?.map((item, index) => (
+                  <a href={item?.link_url} key={index}>
+                    <img src={item?.image_url} alt="Gmail" />
+                  </a>
+                ))}
               </div>
               <div className={styles.officeLocation}>
                 <span>
                   <p className={styles.office_location_p}>Office Location :</p>
                 </span>
                 <div className={styles.officeLocation}>
-                  <span className={styles.officeLocation_con}>
-                    <img
-                      src="/images/country/bangladesh.png"
-                      alt="Bangladesh"
-                    />
-                    <p className={styles.officeLocation_country}> Bangladesh</p>
-                  </span>
-                  <span className={styles.officeLocation_con}>
-                    <img src="/images/country/australia.png" alt="Australia" />
-                    <p className={styles.officeLocation_country}>Australia </p>
-                  </span>
-                  <span className={styles.officeLocation_con}>
-                    <img src="/images/country/usa.png" alt="USA" />
-                    <p className={styles.officeLocation_country}> USA</p>
-                  </span>
+                  {socialData?.office_location?.map((item, index) => (
+                    <span className={styles.officeLocation_con} key={index}>
+                      <img src={item?.image_url} alt="Bangladesh" />
+                      <p className={styles.officeLocation_country}>
+                        {" "}
+                        {item?.location_name}
+                      </p>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

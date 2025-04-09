@@ -4,7 +4,7 @@ import styles from "./HeroSection.module.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 
-const HeroSection = () => {
+const HeroSection = ({ bannerData }) => {
   const router = useRouter(); // Initialize the router
   const images = [
     {
@@ -42,7 +42,9 @@ const HeroSection = () => {
     const interval = setInterval(() => {
       setShowBlink(true);
       setTimeout(() => {
-        setCurrentImage((prevImage) => (prevImage + 2) % images.length);
+        setCurrentImage(
+          (prevImage) => (prevImage + 2) % bannerData?.slider_items?.length
+        );
         setShowBlink(false);
       }, 200); // Brief blink effect before switching
     }, 5000); // Change image pair every 5 seconds
@@ -50,7 +52,7 @@ const HeroSection = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const nextImage = (currentImage + 1) % images.length;
+  const nextImage = (currentImage + 1) % bannerData?.slider_items?.length;
 
   return (
     <div className="ic_container">
@@ -58,32 +60,35 @@ const HeroSection = () => {
         <div className={styles.topContainer}>
           <div className={styles.staticSection}>
             <h1>
-              Welcome To <span className="cl_red">Mentors&apos;</span>
+              {/* Welcome To <span className="cl_red">Mentors&apos;</span>
               <br />
               <span>
                 Strive. Learn. Upgrade - Explore new horizons with us!
-              </span>
+              </span> */}
+              {bannerData?.header}
             </h1>
-            <p>
-              Mentors&apos; is the most reputed educational institution and
-              admission consulting house dedicated to preparing students in
-              their admissions, standardized tests, and academic studies. We are
-              a student-focused institution that offers a vibrant and
-              inspirational learning environment.
-            </p>
+            <p>{bannerData?.description}</p>
             <button
               className={styles.btn_course}
               onClick={() =>
-                window.open("https://mentorslearning.com/", "_blank")
+                bannerData?.first_button_link
+                  ? window.open(bannerData?.first_button_link, "_blank")
+                  : window.open("https://mentorslearning.com/", "_blank")
               } // Navigate to courses page
             >
-              Our Courses
+              {bannerData?.first_button_txt}
             </button>
             <button
               className={styles.btn_Study}
-              onClick={() => handleNavigation("/studyabroad")} // Navigate to study abroad page
+              onClick={() =>
+                handleNavigation(
+                  bannerData?.second_button_link
+                    ? bannerData?.second_button_link
+                    : "/studyabroad"
+                )
+              } // Navigate to study abroad page
             >
-              Study Abroad
+              {bannerData?.second_button_txt}
             </button>
           </div>
 
@@ -106,13 +111,15 @@ const HeroSection = () => {
                   className={styles.slidingText}
                 >
                   <img
-                    src={images[currentImage].text}
+                    src={
+                      bannerData?.slider_items?.[currentImage].banner_image_text
+                    }
                     alt={`Dynamic Text ${currentImage}`}
                   />
                 </motion.div>
               </AnimatePresence>
               <img
-                src={images[currentImage].mage}
+                src={bannerData?.slider_items?.[currentImage].banner_image}
                 alt={`Dynamic Image ${currentImage}`}
               />
             </div>
@@ -120,7 +127,7 @@ const HeroSection = () => {
             {/* Second Slide */}
             <div className={styles.bottomRight} key={nextImage}>
               <img
-                src={images[nextImage].mage}
+                src={bannerData?.slider_items?.[nextImage].banner_image}
                 alt={`Dynamic Image ${nextImage}`}
               />
               <AnimatePresence>
@@ -133,7 +140,9 @@ const HeroSection = () => {
                   className={styles.slidingText2}
                 >
                   <img
-                    src={images[nextImage].text}
+                    src={
+                      bannerData?.slider_items?.[nextImage].banner_image_text
+                    }
                     alt={`Dynamic Text ${nextImage}`}
                   />
                 </motion.div>

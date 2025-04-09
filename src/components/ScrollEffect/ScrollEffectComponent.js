@@ -87,7 +87,7 @@ const buttonContent = {
   },
 };
 
-const ScrollEffectComponent = () => {
+const ScrollEffectComponent = ({ platformData }) => {
   const containerRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [selectedButton, setSelectedButton] = useState("IELTS");
@@ -101,6 +101,7 @@ const ScrollEffectComponent = () => {
     const parts = fullName.split("-");
     return parts.length > 1 ? parts.slice(1).join("-").trim() : fullName.trim();
   }
+
   // Fetch unique courses when the component mounts
   useEffect(() => {
     const fetchCourses = async () => {
@@ -117,7 +118,6 @@ const ScrollEffectComponent = () => {
           setCourses([]);
         }
       } catch (error) {
-        console.log(error);
         setCourses([]);
       }
     };
@@ -168,7 +168,6 @@ const ScrollEffectComponent = () => {
         setNotFound(true); // Handle as "Not Found"
       }
     } catch (error) {
-      console.log("Error fetching batch schedule:", error);
       setNotFound(true); // Handle as "Not Found"
     } finally {
       setLoading(false);
@@ -199,6 +198,10 @@ const ScrollEffectComponent = () => {
     };
   }, []);
 
+  const platformCurrentData = platformData?.items?.find(
+    (item) => item?.course_title === selectedButton
+  );
+
   return (
     <div className="ic_container">
       <div className={styles.wrapper}>
@@ -217,26 +220,20 @@ const ScrollEffectComponent = () => {
                 isScrolled ? styles.btnContainerH3Scrolled : ""
               }`}
             >
-              One platform for limitless education material
+              {platformData?.header}
             </h3>
             <div className={styles.btns}>
-              {Object.keys(buttonContent).map((key) => (
+              {platformData?.items?.map((item, index) => (
                 <button
-                  key={key}
-                  className={`${
-                    styles[`btn${Object.keys(buttonContent).indexOf(key) + 1}`]
-                  } ${
-                    isScrolled
-                      ? styles[
-                          `btn${
-                            Object.keys(buttonContent).indexOf(key) + 1
-                          }Scrolled`
-                        ]
-                      : ""
-                  } ${selectedButton === key ? styles.btnActive : ""}`}
-                  onClick={() => handleButtonClick(key)}
+                  key={index}
+                  className={`
+      ${styles[`btn${index + 1}`]} 
+      ${isScrolled ? styles[`btn${index + 1}Scrolled`] : ""} 
+      ${selectedButton === item.course_title ? styles.btnActive : ""}
+    `}
+                  onClick={() => handleButtonClick(item.course_title)}
                 >
-                  {key}
+                  {item?.course_title}
                 </button>
               ))}
             </div>
@@ -357,13 +354,12 @@ const ScrollEffectComponent = () => {
               </div>
             ) : (
               <Element
-                image={buttonContent[selectedButton].image}
-                title={buttonContent[selectedButton].title}
-                description={buttonContent[selectedButton].description}
-                list={buttonContent[selectedButton].list}
-                iconlist={buttonContent[selectedButton].iconlist}
-                subline={buttonContent[selectedButton].subline}
-                button_link={buttonContent[selectedButton].button_link}
+                image={platformCurrentData?.image}
+                title={platformCurrentData?.header}
+                description={platformCurrentData?.header_description}
+                list={platformCurrentData?.facility_items}
+                subline={platformCurrentData?.image_description}
+                button_link={platformCurrentData?.banner_url}
               />
             )}
           </div>

@@ -1,17 +1,22 @@
-"use client";
-
 import React from "react";
 import BreadcrumbBanner from "@/components/Breadcrumb/BreadcrumbBanner";
 import FeeStructureTable from "@/components/courseFee/FeeStructureTable";
-import { Suspense } from "react";
-function CourseFeePage() {
+
+async function CourseFeePage() {
+  //get event
+  const feesDataRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/get-course-fees`,
+    {
+      cache: "no-store",
+    }
+  );
+  const feesData = await feesDataRes.json();
+
   return (
-
-    <Suspense fallback={<div>loading</div>}>
-        <BreadcrumbBanner title="Course Fees" />
-        <FeeStructureTable />
-    </Suspense>
-
+    <>
+      <BreadcrumbBanner title="Course Fees" />
+      <FeeStructureTable feesData={feesData?.data?.data} />
+    </>
   );
 }
 

@@ -1,83 +1,88 @@
 .input input {
-    border: none;
-    height: auto;
-    width: 100%;
+  border: none;
+  height: auto;
+  width: 100%;
 }
 
 .input {
-    border-radius: 20px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    border: 1px solid gray;
-    margin: 2% 0;
-    padding: 2%;
-    background-color:white ;
-    
+  border-radius: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid gray;
+  margin: 2% 0;
+  padding: 2%;
+  background-color: white;
 }
 
-.input input, .input textarea {
-    border: none;
-    outline: none;
-    flex: 1;
-    font-size: 16px;
-  }
-  
-  .input input:focus , .input textarea:focus{
-    outline: none;
-    border: none;
-  }
-  
-  .input input::placeholder {
-    color: #999;
-  }
-  
-.MessageBox{
-    /* position: absolute;
+.input input,
+.input textarea {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+}
+
+.input input:focus,
+.input textarea:focus {
+  outline: none;
+  border: none;
+}
+
+.input input::placeholder {
+  color: #999;
+}
+
+.MessageBox {
+  /* position: absolute;
     top:300px;
     right:130px; */
-    width: 410px;
-    z-index: 2;
-    background-color: var(--grey3);
-    padding: 20px;
-    border-radius: 20px;
+  width: 410px;
+  z-index: 2;
+  background-color: var(--grey3);
+  padding: 20px;
+  border-radius: 20px;
 }
-.icon{
-    color: var(--red);
-    margin-right: 5px;
+.icon {
+  color: var(--red);
+  margin-right: 5px;
 }
-.sideToside{
-    display: flex;
-    flex-direction: row;
-   justify-content: space-between;
+.sideToside {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 
-    width: 100%;
+  width: 100%;
 }
-.submit_button{
-    color:white;
-    background-color: var(--red);
-    padding:  1% 5%;
-    border-radius: 20px;
-    border: none;
-    font-size: medium;
+.submit_button {
+  color: white;
+  background-color: var(--red);
+  padding: 1% 5%;
+  border-radius: 20px;
+  border: none;
+  font-size: medium;
 }
-.submit_button:hover{
-    background-color: black;
+.submit_button:hover {
+  background-color: black;
+}
+.error_message {
+  color: var(--red);
+  font-size: 14px;
+  margin: 5px 0;
 }
 @media only screen and (max-width: 991px) {
-    .MessageBox{
-        width: 310px;
-    }
-
+  .MessageBox {
+    width: 310px;
+  }
 }
 @media only screen and (max-width: 767px) {
-    .MessageBox{
-        width: 100%;
-    }
+  .MessageBox {
+    width: 100%;
+  }
 }
 
 @media only screen and (max-width: 575px) {
-    .MessageBox{
-        width:90%;
-    }
+  .MessageBox {
+    width: 90%;
+  }
 }

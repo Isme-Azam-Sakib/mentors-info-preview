@@ -3,7 +3,7 @@ import React from "react";
 import styles from "./Gbreak2.module.css";
 import Link from "next/link";
 
-const Gbreak2 = () => {
+const Gbreak2 = ({ onlineLearningData }) => {
   const images = [
     "/images/GBreak_2_Images/1.png",
     "/images/GBreak_2_Images/2.png",
@@ -26,12 +26,21 @@ const Gbreak2 = () => {
           <div className={styles.header}>
             <div className={styles.header_content}>
               <h2>
-                Introducing <br></br>New Online Learning Platform<br></br>
-                <span className={styles.highlight}>Mentors&apos; Learning</span>
+                {onlineLearningData?.title_one} <br></br>
+                {onlineLearningData?.title_two}
+                <br></br>
+                <span className={styles.highlight}>
+                  {onlineLearningData?.title_three}
+                </span>
               </h2>
-              <p>Plan your journey with our expert guidance and resources</p>
-              <Link href="https://mentorslearning.com/" target="_blank">
-                <button className={styles.learnMore}>Learn More</button>
+              <p>{onlineLearningData?.description}</p>
+              <Link
+                href={onlineLearningData?.button_link || "#"}
+                target="_blank"
+              >
+                <button className={styles.learnMore}>
+                  {onlineLearningData?.button_txt}
+                </button>
               </Link>
             </div>
           </div>

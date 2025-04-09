@@ -12,8 +12,8 @@ export const usaDetails = {
           "The sponsored amount may vary depending on the sponsor’s relation and the number of dependents.",
           "Basic papers needed from the sponsor, e.g.: Bank certificate/statement; TIN Certificate; Salary certificate; Job certificate; Trade license; Property/revenue information and affidavit of financial support etc. (we will guide the students regarding this part as it depends on the sponsor’s nature of income.)"],
        list1: ["Once all the above preparations are done, students will go submit their visa applications.",
-         "Visa application fees $160 + SEVIS fees $ 350 (Non Refundable)",
-          "The Visa interview date will be given in the next 15 days (depending on the rush).",
+         "Visa Fee: 185 USD + SEVIS fees $ 350 (Non Refundable)",
+          "The Visa interview date will be given depending on the rush.",
         "Upon issuance of the visa, students must open a “student file” at any bank and transfer the 1st semester’s tuition fees to the university.",
       "We will guide the student for the same along with the travel plan, accommodation, pick up, orientation, etc."]
       },
@@ -24,14 +24,14 @@ export const usaDetails = {
          "Submit photocopies of all academic certificates/transcripts/professional certificates (if any) etc",
           "Copies of passport",
         "2 copy pp size photos",
-      "File opening charge Tk 5000 (Non-refundable)"],
+      "No File Open or Registration fee"],
       list1: ["Get all the academic papers attested/notarized by the Institution Attended/Educational Board/Foreign Ministry (depending on the particular university requirements)",
         "Post Graduate students need CV, 2 LOR (Letter of Reference) and Work Experiences as per university requirements.",
          "Provide bank solvency certificates as per the institutional requirements.",
        "Pay/Include University Application Fees (Non-refundable) and Courier Fees Tk 2000/- per University (If needed)"],
        list2: ["The prospective institution will/may take 3 to 6 weeks to confirm the admission.",
         "Admission Documents (I-20) will be received.",
-       "A service charge of Tk. 5,000 (Non-refundable)"]
+       "No Service fees"]
     },
   
      generalInformation:{
@@ -39,7 +39,7 @@ export const usaDetails = {
       list: [
         "Capital City: Washington, D.C.",
         "US States: There are 50 states in the USA. Here are a few of those: Ohio, Missouri, Arkansas, Connecticut, Kansas, Montana, California, Oklahoma, Virginia, Texas, New York, Pennsylvania, Wisconsin, Michigan, Florida, Louisiana",
-        "Population: 313,914,040",
+        "Population: 334.9 Million",
         "Official Languages: English",
         "Currency: US Dollar"
       ],
@@ -65,156 +65,41 @@ export const usaDetails = {
     },
   
    partnerInstitutes:[
-      { 
-          name: "Texas A&M University Corpus Christi", 
-          location: "Texas",
-          image: "/images/mage1.png" 
-      },
-      { 
-          name: "University of North Texas", 
-          location: "Texas",
-          image: "/images/1.png" 
-      },
-      { 
-          name: "Colorado State University", 
-          location: "Colorado",
-          image: "/images/2.png" 
-      },
-      { 
-          name: "Youngstown State University", 
-          location: "Ohio",
-          image: "url_to_image4.jpg" 
-      },
-      { 
-          name: "Ashland University", 
-          location: "Ohio",
-          image: "url_to_image5.jpg" 
-      },
-      { 
-          name: "Emporia State University", 
-          location: "Kansas",
-          image: "url_to_image6.jpg" 
-      },
-      { 
-          name: "Wichita State University", 
-          location: "Kansas",
-          image: "url_to_image7.jpg" 
-      },
-      { 
-          name: "Pittsburg State University", 
-          location: "Kansas",
-          image: "url_to_image8.jpg" 
-      },
-      { 
-          name: "Oregon State University", 
-          location: "Oregon",
-          image: "url_to_image9.jpg" 
-      },
-      { 
-          name: "Florida Atlantic University", 
-          location: "Florida",
-          image: "url_to_image10.jpg" 
-      },
-      { 
-          name: "Saint Leo University", 
-          location: "Florida",
-          image: "url_to_image11.jpg" 
-      },
-      { 
-          name: "Saint Louis University", 
-          location: "Missouri",
-          image: "url_to_image12.jpg" 
-      },
-      { 
-          name: "Webster University", 
-          location: "Missouri",
-          image: "url_to_image13.jpg" 
-      },
-      { 
-          name: "Murray State University", 
-          location: "Kentucky",
-          image: "url_to_image14.jpg" 
-      },
-      { 
-          name: "Midway University", 
-          location: "Kentucky",
-          image: "url_to_image15.jpg" 
-      },
-      { 
-          name: "Augustana University", 
-          location: "South Dakota",
-          image: "url_to_image16.jpg" 
-      },
-      { 
-          name: "University of South Alabama", 
-          location: "Alabama",
-          image: "url_to_image17.jpg" 
-      },
-      { 
-          name: "University of Alabama at Birmingham", 
-          location: "Alabama",
-          image: "url_to_image18.jpg" 
-      },
-      { 
-          name: "Westcliff University", 
-          location: "California",
-          image: "url_to_image19.jpg" 
-      },
-      { 
-          name: "Stanton University", 
-          location: "California",
-          image: "url_to_image20.jpg" 
-      },
-      { 
-          name: "San Francisco State University", 
-          location: "California",
-          image: "url_to_image21.jpg" 
-      },
-      { 
-          name: "California State University", 
-          location: "California",
-          image: "url_to_image22.jpg" 
-      },
-      { 
-          name: "Long Island University", 
-          location: "New York",
-          image: "url_to_image23.jpg" 
-      },
-      { 
-          name: "Queens College (GSSP)", 
-          location: "New York",
-          image: "url_to_image24.jpg" 
-      },
-      { 
-          name: "Mercy University", 
-          location: "New York",
-          image: "url_to_image25.jpg" 
-      },
-      { 
-          name: "Berkeley College", 
-          location: "New York",
-          image: "url_to_image26.jpg" 
-      },
-      { 
-          name: "Central Michigan University", 
-          location: "Michigan",
-          image: "url_to_image27.jpg" 
-      },
-      { 
-          name: "Trine University", 
-          location: "Michigan",
-          image: "url_to_image28.jpg" 
-      },
-      { 
-          name: "University of Northern Iowa", 
-          location: "Iowa",
-          image: "url_to_image29.jpg" 
-      },
-      { 
-          name: "McMurry University", 
-          location: "Texas",
-          image: "url_to_image30.jpg" 
-      },
+      { name: "Long Island University", location: "New York", image: "url_to_image23.jpg" },
+      { name: "Mercy University", location: "New York", image: "url_to_image25.jpg" },
+      { name: "Queens College (GSSP)", location: "New York", image: "/images/queens.png" },
+      { name: "Berkeley College", location: "New York", image: "/images/berkeley.png" },
+      { name: "New York Institute of Technology", location: "New York", image: "/images/nyit.png" },
+      { name: "Hofstra University", location: "New York", image: "/images/hofstra.png" },
+      { name: "San Francisco State University", location: "California", image: "/images/sfsu.png" },
+      { name: "University of North Texas", location: "Texas", image: "/images/1.png" },
+      { name: "Texas State University", location: "Texas", image: "/images/txstate.png" },
+      { name: "Montclair State University", location: "New Jersey", image: "/images/montclair.png" },
+      { name: "William Paterson University", location: "New Jersey", image: "/images/wpu.png" },
+      { name: "Thomas Jefferson University", location: "Pennsylvania", image: "/images/tju.png" },
+      { name: "Ashland University", location: "Ohio", image: "/images/ashland.png" },
+      { name: "Youngstown State University", location: "Ohio", image: "/images/ysu.png" },
+      { name: "Kent State University", location: "Ohio", image: "/images/kent.png" },
+      { name: "Oregon State University", location: "Oregon", image: "/images/oregon.png" },
+      { name: "University of South Alabama", location: "Alabama", image: "/images/usa.png" },
+      { name: "University of Alabama at Birmingham", location: "Alabama", image: "/images/uab.png" },
+      { name: "Emporia State University", location: "Kansas", image: "/images/emporia.png" },
+      { name: "Wichita State University", location: "Kansas", image: "/images/wichita.png" },
+      { name: "Pittsburg State University", location: "Kansas", image: "/images/pittsburg.png" },
+      { name: "Colorado State University", location: "Colorado", image: "/images/2.png" },
+      { name: "University of Northern Iowa", location: "Iowa", image: "/images/uni.png" },
+      { name: "University of South Dakota", location: "South Dakota", image: "/images/usd.png" },
+      { name: "Murray State University", location: "Kentucky", image: "/images/murray.png" },
+      { name: "Florida Atlantic University", location: "Florida", image: "/images/fau.png" },
+      { name: "Central Michigan University", location: "Michigan", image: "/images/cmu.png" },
+      { name: "Trine University", location: "Michigan", image: "/images/trine.png" },
+      { name: "Saint Louis University", location: "Missouri", image: "/images/slu.png" },
+      { name: "Webster University", location: "Missouri", image: "/images/webster.png" },
+      { name: "University of Arizona", location: "Arizona", image: "/images/arizona.png" },
+      { name: "University of Oklahoma", location: "Oklahoma", image: "/images/ou.png" },
+      { name: "Illinois State University", location: "Illinois", image: "/images/ilstu.png" },
+      { name: "James Madison University", location: "Virginia", image: "/images/jmu.png" },
+      { name: "George Mason University", location: "Virginia", image: "/images/gmu.png" },
   ],
   
     scholarships:[

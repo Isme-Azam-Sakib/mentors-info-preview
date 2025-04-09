@@ -30,6 +30,9 @@
   --grey9: #8f95b2;
   --grey10: #d8dae5;
 }
+body {
+  scroll-behavior: smooth;
+}
 .cl_red {
   color: var(--red) !important;
 }
@@ -360,6 +363,9 @@
 .gap_20 {
   gap: 5px;
 }
+.why-improve-writing {
+  padding-left: 60px;
+}
 @media only screen and (max-width: 1399px) {
   /* container */
   .ic_container,
@@ -556,6 +562,9 @@
 
   .fs_14 {
     font-size: 12px;
+  }
+  .why-improve-writing {
+    padding-left: 0px;
   }
 }
 @media only screen and (max-width: 575px) {

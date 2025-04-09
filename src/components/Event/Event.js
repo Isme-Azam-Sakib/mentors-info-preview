@@ -41,51 +41,31 @@ const sliderSettings = {
   ],
 };
 
-const Event = () => {
-  const [allEvents, setAllEvents] = useState([]); // All events fetched from the API
+const Event = ({ eventData, title }) => {
+  const [allEvents, setAllEvents] = useState(eventData); // All events fetched from the API
   const [filteredEvents, setFilteredEvents] = useState([]); // Events displayed based on the active filter
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [activeFilter, setActiveFilter] = useState("all"); // Tracks the active filter
   const router = useRouter();
-
-  const fetchEvents = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const response = await fetch(`/api/getEvents`);
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setAllEvents(data.data);
-        setFilteredEvents(data.data); // Set initial events to display all
-      } else {
-        setError(data.message || "Failed to fetch events.");
-      }
-    } catch (err) {
-      setError("An error occurred while fetching events.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchEvents();
-  }, []);
 
   const filterEvents = (filter) => {
     setActiveFilter(filter);
 
     if (filter === "recent") {
-      setFilteredEvents(
-        allEvents.filter((event) => event.active && !event.is_upcoming)
+      setAllEvents(
+        allEvents.filter(
+          (event) =>
+            event?.active === "active" && event?.event_type === "recent"
+        )
       );
     } else if (filter === "upcoming") {
-      setFilteredEvents(
-        allEvents.filter((event) => event.active && event.is_upcoming)
+      setAllEvents(
+        eventData?.filter(
+          (event) =>
+            event?.status === "active" && event?.event_type === "upcoming"
+        )
       );
     } else {
-      setFilteredEvents(allEvents); // Show all events
+      setAllEvents(eventData); // Show all events
     }
   };
 
@@ -96,10 +76,7 @@ const Event = () => {
   return (
     <div className={styles.container}>
       <div className={styles.sidebar}>
-        <h1 className="text-sm md:text-xl my-2">
-          Have A Look At <br />
-          Our Events
-        </h1>
+        <h1 className="text-sm md:text-xl my-2">{title}</h1>
         <div
           className={`${styles.buttons} left-[0px] md:left-[-40px] relative`}
         >
@@ -130,33 +107,25 @@ const Event = () => {
         </div>
       </div>
       <div className="ic_container">
-        {loading ? (
-          <Loader />
-        ) : error ? (
-          <p className={styles.error}>{error}</p>
-        ) : filteredEvents.length > 0 ? (
-          <div className={styles.slider_Container}>
+        <div className={styles.slider_Container}>
+          {allEvents?.length > 0 && (
             <Slider {...sliderSettings}>
-              {filteredEvents.map((event) => (
+              {allEvents?.map((event) => (
                 <div className={styles.slide} key={event.event_id || event.id}>
                   <div className={styles.grey_holder}>
-                    {event.is_upcoming ? (
+                    {event?.event_type === "upcoming" ? (
                       <div className={styles.upcoming}>Upcoming</div>
                     ) : null}
+
                     <Image
                       className={styles.slide_Image}
-                      src={
-                        event?.cover_image != null &&
-                        event?.cover_image != "" &&
-                        event?.cover_image.startsWith("/")
-                          ? event?.cover_image || "/images/default.png"
-                          : "/images/default.png"
-                      }
+                      src={event?.image || "/images/default.png"}
                       width={60}
                       height={60}
                       layout="responsive"
                       alt={`Slide Image`}
                     />
+
                     <div className={styles.grey_content}>
                       <h3 className="fs_18">{event.title}</h3>
                       <p className="fs_16">
@@ -164,34 +133,18 @@ const Event = () => {
                           icon={faMapPin}
                           className={styles.stars}
                         />
-                        {event.venue}
+                        {event?.location}
                       </p>
                       <p className="fs_16">
                         <FontAwesomeIcon
                           icon={faStopwatch}
                           className={styles.stars}
                         />
-                        {new Date(event.event_date).toLocaleDateString(
-                          "en-GB",
-                          {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          }
-                        )}
-                        ,{" "}
-                        {new Date(event.event_date).toLocaleTimeString(
-                          "en-GB",
-                          {
-                            hour: "numeric",
-                            minute: "2-digit",
-                            hour12: true,
-                          }
-                        )}
+                        {event?.date}, {event?.time}
                       </p>
                       <button
                         className={styles.learnMore}
-                        onClick={() => handleLearnMore(event.id)}
+                        onClick={() => handleLearnMore(event?.id)}
                       >
                         Learn More
                       </button>
@@ -200,10 +153,22 @@ const Event = () => {
                 </div>
               ))}
             </Slider>
+          )}
+        </div>
+        {allEvents?.length === 0 && (
+          <div className={styles.noEvent}>
+            <h2 className="text-2xl">No events found</h2>
           </div>
+        )}
+        {/* {loading ? (
+          <Loader />
+        ) : error ? (
+          <p className={styles.error}>{error}</p>
+        ) : filteredEvents.length > 0 ? (
+         
         ) : (
           <p>No events found.</p>
-        )}
+        )} */}
       </div>
     </div>
   );

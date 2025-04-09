@@ -9,7 +9,6 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import dynamicCourseFinder from "@/components/Data/dynamicCourseFinder"; // Import data
 
 function CourseFinder() {
-  console.log(dynamicCourseFinder);
   const [filters, setFilters] = useState({
     country: "",
     program: "",

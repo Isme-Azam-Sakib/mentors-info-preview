@@ -10,6 +10,7 @@ import {
   faGraduationCap,
   faPhone,
   faPhoneAlt,
+  faBullhorn,
 } from "@fortawesome/free-solid-svg-icons";
 
 const Contact = ({
@@ -20,9 +21,9 @@ const Contact = ({
   email,
   is_main,
   phone,
+  locationInsideDhaka,
 }) => {
   const currentPath = usePathname();
-
   // Apply the 'darkMode' class conditionally if the key is 0
   const cardClass =
     is_main == 0 ? `${styles.card} ${styles.darkMode}` : styles.card;
@@ -46,31 +47,31 @@ const Contact = ({
         <FontAwesomeIcon icon={faLocationDot} className={styles.icon} />
         <span className={styles.line_design}>{address}</span>
       </p>
-      {currentPath == "/" ? (
-        <p className={styles.cardNumbers}>
-          <FontAwesomeIcon icon={faPhoneAlt} className={styles.icon} />
-          <strong>Hotline: </strong>
-          <span className={styles.line_design}>09610883388</span>
-        </p>
-      ) : (
-        <>
-          {studyAbroadNumbers && (
-            <p className={styles.cardNumbers}>
-              <FontAwesomeIcon icon={faGraduationCap} className={styles.icon} />
-              <strong>Study Abroad: </strong>
-              <span className={styles.line_design}>
-                {studyAbroadNumbers.join(", ")}
-              </span>
-            </p>
-          )}
 
+      {locationInsideDhaka ? (
+        <>
           {educationNumbers && (
             <p className={styles.cardNumbers}>
               <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
               <strong>Education: </strong>
-              <span className={styles.line_design}>
-                {educationNumbers.join(", ")}
-              </span>
+              <span className={styles.line_design}>{educationNumbers}</span>
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          {educationNumbers && (
+            <p className={styles.cardNumbers}>
+              <FontAwesomeIcon icon={faBookOpen} className={styles.icon} />
+              <strong>Education: </strong>
+              <span className={styles.line_design}>{educationNumbers}</span>
+            </p>
+          )}
+          {studyAbroadNumbers && (
+            <p className={styles.cardNumbers}>
+              <FontAwesomeIcon icon={faGraduationCap} className={styles.icon} />
+              <strong>Study Abroad: </strong>
+              <span className={styles.line_design}>{studyAbroadNumbers}</span>
             </p>
           )}
 
@@ -78,7 +79,7 @@ const Contact = ({
             <p className={styles.cardNumbers}>
               <FontAwesomeIcon icon={faPhone} className={styles.icon} />
               <strong>Contact: </strong>
-              <span className={styles.line_design}>{phone.join(", ")}</span>
+              <span className={styles.line_design}>{phone}</span>
             </p>
           )}
         </>

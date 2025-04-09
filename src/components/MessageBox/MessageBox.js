@@ -3,36 +3,65 @@ import React, { useState } from "react";
 import styles from "./MessageBox.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser } from "@fortawesome/free-solid-svg-icons";
+import { toast } from "react-toastify";
 
 function MessageBox() {
   const [formData, setFormData] = useState({
     fullName: "",
     message: "",
   });
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    // Clear error message when user starts typing
+    if (error && name && value) {
+      setError(null);
+    }
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const { fullName, message } = formData;
 
     // Validation
     if (!fullName || !message) {
-      alert("All fields are required!");
+      setError("Please fill in all fields.");
       return;
     }
+    setIsLoading(true);
+    setError(null);
 
-    // Create the mailto link
-    const mailtoLink = `mailto:info@mentors.com?subject=Message from ${encodeURIComponent(
-      fullName
-    )}&body=${encodeURIComponent(
-      `Name: ${fullName}\nMessage:\n${message}`
-    )}`;
+    // Simulate an API call
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/contact-us`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name: fullName, message }),
+        }
+      );
 
-    // Open the mailto link
-    window.location.href = mailtoLink;
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Something went wrong.");
+      }
+      toast.success("Message sent successfully!", {
+        autoClose: 2000,
+      });
+
+      setFormData({ fullName: "", message: "" }); // Reset form
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -60,8 +89,14 @@ function MessageBox() {
               placeholder="Enter your Message"
             />
           </div>
-          <button className={styles.submit_button} onClick={handleSubmit}>
-            Submit
+          {error && <p className={styles.error_message}>{error}</p>}
+
+          <button
+            className={styles.submit_button}
+            onClick={handleSubmit}
+            disabled={isLoading}
+          >
+            {isLoading ? "Sending..." : "Submit"}
           </button>
         </div>
       </div>
