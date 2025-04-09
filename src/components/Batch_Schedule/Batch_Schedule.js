@@ -79,11 +79,10 @@ function Batch_Schedule() {
     setNotFound(false); // Reset "Not Found" state
 
     try {
+      const encodedLocation = encodeURIComponent(location);
+      const encodedCourse = encodeURIComponent(course);
       const response = await fetch(
-        `/api/batch-schedule?location=${location}&course=${course}`,
-        {
-          method: "GET",
-        }
+        `/api/batch-schedule?location=${encodedLocation}&course=${encodedCourse}`
       );
 
       const text = await response.text();
@@ -135,9 +134,8 @@ function Batch_Schedule() {
             <option value="">Select Course</option>
             {courses.length > 0 &&
               courses.map((courseItem, index) => (
-                <option key={index} value={courseItem?.batch_course}>
-                  {courseItem?.course_fullname ||
-                    trimCourseName(courseItem?.batch_course)}
+                <option key={index} value={courseItem?.course_fullname}>
+                  {courseItem?.course_fullname}
                 </option>
               ))}
           </select>

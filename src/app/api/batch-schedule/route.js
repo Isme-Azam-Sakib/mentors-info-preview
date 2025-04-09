@@ -22,7 +22,7 @@ export async function GET(req) {
     const [rows] = await db.query(
       `SELECT batch_no, batch_timing, batch_day, start_date
        FROM batch 
-       WHERE branch = '${location}' AND batch_course = '${course}' AND active = 0 AND website = 'on'`
+       WHERE branch = '${location}' AND course_fullname = '${course}' AND active = 0 AND website = 'on'`
     );
 
     if (rows.length > 0) {
