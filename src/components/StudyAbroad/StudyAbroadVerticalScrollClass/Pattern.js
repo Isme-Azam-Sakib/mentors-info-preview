@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import styles from "./Pattern.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { usePathname } from "next/navigation";
 import {
   faInfo,
   faGraduationCap,
@@ -31,7 +32,7 @@ const Pattern = ({
   admission,
 }) => {
   const [hovered, setHovered] = useState(null);
-
+  const currentPath = usePathname();
   const handleClick = (id) => {
     const section = document.getElementById(id);
     if (section) {
@@ -256,21 +257,20 @@ const Pattern = ({
                     </ul>
                   </div>
                   {visaProcessing?.list1 && (
-                      <div>
-                        <h3 className="fs_30 mb_3">Step 2</h3>{" "}
-                        {/* Applying fs_30 class */}
-                        <div className={styles.step}>
-                          <ul>
-                            {visaProcessing.list1.map((item, index) => (
-                              <li key={index} className="fs_16">
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                    <div>
+                      <h3 className="fs_30 mb_3">Step 2</h3>{" "}
+                      {/* Applying fs_30 class */}
+                      <div className={styles.step}>
+                        <ul>
+                          {visaProcessing.list1.map((item, index) => (
+                            <li key={index} className="fs_16">
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
+                    </div>
                   )}
-
                   {visaProcessing.list2 && (
                     <div>
                       <h3 className="fs_30 mb_3">Step 3</h3>
@@ -321,13 +321,25 @@ const Pattern = ({
             )}
             {/* Render Partner Institutes */}
             {section.id === "Universities" && partnerInstitutes.length > 0 ? (
-              <ul className={styles.universityList}>
-                {partnerInstitutes.map((university, index) => (
-                  <li key={index} className="fs_16">
-                    <strong>{university.name}</strong> - {university.location}
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className={styles.universityList}>
+                  {partnerInstitutes.map((university, index) => (
+                    <li key={index} className="fs_16">
+                      <strong>{university.name}</strong> - {university.location}
+                    </li>
+                  ))}
+                </ul>
+                {currentPath == "/studyabroad/usa" && (
+                  <>
+                    <p className="text-sm mt-10 mb-5">
+                      *We represent the asterisked universities in partnership
+                      with Navitas/INTO/Oxford International/EAG/Apply
+                      Board/Study Group/GUS. We directly represent the rest of
+                      the universities.
+                    </p>
+                  </>
+                )}
+              </>
             ) : null}
             {/* Scholarships Section */}
             {section.id === "Scholarships" ? (
