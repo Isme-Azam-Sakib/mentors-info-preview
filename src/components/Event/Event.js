@@ -80,14 +80,14 @@ const Event = ({ eventData, title }) => {
         <div
           className={`${styles.buttons} left-[0px] md:left-[-40px] relative`}
         >
-          <button
+          {/* <button
             onClick={() => filterEvents("recent")}
             className={`${styles.button} fs_18 ${
               activeFilter === "recent" ? styles.active : ""
             }`}
           >
             Recent Events
-          </button>
+          </button> */}
           <button
             onClick={() => filterEvents("upcoming")}
             className={`${styles.button} fs_18 ${
