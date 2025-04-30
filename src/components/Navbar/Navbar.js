@@ -126,6 +126,7 @@ export default function Navbar() {
     { text: "Spoken English", url: "/education/spoken_english" },
     { text: "Advanced Writing", url: "/education/advanced-writing-course" },
     { text: "Grammar & Writing", url: "/education/grammar_writing" },
+    { text: "After SSC English", url: "/education/after_ssc_english" },
     { text: "GED", url: "/education/ged" },
     { text: "IBA-BBA", url: "/education/iba_bba" },
     { text: "IBA-MBA", url: "/education/iba_mba" },

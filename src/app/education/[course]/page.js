@@ -6,6 +6,7 @@ import { spoken_english } from "@/components/Data/course/spoken_english";
 import { advanced_writing_course } from "@/components/Data/course/advanced_writing_course";
 import { advanced_writing } from "@/components/Data/course/advanced_writing";
 import { digital_learning } from "@/components/Data/course/digital_learning";
+import { after_ssc_english } from "@/components/Data/course/after-ssc-english";
 import { melt } from "@/components/Data/course/melt";
 import { ibaBba } from "@/components/Data/course/iba_bba";
 import { ibaMba } from "@/components/Data/course/iba_mba";
@@ -29,6 +30,7 @@ const coursePages = {
   iba_bba: ibaBba,
   iba_mba: ibaMba,
   sat: sat,
+  after_ssc_english: after_ssc_english,
 };
 
 export default async function CoursePage({ params }) {
