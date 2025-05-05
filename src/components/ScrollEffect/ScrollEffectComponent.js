@@ -11,6 +11,7 @@ import {
   faCalendarDays,
   faCalendarCheck,
 } from "@fortawesome/free-solid-svg-icons";
+import Batch_Schedule from "../Batch_Schedule/Batch_Schedule";
 
 const buttonContent = {
   IELTS: {
@@ -247,111 +248,9 @@ const ScrollEffectComponent = ({ platformData }) => {
             }
           >
             {selectedButton === "Batch Schedule" ? (
-              <div className={`${styles.batchcontainer} w-full mt-10`}>
-                <h1 className="fs_24 mb_10 txt_center">Batch Schedule</h1>
-                <div className={`${styles.filters} mx-4`}>
-                  <div className={styles.selectContainer}>
-                    <FontAwesomeIcon
-                      icon={faBuildingColumns}
-                      className={styles.icon}
-                    />
-                    <select
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                    >
-                      <option value="">Select Location</option>
-                      <option value="Kalabagan">Kalabagan</option>
-                      <option value="Banani">Banani</option>
-                      <option value="Mirpur">Mirpur</option>
-                      <option value="Mouchak">Mouchak</option>
-                      <option value="Uttara Campus 1">Uttara 1</option>
-                      <option value="Uttara Campus 2">Uttara 2</option>
-                      <option value="Wari">Wari</option>
-                      <option value="Online">Online</option>
-                    </select>
-                  </div>
-
-                  <div className={styles.selectContainer}>
-                    <FontAwesomeIcon
-                      icon={faBookOpen}
-                      className={styles.icon}
-                    />
-                    <select
-                      value={course}
-                      onChange={(e) => setCourse(e.target.value)}
-                    >
-                      <option value="">Select Course</option>
-                      {courses.length > 0 &&
-                        courses.map((courseItem, index) => (
-                          <option key={index} value={courseItem?.batch_course}>
-                            {trimCourseName(courseItem?.batch_course)}
-                          </option>
-                        ))}
-                    </select>
-                  </div>
-
-                  <button onClick={handleSearch} className="fs_16">
-                    Check Now
-                  </button>
-                </div>
-
-                {loading ? (
-                  <p style={{ textAlign: "center", marginTop: "20px" }}>
-                    Loading...
-                  </p>
-                ) : notFound ? (
-                  <p style={{ textAlign: "center", marginTop: "20px" }}>
-                    No batches found for the selected location and course.
-                  </p>
-                ) : results.length > 0 ? (
-                  <table className={`${styles.result_table} w-full`}>
-                    <thead>
-                      <tr>
-                        <th className="fs_16">
-                          <FontAwesomeIcon
-                            icon={faListDots}
-                            className={styles.tableIcon}
-                          />{" "}
-                          Batch(es)
-                        </th>
-                        <th className="fs_16">
-                          <FontAwesomeIcon
-                            icon={faClockRotateLeft}
-                            className={styles.tableIcon}
-                          />{" "}
-                          Time
-                        </th>
-                        <th className="fs_16">
-                          <FontAwesomeIcon
-                            icon={faCalendarDays}
-                            className={styles.tableIcon}
-                          />{" "}
-                          Days
-                        </th>
-                        <th className="fs_16">
-                          <FontAwesomeIcon
-                            icon={faCalendarCheck}
-                            className={styles.tableIcon}
-                          />{" "}
-                          Starting Date
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {results.map((result, index) => (
-                        <tr key={index}>
-                          <td className="fs_14 cl_red">
-                            <b>{result.batch_no}</b>
-                          </td>
-                          <td className="fs_14">{result.batch_timing}</td>
-                          <td className="fs_14">{result.batch_day}</td>
-                          <td className="fs_14">{result.start_date}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                ) : null}
-              </div>
+              <>
+                <Batch_Schedule />
+              </>
             ) : (
               <Element
                 image={platformCurrentData?.image}
