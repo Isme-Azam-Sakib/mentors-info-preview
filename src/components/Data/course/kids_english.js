@@ -1,5 +1,5 @@
 export const kids_english = {
-  bannerImage: "/images/country/usaBG.png",
+  bannerImage: "/images/breadcrumb_banner/website_kids_english.jpg",
   title: "Kid's English",
   description:
     "Mentors’ Kids' English programme is designed to nurture the natural curiosity and creativity of children in Class 1 to 5. Tailored to suit young learners, this course combines fun, interactive lessons that engage visual, auditory, and kinaesthetic learning styles. By integrating stories, rhymes, games, and arts and crafts, we make learning English an enjoyable and effortless experience. The programme emphasizes building foundational communication skills, enhancing vocabulary, and fostering creativity, while providing a safe and encouraging environment for children to develop confidence and a love for the language. This course's goal is to make every child a global citizen by empowering them with the skills they need for a successful future and build the foundation for intermediate level English.",
