@@ -4,7 +4,7 @@ export const ielts = {
   description:
     "The most popular English language proficiency test in the world, IELTS is recognized by more than 11,000 organizations in more than 140 countries, including the USA, UK, Canada, Australia, and New Zealand. proficiency. The highest possible band score is 9.0; most universities accept a score of 6.0 for undergraduate admission and 6.0-7.0 for graduate admission. There are two versions of the IELTS test.",
   image1: "/images/country/ielts_main_2.png",
-  module1title: "Acamedic Module",
+  module1title: "Academic Module",
   module1des:
     "IELTS Academic module test assesses whether you have adequate English Language proficiency to take a degree course or professional training. Students seeking entry to a university or an institution of higher education need to take the Academic Module.",
   module2title: "General Module",
@@ -69,13 +69,13 @@ export const ielts = {
         },
         module5: {
           name: "Speaking Module",
-          classes: "1 Priview classes",
+          classes: "1 Preview classes",
         },
       },
       list: [
         "& Unlimited interviews at the Support Center",
         "Separate Class for GT candidates. GT classes are arranged as per the requirements of students of the Batches.",
-        "20 Mock Tests in a very conveniently set-up schedule",
+        "10 Mock Tests in a very conveniently set-up schedule",
       ],
     },
     p2: {
@@ -112,7 +112,7 @@ export const ielts = {
   price: {
     type1: {
       name: "Crash",
-      money: "8400",
+      money: "9500",
       is_popular: false,
       list: [
         "1.5 Months, including mocks",
@@ -123,12 +123,12 @@ export const ielts = {
         "4 Reading classes",
         "4 Writing classes ",
         "2 Speaking classes",
-        "2 Reading- Writing classes",
+        "2 Reading-Writing classes",
       ],
     },
     type2: {
       name: "Regular",
-      money: "12650",
+      money: "13800",
       is_popular: true,
       list: [
         "3.5 months, including mocks",
@@ -139,7 +139,7 @@ export const ielts = {
         "7 Reading classes",
         "8 Writing classes ",
         "5 Speaking classes",
-        "4 Reading- Writing classes",
+        "4 Reading-Writing classes",
       ],
     },
     type3: {
@@ -155,7 +155,7 @@ export const ielts = {
         "7 Reading classes",
         "8 Writing classes ",
         "5 Speaking classes",
-        "4 Reading- Writing classes",
+        "4 Reading-Writing classes",
       ],
     },
   },

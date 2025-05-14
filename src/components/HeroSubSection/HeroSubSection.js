@@ -45,7 +45,7 @@ const HeroSubSection = () => {
         />
       </div>
       <div className={styles.content}>
-        <h1>One platform for limitless education material</h1>
+        <h1>One platform for limitless educational material</h1>
         <div id="buttonsSection" className={styles.buttons}>
           <button className={`${styles.button} ${styles.ielts}`}>IELTS</button>
           <button className={`${styles.button} ${styles.bbaMba}`}>
