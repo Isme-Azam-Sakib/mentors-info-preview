@@ -72,13 +72,13 @@ export const sat = {
       list: ["1.5 Months", "3 Days/Week", "30 Classes", "20 Mock Tests"],
     },
     type2: {
-      name: "SAT + IELTS(regular)",
+      name: "SAT + IELTS Regular",
       money: "22500",
       is_popular: false,
       list: ["1.5 Months", "3 Days/Week", "30 Classes", "20 Mock Tests"],
     },
     type3: {
-      name: "SAT + IELTS(crash)",
+      name: "SAT + IELTS Crash",
       money: "19000",
       is_popular: true,
       list: ["1.5 Months", "3 Days/Week", "30 Classes", "20 Mock Tests"],
