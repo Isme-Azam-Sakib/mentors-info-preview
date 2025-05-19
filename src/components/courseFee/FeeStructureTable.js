@@ -7,6 +7,48 @@ export default function FeeStructureTable({ feesData }) {
       {feesData?.map((fees) => {
         return (
           <>
+            {fees?.slug !== "registration-services" &&
+              !fees?.name.toLowerCase().includes("ged") && (
+                <>
+                  <h2 className="fs_22 mt-4 mb-4">{fees?.name}</h2>
+                  <table className={styles.fee_table}>
+                    <thead>
+                      <tr>
+                        <th>Course Name</th>
+                        <th>On-Campus Fees</th>
+                        <th>Online Fees</th>
+                        <th>Remarks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {fees?.course_fee_contents?.map((course, index) => (
+                        <tr key={index}>
+                          <td>{course?.course_name}</td>
+                          <td>{course?.on_campus_fee || "-"}</td>
+                          <td>{course?.online_fee || "_"}</td>
+                          <td>{course?.remarks || "-"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="mb-8">
+                    {fees?.special_notes?.map((note) => (
+                      <p className="text-sm  text-[#a00]" key={note}>
+                        ** {note}
+                      </p>
+                    ))}
+                  </div>
+                </>
+              )}
+
+            {fees?.slug === "admission-aid" && <></>}
+          </>
+        );
+      })}
+
+      {feesData?.map((fees) => {
+        return (
+          <>
             {fees?.slug === "registration-services" && (
               <>
                 {" "}
@@ -38,40 +80,40 @@ export default function FeeStructureTable({ feesData }) {
                 ))}
               </>
             )}
-            {fees?.slug !== "registration-services" && (
-              <>
-                <h2 className="fs_22 mt-4 mb-4">{fees?.name}</h2>
-                <table className={styles.fee_table}>
-                  <thead>
-                    <tr>
-                      <th>Course Name</th>
-                      <th>On-Campus Fees</th>
-                      <th>Online Fees</th>
-                      <th>Remarks</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {fees?.course_fee_contents?.map((course, index) => (
-                      <tr key={index}>
-                        <td>{course?.course_name}</td>
-                        <td>{course?.on_campus_fee || "-"}</td>
-                        <td>{course?.online_fee || "_"}</td>
-                        <td>{course?.remarks || "-"}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <div className="mb-8">
-                  {fees?.special_notes?.map((note) => (
-                    <p className="text-sm  text-[#a00]" key={note}>
-                      ** {note}
-                    </p>
-                  ))}
-                </div>
-              </>
-            )}
 
-            {fees?.slug === "admission-aid" && <></>}
+            {fees?.slug !== "registration-services" &&
+              fees?.name.toLowerCase().includes("ged") && (
+                <>
+                  <h2 className="fs_22 mt-4 mb-4">{fees?.name}</h2>
+                  <table className={styles.fee_table}>
+                    <thead>
+                      <tr>
+                        <th>Course Name</th>
+                        <th>On-Campus Fees</th>
+                        <th>Online Fees</th>
+                        <th>Remarks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {fees?.course_fee_contents?.map((course, index) => (
+                        <tr key={index}>
+                          <td>{course?.course_name}</td>
+                          <td>{course?.on_campus_fee || "-"}</td>
+                          <td>{course?.online_fee || "_"}</td>
+                          <td>{course?.remarks || "-"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="mb-8">
+                    {fees?.special_notes?.map((note) => (
+                      <p className="text-sm  text-[#a00]" key={note}>
+                        ** {note}
+                      </p>
+                    ))}
+                  </div>
+                </>
+              )}
           </>
         );
       })}

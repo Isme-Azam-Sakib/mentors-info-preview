@@ -144,7 +144,7 @@ export const ielts = {
     },
     type3: {
       name: "Executive",
-      money: "12650",
+      money: "13800",
       is_popular: false,
       list: [
         "3.5 months, including mocks",
