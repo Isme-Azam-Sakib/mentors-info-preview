@@ -53,7 +53,7 @@ const TestPattern = ({ exam }) => {
 
         <div className={isScrolled ? styles.btnContainerScrolled : styles.btnContainer}>
           {/* <h3 className={`${styles.btnContainerH3} ${isScrolled ? styles.btnContainerH3Scrolled : ''}`}>
-            One platform for limitless education material
+            One platform for limitless educational material
           </h3> */}
           <div className={styles.btns}>
             {Object.keys(buttonContent).map((key) => (

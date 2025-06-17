@@ -31,7 +31,7 @@ export const grammar_writing = {
         },
         module3: {
           name: "Number of classes",
-          classes: "22",
+          classes: "24",
         },
         module4: {
           name: "Number of Exams",
@@ -56,7 +56,7 @@ export const grammar_writing = {
         },
         module3: {
           name: "Number of classes",
-          classes: "22",
+          classes: "24",
         },
         module4: {
           name: "Number of Exams",
@@ -94,7 +94,7 @@ export const grammar_writing = {
     type1: {
       // name: "Grammar & Writing Course",
       name: "On Campus Pricing",
-      money: "6,440",
+      money: "7245",
       is_popular: false,
       list: [
         "2 Months",
@@ -109,7 +109,7 @@ export const grammar_writing = {
     type2: {
       // name: "Grammar & Writing Course",
       name: "Online Pricing",
-      money: "3,800",
+      money: "4400",
       is_popular: false,
       list: [
         "2 Months",
