@@ -84,7 +84,7 @@ const Location = ({ dhakaBranches }) => {
                                 // className={styles.icon}
                               />
                               <span className="ml-2 font-bold">
-                                {location?.email}
+                                {"info@mentors.com.bd"}
                               </span>
                             </p>
                           </>
