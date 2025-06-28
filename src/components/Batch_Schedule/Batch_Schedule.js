@@ -135,8 +135,7 @@ function Batch_Schedule() {
             {courses.length > 0 &&
               courses.map((courseItem, index) => (
                 <option key={index} value={courseItem?.course_fullname}>
-                  {courseItem?.course_fullname}
-                  // {courseItem?.batch_course}
+                  {courseItem?.course_fullname || courseItem?.batch_course}
                 </option>
               ))}
           </select>
