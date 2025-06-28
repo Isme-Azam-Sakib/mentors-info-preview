@@ -41,7 +41,7 @@ const ContactPageClient = ({
                 address={center?.address}
                 studyAbroadNumbers={center?.study_abroad}
                 educationNumbers={center?.hotline}
-                email={"info@mentors.com.bd"}
+                email={center?.email}
                 url={center?.map_url}
               />
             ))}
@@ -59,7 +59,7 @@ const ContactPageClient = ({
                 title={center?.name}
                 address={center?.address}
                 educationNumbers={center?.hotline}
-                email={"info@mentors.com.bd"}
+                email={center?.email}
                 url={center?.map_url}
               />
             ))}
@@ -74,7 +74,7 @@ const ContactPageClient = ({
                 address={center?.address}
                 phone={center?.hotline}
                 url={center?.map_url}
-                email={"info@mentors.com.bd"}
+                email={center?.email}
               />
             ))}
           </div>

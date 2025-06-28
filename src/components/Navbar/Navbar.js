@@ -466,7 +466,7 @@ export default function Navbar() {
                       router.push("/apply_online");
                     }}
                   >
-                    Apply Online
+                    Apply Study Abroad
                   </button>
                   <button
                     className={styles.button}
