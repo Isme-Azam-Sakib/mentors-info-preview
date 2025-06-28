@@ -2,13 +2,15 @@
 import React, { useState } from "react";
 import styles from "./MessageBox.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUser } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faPhone, faUser } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "react-toastify";
 
 function MessageBox() {
   const [formData, setFormData] = useState({
     fullName: "",
     message: "",
+    phone: "",
+    email: "",
   });
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -24,16 +26,15 @@ function MessageBox() {
   };
 
   const handleSubmit = async () => {
-    const { fullName, message } = formData;
+    const { fullName, message, phone, email } = formData;
 
     // Validation
-    if (!fullName || !message) {
+    if (!fullName || !message || !phone) {
       setError("Please fill in all fields.");
       return;
     }
     setIsLoading(true);
     setError(null);
-
     // Simulate an API call
     try {
       const response = await fetch(
@@ -43,7 +44,7 @@ function MessageBox() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ name: fullName, message }),
+          body: JSON.stringify({ name: fullName, message, phone, email }),
         }
       );
 
@@ -56,7 +57,7 @@ function MessageBox() {
         autoClose: 2000,
       });
 
-      setFormData({ fullName: "", message: "" }); // Reset form
+      setFormData({ fullName: "", message: "", phone: "", email: "" }); // Reset form
     } catch (error) {
       setError(error.message);
     } finally {
@@ -76,9 +77,30 @@ function MessageBox() {
             <FontAwesomeIcon icon={faUser} className={styles.icon} />
             <input
               name="fullName"
+              type="text"
               value={formData.fullName}
               onChange={handleChange}
               placeholder="Enter your full name"
+            />
+          </div>
+          <div className={styles.input}>
+            <FontAwesomeIcon icon={faPhone} className={styles.icon} />
+            <input
+              name="phone"
+              value={formData.phone}
+              type="text"
+              onChange={handleChange}
+              placeholder="Enter your phone number"
+            />
+          </div>
+          <div className={styles.input}>
+            <FontAwesomeIcon icon={faEnvelope} className={styles.icon} />
+            <input
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Enter your email"
             />
           </div>
           <div className={styles.input}>
