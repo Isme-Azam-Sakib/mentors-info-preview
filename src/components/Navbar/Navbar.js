@@ -429,7 +429,7 @@ export default function Navbar() {
                   </a>
                 </div>
                 <div>
-                  <a href="tel:+09610883388" className="cl_white nodecoration">
+                  <a href="tel:09610883388" className="cl_white nodecoration">
                     <FontAwesomeIcon
                       icon={faPhoneVolume}
                       className={styles.icon}
