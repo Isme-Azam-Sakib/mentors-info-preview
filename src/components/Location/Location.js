@@ -14,11 +14,11 @@ const Location = ({ dhakaBranches }) => {
   const [hoveredImage, setHoveredImage] = useState("/images/location.png"); // Default background image
   const currentPath = usePathname();
   const handleLocationClick = (url) => {
-    if (url == "#") {
+    if (url == "#" || url == null) {
       otherLocationRef.current.scrollIntoView({ behavior: "smooth" });
     }
     if (
-      url != "#" &&
+      (url != "#" || url == null) &&
       confirm("Do you want to open this location in Google Maps?")
     ) {
       window.open(url, "_blank");
@@ -26,7 +26,8 @@ const Location = ({ dhakaBranches }) => {
   };
 
   const handleMouseEnter = (image) => {
-    setHoveredImage(image); // Change the background image
+    const isDefaultImage = image.split("/").pop() === "default.png";
+    setHoveredImage(isDefaultImage ? "/images/location.png" : image); // Change the background image
   };
 
   const handleMouseLeave = () => {
