@@ -185,7 +185,8 @@ function Chatbot() {
             <div className="flex items-center gap-2">
               <FaRobot className="text-lg" />
               <h3 className="font-medium text-sm">
-                Mentors&apos; AI Assistant
+                Mentors&apos; AI Assistant &#40;
+                <span className="text-xs">Beta</span>&#41;
               </h3>
             </div>
             <button
