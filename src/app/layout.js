@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import NProgressHandler from "@/components/NProgressHandler";
 import { Suspense } from "react";
+import Chatbot from "@/components/MentorsAI/ChatBot";
 
 // Import FontAwesome styles globally
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }) {
         <Suspense fallback={<> Loading</>}>
           <Navbar />
           <NProgressHandler />
+          <Chatbot />
           <main>{children}</main>
           <Footer socialData={footerData?.data?.social_links} />
         </Suspense>
