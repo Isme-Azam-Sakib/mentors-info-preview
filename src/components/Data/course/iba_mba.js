@@ -240,7 +240,7 @@ export const ibaMba = {
     type2: {
       name: "MBA Crash",
       money: "10,000",
-      online_money: "7,000",
+      online_money: "7,500",
       is_popular: true,
       list: [
         "2 Months",
