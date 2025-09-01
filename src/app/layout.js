@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -9,6 +10,7 @@ import Chatbot from "@/components/MentorsAI/ChatBot";
 // Import FontAwesome styles globally
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
+import PageViewTracker from "./analytics/PageViewTracker";
 config.autoAddCss = false; // Disable automatic CSS addition by FontAwesome
 
 const inter = Inter({ subsets: ["latin"] });
@@ -28,7 +30,7 @@ export default async function RootLayout({ children }) {
     }
   );
   const footerData = await footerDataRes.json();
-
+  const GA_MEASUREMENT_ID = "G-YR8J70PDSG";
   return (
     <html lang="en">
       <head>
@@ -70,9 +72,25 @@ export default async function RootLayout({ children }) {
           integrity="sha384-DyZ88mC6Up2uqS4h/K+2pR9Cl/6gMe4rKHiMn3GcsElM0szYm4h/j74JN0bYZbt"
           crossOrigin="anonymous"
         />
+        {/* Google Analytics script */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}', {
+              page_path: window.location.pathname,
+            });
+          `}
+        </Script>
         <title>{metadata.title}</title>
       </head>
       <body className={inter.className}>
+        <PageViewTracker />
         <Suspense fallback={<> Loading</>}>
           <Navbar />
           <NProgressHandler />

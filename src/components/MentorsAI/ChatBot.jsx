@@ -151,7 +151,7 @@ function Chatbot() {
       className={`${
         isOpen && isMobile
           ? "fixed inset-0 z-[3000]"
-          : "fixed bottom-28 right-2.5 z-50"
+          : "fixed bottom-12 right-2.5 z-50"
       }`}
     >
       {!isOpen && (
