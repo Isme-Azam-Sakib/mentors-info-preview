@@ -107,6 +107,11 @@ export const australiaDetails = {
       image: "/images/la_trobe_university.png",
     },
     {
+      name: "Victoria University",
+      location: "Melbourne, VIC",
+      image: "/images/victoria_university.png",
+    },
+    {
       name: "Charles Darwin University",
       location: "Darwin, NT",
       image: "/images/charles_darwin_university.png",
@@ -115,6 +120,11 @@ export const australiaDetails = {
       name: "Southern Cross University",
       location: "Brisbane, QLD & Sydney, NSW & Melbourne, VIC & Perth, WA",
       image: "/images/southern_cross_university.png",
+    },
+    {
+      name: "James Cook University",
+      location: "Townsville, QLD",
+      image: "/images/james_cook_university.png",
     },
     {
       name: "University of Tasmania",
@@ -220,16 +230,6 @@ export const australiaDetails = {
       name: "UP Education - International College of Hotel Management (ICHM)",
       location: "Adelaide, SA",
       image: "/images/up_ichm.png",
-    },
-    {
-      name: "Victoria University",
-      location: "Melbourne, VIC",
-      image: "/images/victoria_university.png",
-    },
-    {
-      name: "James Cook University",
-      location: "Townsville, QLD",
-      image: "/images/james_cook_university.png",
     },
   ],
 
