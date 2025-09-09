@@ -12,7 +12,7 @@ export const australiaDetails = {
       "After receiving eCoE, students need to share some updated documents like updated bank statements",
       "Submit additional required documents: Police clearance certificate, Relation proof documents (e.g., birth certificate, national ID)",
       "Apply for the Student Visa (subclass 500) online via the DHA portal",
-      "Pay visa fee AUD 1600",
+      "Pay visa fee AUD 2000",
       "After submitting the visa application, students need to complete biometrics & medical tests from DHA-appointed centers",
       "Processing time: 4-16 weeks (may vary)",
       "For students under 18 years, evidence of welfare and consent arrangements is mandatory",
