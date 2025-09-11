@@ -37,16 +37,29 @@ export async function generateMetadata({ params }) {
   const { course } = resolvedParams;
 
   const courseDetails = coursePages[course] || null;
-  return {
-    title: `${courseDetails.title} | Mentors'`,
-    description: courseDetails?.description,
-    keywords: [
-      courseDetails?.title,
-      "Mentors'",
-      "Education",
-      "Mentors' Learning",
-    ],
-  };
+  if (course == "advanced-writing-course") {
+    return {
+      title: `${courseDetails.page} | Mentors'`,
+      description: courseDetails?.sections?.[0]?.description,
+      keywords: [
+        courseDetails?.page,
+        "Mentors'",
+        "Education",
+        "Mentors' Learning",
+      ],
+    };
+  } else {
+    return {
+      title: `${courseDetails.title} | Mentors'`,
+      description: courseDetails?.description,
+      keywords: [
+        courseDetails?.title,
+        "Mentors'",
+        "Education",
+        "Mentors' Learning",
+      ],
+    };
+  }
 }
 
 export default async function CoursePage({ params }) {
