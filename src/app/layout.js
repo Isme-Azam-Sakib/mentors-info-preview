@@ -15,10 +15,10 @@ config.autoAddCss = false; // Disable automatic CSS addition by FontAwesome
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
-  title: "Mentors' Information Site",
-  description: "Your one-stop solution for all educational needs",
-};
+// export const metadata = {
+//   title: "Mentors' Information Site",
+//   description: "Your one-stop solution for all educational needs",
+// };
 
 export default async function RootLayout({ children }) {
   //get footer data
@@ -37,11 +37,11 @@ export default async function RootLayout({ children }) {
         {/* Meta Information */}
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content={metadata.description} />
+        {/* <meta name="description" content={metadata.description} />
         <meta
           name="keywords"
           content="Education, Learning, Mentors, Online Courses"
-        />
+        /> */}
         <meta name="author" content="Mentors Learning" />
 
         {/* Favicon */}
@@ -87,7 +87,7 @@ export default async function RootLayout({ children }) {
             });
           `}
         </Script>
-        <title>{metadata.title}</title>
+        {/* <title>{metadata.title}</title> */}
       </head>
       <body className={inter.className}>
         <PageViewTracker />

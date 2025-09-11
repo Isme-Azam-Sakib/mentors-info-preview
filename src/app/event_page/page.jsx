@@ -1,5 +1,19 @@
 import React from "react";
 import Event from "@/components/Event/Event";
+export const metadata = {
+  title: `Events | Mentors'`,
+  description: "Mentors' Events",
+  keywords: [
+    "Events",
+    "Mentors",
+    "Seminar",
+    "Assessment",
+    "Expo",
+    "Orientation",
+    "Application Day",
+    "Study Abroad",
+  ],
+};
 
 const page = async () => {
   //get event

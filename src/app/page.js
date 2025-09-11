@@ -9,6 +9,19 @@ import Meta from "@/components/Meta";
 import OtherLocation from "@/components/OtherLocation/OtherLocation";
 import ScrollEffectComponent from "@/components/ScrollEffect/ScrollEffectComponent";
 
+export const metadata = {
+  title: "Mentors' Information Site",
+  description: "Your one-stop solution for all educational needs",
+  keywords: [
+    "Mentors",
+    "Study abroad",
+    "Education",
+    "Mentors Learning",
+    "Batch schedule",
+    "Course Finder",
+  ],
+};
+
 export default async function Home() {
   //get location
   const locationDataRes = await fetch(
@@ -71,7 +84,7 @@ export default async function Home() {
 
   return (
     <main className={styles.main}>
-      <Meta title="Mentors' Information Site" />
+      {/* <Meta title="Mentors' Information Site" /> */}
       <HeroSection bannerData={bannerData?.content} />
       <ScrollEffectComponent platformData={platformData?.content} />
       <GBreak1 educationPlatformData={educationPlatformData?.content} />

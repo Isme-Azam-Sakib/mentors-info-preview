@@ -29,6 +29,18 @@ const countryPages = {
   ireland: irelandDetails,
 };
 
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
+  const { country } = resolvedParams;
+
+  const countryDetails = countryPages[country] || null;
+  return {
+    title: `${countryDetails.title} | Mentors'`,
+    description: countryDetails?.heroDescription,
+    keywords: [countryDetails?.title, "Mentors", "Study Abroad"],
+  };
+}
+
 export async function generateStaticParams() {
   return Object.keys(countryPages).map((country) => ({
     country,

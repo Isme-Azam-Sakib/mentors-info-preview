@@ -2,6 +2,19 @@ import React from "react";
 import BreadcrumbBanner from "@/components/Breadcrumb/BreadcrumbBanner";
 import FeeStructureTable from "@/components/courseFee/FeeStructureTable";
 
+export const metadata = {
+  title: `Course Fee | Mentors'`,
+  description: "Course, Test, Package, Registration Fees",
+  keywords: [
+    "Mentors",
+    "IELTS",
+    "PTE",
+    "SAT",
+    "MOCK",
+    "Course Fee, Test Fee, Package Fee, Registration Fee",
+  ],
+};
+
 async function CourseFeePage() {
   //get event
   const feesDataRes = await fetch(

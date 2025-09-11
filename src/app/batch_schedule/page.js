@@ -7,7 +7,10 @@ import BreadcrumbBanner from "@/components/Breadcrumb/BreadcrumbBanner";
 function BatchSchedulePage() {
   return (
     <>
-      <BreadcrumbBanner title="Batch Schedule" image="/images/batch_schedule.png" />
+      <BreadcrumbBanner
+        title="Batch Schedule"
+        image="/images/batch_schedule.png"
+      />
       <div className="ic_container">
         <Suspense fallback={<div>Loading Batch Schedule...</div>}>
           <Batch_Schedule />
