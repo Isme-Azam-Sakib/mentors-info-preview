@@ -3,10 +3,10 @@ import BreadcrumbBanner from "@/components/Breadcrumb/BreadcrumbBanner";
 import PartnerDetails from "../../components/Partner/PartnerDetails";
 
 export const metadata = {
-  title: `Partner | Mentors'`,
+  title: `Partners | Mentors'`,
   description: "Mentors' Partners",
   keywords: [
-    "Mentors",
+    "Mentors’",
     "Partners",
     "IELTS",
     "PTE",

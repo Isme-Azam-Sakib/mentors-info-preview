@@ -14,10 +14,10 @@ export const metadata = {
   title: "Mentors' Information Site",
   description: "Your one-stop solution for all educational needs",
   keywords: [
-    "Mentors",
+    "Mentors’",
     "Study abroad",
     "Education",
-    "Mentors Learning",
+    "Mentors’ Learning",
     "Batch schedule",
     "Course Finder",
   ],

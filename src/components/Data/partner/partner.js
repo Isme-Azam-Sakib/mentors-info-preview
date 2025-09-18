@@ -5,7 +5,7 @@ export const partnerData = [
     image: "/images/partners_new/GP-Star-Logo-Blue-icon.png",
     link: "#",
     description:
-      "Grameenphone GPStar is a premium loyalty program offering exclusive perks to valued GP users across Bangladesh. Through our partnership, GPStar members receive up to 35% off on select Mentors courses—making quality education more rewarding and accessible.",
+      "Grameenphone GPStar is a premium loyalty program offering exclusive perks to valued GP users across Bangladesh. Through our partnership, GPStar members receive up to 35% off on select Mentors’ courses—making quality education more rewarding and accessible.",
     hotline: "09610883388",
   },
   {
@@ -14,7 +14,7 @@ export const partnerData = [
     image: "/images/partners_new/OC.png",
     link: "#",
     description:
-      "Banglalink Orange Club is a rewards program for loyal Banglalink users, offering exclusive benefits across lifestyle and education. As partners, Orange Club members enjoy up to 20% off on select Mentors courses, supporting their journey toward academic and personal growth.",
+      "Banglalink Orange Club is a rewards program for loyal Banglalink users, offering exclusive benefits across lifestyle and education. As partners, Orange Club members enjoy up to 20% off on select Mentors’ courses, supporting their journey toward academic and personal growth.",
     hotline: "09610883388",
   },
   {
@@ -32,7 +32,7 @@ export const partnerData = [
     image: "/images/partners_new/uhomes_logo.png",
     link: "#",
     description:
-      "Uhomes.com is a trusted global platform for student accommodation, offering verified, affordable housing near universities worldwide. As a Mentors partner, Uhomes.com ensures students find safe, convenient living spaces to support their study abroad journey.",
+      "Uhomes.com is a trusted global platform for student accommodation, offering verified, affordable housing near universities worldwide. As a Mentors’ partner, Uhomes.com ensures students find safe, convenient living spaces to support their study abroad journey.",
     hotline: "09610883388",
   },
   {
@@ -50,7 +50,7 @@ export const partnerData = [
     image: "/images/partners_new/pizza hut.png",
     link: "#",
     description:
-      "Mentors’ partnered with Pizaa-Hut where the coupon holder mentors’ students will get free pan pizza at a min purchase of 500 BDT. Grab your Coupons from Mentors’ today!",
+      "Mentors’ partnered with Pizaa-Hut where the coupon holder Mentors’ students will get free pan pizza at a min purchase of 500 BDT. Grab your Coupons from Mentors’ today!",
     hotline: "09610883388",
   },
   {
@@ -68,7 +68,7 @@ export const partnerData = [
     image: "/images/partners_new/air-asia-logo-png_seeklogo-5027.png",
     link: "#",
     description:
-      "AirAsia is Asia’s leading low-cost airline, offering student-friendly fares and extensive international routes. In partnership with Mentors, AirAsia makes global education more accessible with affordable, hassle-free travel for Bangladeshi students.",
+      "AirAsia is Asia’s leading low-cost airline, offering student-friendly fares and extensive international routes. In partnership with Mentors’, AirAsia makes global education more accessible with affordable, hassle-free travel for Bangladeshi students.",
     hotline: "09610883388",
   },
   {
@@ -96,7 +96,7 @@ export const partnerData = [
     image: "/images/partners_new/Cresent.png",
     link: "#",
     description:
-      "Uttara Crescent Hospital is a trusted healthcare partner of Mentors, providing quality medical care and exclusive discounts for our students and staff. With expert doctors and modern facilities, they ensure students are health-ready before going abroad.",
+      "Uttara Crescent Hospital is a trusted healthcare partner of Mentors’, providing quality medical care and exclusive discounts for our students and staff. With expert doctors and modern facilities, they ensure students are health-ready before going abroad.",
     hotline: "09610883388",
   },
   {

@@ -299,5 +299,5 @@ export const australiaDetails = {
         "20% scholarship on tuition fees for undergraduate and postgraduate students",
     },
   ],
-  scholarshipIntroduction: `Mentors strive to achieve the best for students. Come with us and get access to excellent scholarship opportunities from top universities. Below is a list of scholarships offered by various universities for international students to support their academic journey.`,
+  scholarshipIntroduction: `Mentors’ strive to achieve the best for students. Come with us and get access to excellent scholarship opportunities from top universities. Below is a list of scholarships offered by various universities for international students to support their academic journey.`,
 };

@@ -42,7 +42,7 @@ export default async function RootLayout({ children }) {
           name="keywords"
           content="Education, Learning, Mentors, Online Courses"
         /> */}
-        <meta name="author" content="Mentors Learning" />
+        <meta name="author" content="Mentors’ Learning" />
 
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />

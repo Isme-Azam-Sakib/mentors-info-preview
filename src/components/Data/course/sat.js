@@ -40,7 +40,7 @@ export const sat = {
 
   packages: {
     p1: {
-      name: "MENTORS COURSE FEATURES",
+      name: "MENTORS’ COURSE FEATURES",
       module: {
         module1: {
           name: "Course Duration",
