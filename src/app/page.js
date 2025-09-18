@@ -8,6 +8,7 @@ import Event from "@/components/Event/Event";
 import Meta from "@/components/Meta";
 import OtherLocation from "@/components/OtherLocation/OtherLocation";
 import ScrollEffectComponent from "@/components/ScrollEffect/ScrollEffectComponent";
+import PartnerNew from "../components/Partner/PartnerNew";
 
 export const metadata = {
   title: "Mentors' Information Site",
@@ -98,6 +99,7 @@ export default async function Home() {
       </div>
       <Gbreak2 onlineLearningData={onlineLearningData?.content} />
       <Testimony testimonialData={testimonialData?.content} />
+      <PartnerNew />
       <Location dhakaBranches={dhakaBranches} />
       <section id="other-branches">
         <OtherLocation
