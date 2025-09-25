@@ -169,9 +169,9 @@ export default function Footer({ socialData }) {
                 <li>
                   <a href="/footer/franchise">Franchise</a>
                 </li>
-                {/* added break due to no content */}
-                <br />
-                {/* added break due to no content */}
+                <li>
+                  <a href="/partner">Partners</a>
+                </li>
                 <li>
                   <a href="https://www.youtube.com/channel/UCUuhh02bJ5Uj0_Cczbbavag">
                     Videos
