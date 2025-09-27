@@ -2,6 +2,7 @@
 import React from "react";
 import styles from "./Footer.module.css";
 import { useRouter } from "next/navigation";
+import IASBadge from "../IASBadge";
 
 export default function Footer({ socialData }) {
   const router = useRouter();
@@ -216,6 +217,7 @@ export default function Footer({ socialData }) {
                   </a>
                 </li>
               </ul>
+              <IASBadge />
             </div>
           </div>
           <div className={styles.footerBottom}>
