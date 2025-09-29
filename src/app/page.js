@@ -9,6 +9,7 @@ import Meta from "@/components/Meta";
 import OtherLocation from "@/components/OtherLocation/OtherLocation";
 import ScrollEffectComponent from "@/components/ScrollEffect/ScrollEffectComponent";
 import PartnerNew from "../components/Partner/PartnerNew";
+import Achievement from "../components/Achievement/Achievement";
 
 export const metadata = {
   title: "Mentors' Information Site",
@@ -88,6 +89,7 @@ export default async function Home() {
       {/* <Meta title="Mentors' Information Site" /> */}
       <HeroSection bannerData={bannerData?.content} />
       <ScrollEffectComponent platformData={platformData?.content} />
+      <Achievement />
       <GBreak1 educationPlatformData={educationPlatformData?.content} />
       <Event
         eventData={eventData?.data}

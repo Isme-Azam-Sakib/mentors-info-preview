@@ -217,7 +217,6 @@ export default function Footer({ socialData }) {
                   </a>
                 </li>
               </ul>
-              <IASBadge />
             </div>
           </div>
           <div className={styles.footerBottom}>
