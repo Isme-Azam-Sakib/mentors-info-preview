@@ -74,7 +74,7 @@ export const partnerData = [
   {
     id: 9,
     title: "Swing",
-    image: "/images/partners_new/swing.png",
+    image: "/images/partners_new/swing_updated.png",
     link: "#",
     description:
       "Swing Sports Essentials provides high-quality sports gear designed for performance, durability, and everyday athletic needs. As a proud Mentors' partner, they offer a flat 10% discount to all Mentors’ students.",
