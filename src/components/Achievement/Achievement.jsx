@@ -11,19 +11,20 @@ export default function Achievement() {
     },
     { id: 2, image: "/images/achievement/ged.png", alt: "GED" },
     { id: 3, image: "/images/achievement/PTE.png", alt: "PTE" },
+    { id: 4, image: "/images/achievement/AIRC_LOGO.png", alt: "AIRC" },
   ];
   return (
     <div className="ic_container">
-      <div className="block lg:flex my-10 bg-[#f9f9f9] p-10 shadow-md">
+      <div className="block lg:flex my-10 bg-[#f9f9f9] px-2 py-10 shadow-md">
         <div className="relative mx-auto w-[90%]">
           <div className="overflow-hidden">
             <div className="flex">
-              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-2">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div>
                   <IASBadge />
                 </div>
                 {achievementData?.map((item, index) => (
-                  <div key={index} className="p-2">
+                  <div key={index}>
                     <div>
                       <Image
                         src={item?.image || "/images/default.png"}
