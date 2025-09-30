@@ -101,7 +101,7 @@ export default function PartnerNew() {
           {/* Left arrow */}
           <button
             onClick={handlePrev}
-            className="absolute -left-3 top-11 z-10 flex h-6 w-6  items-center justify-center md:h-8 md:w-8 bg-white rounded-full shadow-md shadow-slate-400 p-2"
+            className="absolute -left-3 top-16 z-10 flex h-6 w-6  items-center justify-center md:h-8 md:w-8 bg-white rounded-full shadow-md shadow-slate-400 p-2"
           >
             <svg
               viewBox="0 0 1024 1024"
@@ -114,7 +114,7 @@ export default function PartnerNew() {
           {/* Right arrow */}
           <button
             onClick={handleNext}
-            className="absolute -right-3 top-11 z-10 flex h-6 w-6 items-center justify-center md:h-8 md:w-8 bg-white rounded-full shadow-md shadow-slate-400 p-2"
+            className="absolute -right-3 top-16 z-10 flex h-6 w-6 items-center justify-center md:h-8 md:w-8 bg-white rounded-full shadow-md shadow-slate-400 p-2"
           >
             <svg
               viewBox="0 0 1024 1024"
@@ -153,14 +153,14 @@ export default function PartnerNew() {
                     >
                       <div
                         // href={item?.link || "#"}
-                        className="block bg-[#F2F2F2] rounded-xl"
+                        className="block bg-white rounded-xl border-2 border-[#F2F2F2]"
                       >
                         <Image
                           src={item?.image || "/images/default.png"}
                           width={180}
-                          height={48}
+                          height={90}
                           alt={item?.title || `Slide ${item?.id}`}
-                          className="h-[100px] w-full object-contain px-4 py-3"
+                          className="w-full h-1/2 object-contain px-4 py-3"
                         />
                       </div>
                     </div>
