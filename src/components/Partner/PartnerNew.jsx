@@ -87,7 +87,7 @@ export default function PartnerNew() {
   return (
     <div className="ic_container">
       <div className="block lg:flex my-10">
-        <div className="relative mx-auto w-full lg:w-[20%] py-1 px-2 lg:px-0">
+        <div className="relative mx-auto w-full lg:w-[10%] py-1 px-2 lg:px-0">
           <p className="font-bold text-3xl">Our Partners</p>
           <Link
             href="/partner"
@@ -153,14 +153,14 @@ export default function PartnerNew() {
                     >
                       <div
                         // href={item?.link || "#"}
-                        className="block bg-white rounded-xl border-2 border-[#F2F2F2]"
+                        className="flex justify-center items-center bg-white rounded-xl border-2 border-[#F2F2F2]"
                       >
                         <Image
                           src={item?.image || "/images/default.png"}
-                          width={180}
-                          height={90}
+                          width={250}
+                          height={125}
                           alt={item?.title || `Slide ${item?.id}`}
-                          className="w-full h-1/2 object-contain px-4 py-3"
+                          className="w-[250px] object-contain px-4 py-3"
                         />
                       </div>
                     </div>
