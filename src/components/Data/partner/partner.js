@@ -53,15 +53,15 @@ export const partnerData = [
       "Mentors’ partnered with Pizaa-Hut where the coupon holder Mentors’ students will get free pan pizza at a min purchase of 500 BDT. Grab your Coupons from Mentors’ today!",
     hotline: "09610883388",
   },
-  {
-    id: 7,
-    title: "Malaysiaair",
-    image: "/images/partners_new/malaysia_airlines.png",
-    link: "#",
-    description:
-      "Malaysia Airlines is a premier international carrier known for its world-class service and extensive global network. As a proud Mentors’ partner, they offer our students exclusive discounts on flight bookings along with special baggage allowance benefits to support their study abroad journey.",
-    hotline: "09610883388",
-  },
+  // {
+  //   id: 7,
+  //   title: "Malaysiaair",
+  //   image: "/images/partners_new/malaysia_airlines.png",
+  //   link: "#",
+  //   description:
+  //     "Malaysia Airlines is a premier international carrier known for its world-class service and extensive global network. As a proud Mentors’ partner, they offer our students exclusive discounts on flight bookings along with special baggage allowance benefits to support their study abroad journey.",
+  //   hotline: "09610883388",
+  // },
   {
     id: 8,
     title: "Air Asia",
