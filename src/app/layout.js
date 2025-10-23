@@ -72,6 +72,18 @@ export default async function RootLayout({ children }) {
           integrity="sha384-DyZ88mC6Up2uqS4h/K+2pR9Cl/6gMe4rKHiMn3GcsElM0szYm4h/j74JN0bYZbt"
           crossOrigin="anonymous"
         />
+        {/* Google Tag Manager */}
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-MMM4PK3L');
+          `}
+        </Script>
+        {/* Google Tag Manager */}
+
         {/* Google Analytics script */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
@@ -90,6 +102,17 @@ export default async function RootLayout({ children }) {
         {/* <title>{metadata.title}</title> */}
       </head>
       <body className={inter.className}>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-MMM4PK3L"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          ></iframe>
+        </noscript>
+        {/* Google Tag Manager (noscript) */}
+
         <PageViewTracker />
         <Suspense fallback={<> Loading</>}>
           <Navbar />
