@@ -68,11 +68,11 @@ export const kids_english = {
       module: {
         module1: {
           name: "Course Duration",
-          classes: "4 months",
+          classes: "3 months (each level)",
         },
         module2: {
           name: "Number of live classes",
-          classes: "34",
+          classes: "24 (per level)",
         },
         module3: {
           name: "Class Duration",
@@ -80,11 +80,11 @@ export const kids_english = {
         },
         module4: {
           name: "Target Level",
-          classes: "A1-A2 CEFR (Beginner to Elementary)",
+          classes: "A1-A2 (Beginner to Elementary)",
         },
         module5: {
           name: "Students",
-          classes: "Bangladeshi children aged 4-9 years old",
+          classes: "Bangladeshi children aged 4-10 years old",
         },
       },
     },
@@ -95,10 +95,10 @@ export const kids_english = {
       money: "18400",
       is_popular: false,
       list: [
-        "4 Months",
+        "3 months (each level)",
         "1.5hr/class",
-        "34 Classes",
-        "A1-A2 CEFR (Beginner to Elementary)",
+        "24 (per level)",
+        "A1-A2 (Beginner to Elementary)",
       ],
     },
   },
