@@ -49,7 +49,7 @@ export const ielts = {
   },
   packages: {
     p1: {
-      name: "Crash Batches",
+      name: "Regular Batches",
       module: {
         module1: {
           name: "Reading Module",
@@ -69,7 +69,37 @@ export const ielts = {
         },
         module5: {
           name: "Speaking Module",
-          classes: "1 Preview classes",
+          classes: "5 Preview classes",
+        },
+      },
+      list: [
+        "& Unlimited interviews at the Support Center",
+        "Separate Class for GT candidates. GT classes are arranged as per the requirements of students of the Batches.",
+        "20 Mock Tests in a very conveniently set-up schedule",
+      ],
+    },
+    p2: {
+      name: "Crash Batches",
+      module: {
+        module1: {
+          name: "Reading Module",
+          classes: "4 classes",
+        },
+        module2: {
+          name: "Writing Module",
+          classes: "4 classes",
+        },
+        module3: {
+          name: "Listening Module",
+          classes: "4 classes",
+        },
+        module4: {
+          name: "Reading-Writing(review)",
+          classes: "2 classes",
+        },
+        module5: {
+          name: "Speaking Module",
+          classes: "2 Preview classes",
         },
       },
       list: [
@@ -78,7 +108,7 @@ export const ielts = {
         "10 Mock Tests in a very conveniently set-up schedule",
       ],
     },
-    p2: {
+    p3: {
       name: "Executive Batches",
       module: {
         module1: {
