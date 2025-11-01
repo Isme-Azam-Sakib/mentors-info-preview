@@ -53,23 +53,23 @@ export const ielts = {
       module: {
         module1: {
           name: "Reading Module",
-          classes: "4 classes",
+          classes: "5 classes",
         },
         module2: {
           name: "Writing Module",
-          classes: "7 classes",
+          classes: "8 classes",
         },
         module3: {
           name: "Listening Module",
-          classes: "8 classes",
+          classes: "6 classes",
         },
         module4: {
-          name: "Reading-Writing(review)",
+          name: "Review Class",
           classes: "6 classes",
         },
         module5: {
           name: "Speaking Module",
-          classes: "5 Preview classes",
+          classes: "5 classes",
         },
       },
       list: [
@@ -113,23 +113,23 @@ export const ielts = {
       module: {
         module1: {
           name: "Reading Module",
-          classes: "4 classes",
+          classes: "5 classes",
         },
         module2: {
           name: "Writing Module",
-          classes: "7 classes",
+          classes: "8 classes",
         },
         module3: {
           name: "Listening Module",
-          classes: "8 classes",
+          classes: "6 classes",
         },
         module4: {
-          name: "Reading-Writing(review)",
+          name: "Review Class",
           classes: "6 classes",
         },
         module5: {
           name: "Speaking Module",
-          classes: "5 Preview classes",
+          classes: "5 classes",
         },
       },
       list: [
