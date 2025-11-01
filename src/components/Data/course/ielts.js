@@ -94,12 +94,12 @@ export const ielts = {
           classes: "4 classes",
         },
         module4: {
-          name: "Reading-Writing(review)",
+          name: "Review Class",
           classes: "2 classes",
         },
         module5: {
           name: "Speaking Module",
-          classes: "2 Preview classes",
+          classes: "2 classes",
         },
       },
       list: [
