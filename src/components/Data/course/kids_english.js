@@ -92,7 +92,7 @@ export const kids_english = {
   price: {
     type1: {
       name: "Kid's English batch",
-      money: "18400",
+      money: "6000",
       is_popular: false,
       list: [
         "3 months (each level)",
