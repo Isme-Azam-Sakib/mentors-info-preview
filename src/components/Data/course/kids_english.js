@@ -3,7 +3,7 @@ export const kids_english = {
   title: "Kid's English",
   description:
     "Mentors’ Kids' English programme is designed to nurture the natural curiosity and creativity of children in Class 1 to 5. Tailored to suit young learners, this course combines fun, interactive lessons that engage visual, auditory, and kinaesthetic learning styles. By integrating stories, rhymes, games, and arts and crafts, we make learning English an enjoyable and effortless experience. The programme emphasizes building foundational communication skills, enhancing vocabulary, and fostering creativity, while providing a safe and encouraging environment for children to develop confidence and a love for the language. This course's goal is to make every child a global citizen by empowering them with the skills they need for a successful future and build the foundation for intermediate level English.",
-  image1: "/images/scrollEffect/mage1.png",
+  image1: "/images/scrollEffect/kid_english_class.jpg",
   // why_mentors: {
   //     description: "Kid's English score is internationally recognized as an English Language proficiency requirement for higher education, in almost all countries including the USA, the United Kingdom, Australia, Canada, and New Zealand. The highest possible band score is 9.0; most universities accept a score of 6.0 for undergraduate admission and 6.0-7.0 for graduate admission. There are two versions of the IELTS test.",
   //     imageUrl: '/images/IELTS.png'
