@@ -2,7 +2,7 @@ export const ielts = {
   bannerImage: "/images/breadcrumb_banner/1.jpg",
   title: "IELTS",
   description:
-    "The most popular English language proficiency test in the world, IELTS is recognized by more than 11,000 organizations in more than 140 countries, including the USA, UK, Canada, Australia, and New Zealand. proficiency. The highest possible band score is 9.0; most universities accept a score of 6.0 for undergraduate admission and 6.0-7.0 for graduate admission. There are two versions of the IELTS test.",
+    "The most popular English language proficiency test in the world, IELTS is recognized by more than 11,000 organizations in more than 140 countries, including the USA, UK, Canada, Australia, and New Zealand. proficiency. The highest possible band score is 9.0; most universities accept a score of 6.0-6.5 for undergraduate admission and 6.5-7.0 for graduate admission. There are two versions of the IELTS test.",
   image1: "/images/country/ielts_main_2.png",
   module1title: "Academic Module",
   module1des:
@@ -14,12 +14,12 @@ export const ielts = {
     {
       section: "Listening",
       timeAllotted: "30 minutes",
-      numberOfQuestions: "4 Sections",
+      numberOfQuestions: "4 parts",
     },
     {
       section: "Reading",
       timeAllotted: "60 minutes",
-      numberOfQuestions: "3 Passages",
+      numberOfQuestions: "3 sections",
     },
     {
       section: "Writing",
@@ -35,7 +35,7 @@ export const ielts = {
   why_mentors: {
     description: [
       "One stop service for IELTS- classes, registration and exam venue",
-      "Experience of almost two decades in the IELTS sector ",
+      "Experience of more than two decades in the IELTS sector ",
       "The best possible Instructors, who go through rigorous training period to ensure quality",
       "Up-to-date materials/ contents",
       "Student- friendly and appropriate course materials",
