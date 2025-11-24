@@ -1,5 +1,5 @@
 export const denmarkDetails = {
-  title: "Study in the Denmark",
+  title: "Study in Denmark",
   bannerImage: "/images/breadcrumb_banner/Flags/denmark-01.png",
   heroTitle: "Denmark at a Glance",
   heroDescription:

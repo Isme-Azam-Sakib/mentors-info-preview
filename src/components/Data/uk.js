@@ -250,7 +250,7 @@ export const ukDetails = {
         "Sometimes private companies or donors fund grants to foreign students. They are also more likely to target developing countries and minority groups, or in particular fields of study.",
     },
   ],
-  scholarshipIntroduction: `There are several scholarship options available for students looking to study in the USA.
+  scholarshipIntroduction: `There are several scholarship options available for students looking to study in the UK.
     These scholarships range from financial aid based on merit, need, or specific fields of study. Below is a list of scholarships
     that international students can apply for, providing them with excellent opportunities to achieve their academic goals.`,
 };

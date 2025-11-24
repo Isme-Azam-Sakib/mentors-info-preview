@@ -1,5 +1,5 @@
 export const irelandDetails = {
-  title: "Study in the Ireland",
+  title: "Study in Ireland",
   bannerImage: "/images/breadcrumb_banner/Flags/ireland-01.png",
   heroTitle: "Ireland at a Glance",
   heroDescription:

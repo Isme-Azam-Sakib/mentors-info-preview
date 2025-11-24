@@ -1,5 +1,5 @@
 export const australiaDetails = {
-  title: "Study in the Australia",
+  title: "Study in Australia",
   bannerImage: "/images/breadcrumb_banner/Flags/australia-01.png",
   heroTitle: "Australia at a Glance",
   heroDescription:
