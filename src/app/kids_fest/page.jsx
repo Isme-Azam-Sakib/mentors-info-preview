@@ -6,10 +6,9 @@ import { FaHome, FaWpforms } from "react-icons/fa";
 
 const page = () => {
   const bannerImage = "/images/breadcrumb_banner/website_kids_english.jpg";
-  const title = "Junior Kid Fest 2025";
+  const title = "Mentors' Kids' Fest";
   const subTitle = "Join Biggest Kids Festival of the Year!";
-  const description =
-    "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi doloribus quasi, perferendis nobis totam iure quidem blanditiis corrupti ab, nisi quae suscipit mollitia obcaecati, in placeat accusamus debitis illo vitae.";
+  const description = "";
   return (
     <>
       <BreadcrumbBanner image={bannerImage} />
@@ -17,7 +16,18 @@ const page = () => {
         <div className={styles.education_top}>
           <div className={styles.left}>
             <h1 className="fs_40">{title}</h1>
-            <p className="fs_18">{description}</p>
+            <p className="fs_18">
+              A fun-filled day will be held for kids, featuring a Spelling Bee
+              competition, Abacus Olympiad, vocabulary games, write-up contest,
+              exciting games and activities, experience zones, a parenting
+              session, puppet show, graduation ceremony, and a special celebrity
+              appearance. <br /> <br />
+              Join the Mentors&apos; Kids&apos; Fest at our Mirpur Branch on 9
+              January 2026 (Friday).
+              <br />
+              <br />
+              Ensure your child’s participation! Register now!
+            </p>
           </div>
           <div className={styles.right}>
             <img src={bannerImage} alt="Image 1" className={styles.image1} />
@@ -29,10 +39,11 @@ const page = () => {
           </p>
           <div className="flex justify-center items-center">
             <Link
-              href="/"
+              href="https://forms.gle/gR6hqmiT4ytsTaYk8"
+              target="_blank"
               className=" px-5 flex justify-center items-center py-3 text-sm font-medium leading-5 shadow-2xl text-white transition-all duration-400 border border-transparent rounded-lg focus:outline-none bg-rose-600 hover:bg-green-600"
             >
-              <FaWpforms className="text-2xl mx-2" /> Join/Register Now
+              <FaWpforms className="text-2xl mx-2" /> Register Now!
             </Link>
           </div>
         </div>
