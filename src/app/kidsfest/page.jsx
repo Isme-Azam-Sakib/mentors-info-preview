@@ -1,6 +1,4 @@
 import React from "react";
-import BreadcrumbBanner from "@/components/InnerBreadcrumb/BreadcrumbBanner";
-import styles from "../../components/Edu/EducationHeroSection/EducationHeroSection.module.css";
 import Link from "next/link";
 import { FaHome, FaWpforms } from "react-icons/fa";
 import Image from "next/image";
@@ -20,8 +18,8 @@ export const metadata = {
   ],
 };
 const page = () => {
-  const bannerImage = "/images/breadcrumb_banner/website_kids_english.jpg";
-  const sectionImage = "/images/fest/kids_fest.png";
+  const bannerImage = "/images/fest/kids_fest_banner.png";
+  const sectionImage = "/images/fest/kids_fest_section.png";
   const title = "Mentors' Kids' Fest";
   const subTitle = "Join Biggest Kids Festival of the Year!";
   const description = "";
@@ -36,24 +34,30 @@ const page = () => {
       }
     `}
       </style>
-
-      <BreadcrumbBanner image={bannerImage} />
-
+      <div>
+        <Image
+          width={1400}
+          height={470}
+          src={bannerImage}
+          alt="Event Banner"
+          className="w-full object-cover"
+        />
+      </div>
       <div className="relative my-14 px-10 md:px-0">
         {/* Floating bubble decorations */}
-        <div className="absolute -top-2 left-6 lg:left-20 w-10 h-10 bg-pink-300 rounded-full opacity-60 animate-[floatUp_4s_ease-in-out_infinite] z-30"></div>
-        <div className="absolute -top-2 right-6 lg:right-20 w-14 h-14 bg-blue-300 rounded-full opacity-60 animate-[floatUp_5s_ease-in-out_infinite] z-30"></div>
-        <div className="absolute bottom-20 left-10 w-8 h-8 bg-yellow-300 rounded-full opacity-60 animate-[floatUp_3.5s_ease-in-out_infinite]"></div>
+        <div className="absolute -top-2 left-4 lg:left-20 w-10 h-10 bg-pink-300 rounded-full opacity-60 animate-[floatUp_4s_ease-in-out_infinite] z-30"></div>
+        <div className="absolute -top-2 right-4 lg:right-20 w-14 h-14 bg-blue-300 rounded-full opacity-60 animate-[floatUp_5s_ease-in-out_infinite] z-30"></div>
+        <div className="absolute top-[600px] left-10 w-8 h-8 bg-yellow-300 rounded-full opacity-60 animate-[floatUp_3.5s_ease-in-out_infinite]"></div>
 
         {/* Main card */}
         <div
           className="flex flex-col md:flex-row items-center gap-10 
-      bg-gradient-to-br from-rose-50 via-pink-50 to-purple-50 
-       p-8 md:p-12 border border-pink-100
+      bg-gradient-to-br from-purple-100 via-pink-100 to-rose-200 
+       p-4 md:p-12 border border-pink-100
       relative overflow-hidden mt-5"
         >
           {/* Left */}
-          <div className="flex-1 relative z-10 px-10">
+          <div className="flex-1 relative z-10 px-2 lg:px-10">
             <h1 className="text-3xl md:text-5xl font-extrabold text-primary mb-4 leading-snug">
               {title}
             </h1>
@@ -75,13 +79,13 @@ const page = () => {
           </div>
 
           {/* Right */}
-          <div className="flex-1 flex justify-center relative z-10 px-10">
+          <div className="flex-1 flex justify-center relative z-10 px-5 lg:px-10">
             <Image
               width={300}
               height={250}
               src={sectionImage}
               alt="Event Banner"
-              className="rounded-2xl w-80 max-w-lg object-cover 
+              className="rounded-2xl w-72 lg:w-96 max-w-lg object-cover 
           transition-all duration-500 hover:scale-110 hover:rotate-3"
             />
           </div>
@@ -93,7 +97,7 @@ const page = () => {
 
         {/* Join Section */}
         <div className="w-full mt-16">
-          <p
+          {/* <p
             className="text-center text-3xl md:text-4xl font-extrabold 
         tracking-wide text-red2 mb-10 drop-shadow"
           >
@@ -112,6 +116,14 @@ const page = () => {
               <FaWpforms className="text-2xl" />
               Register Now!
             </Link>
+          </div> */}
+          <div className="w-full flex justify-center items-center">
+            <iframe
+              src="https://docs.google.com/forms/d/e/1FAIpQLSeqns8J0kyzugPvZJHDTnuAI3WS_M6zqCf-26HZE2lyK_25bQ/viewform?embedded=true"
+              marginHeight="0"
+              marginWidth="0"
+              className="w-full h-[2700px]"
+            ></iframe>
           </div>
         </div>
       </div>
