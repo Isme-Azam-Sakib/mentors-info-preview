@@ -22,7 +22,6 @@ const page = () => {
   const sectionImage = "/images/fest/kids_fest_section.png";
   const title = "Mentors' Kids' Fest";
   const subTitle = "Join Biggest Kids Festival of the Year!";
-  const description = "";
   return (
     <>
       <style>
