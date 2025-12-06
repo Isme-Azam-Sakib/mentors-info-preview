@@ -18,7 +18,7 @@ export const metadata = {
   ],
 };
 const page = () => {
-  const bannerImage = "/images/fest/kids_fest_banner.png";
+  const bannerImage = "/images/fest/kids_fest_banner_2.png";
   const sectionImage = "/images/fest/kids_fest_section.png";
   const title = "Mentors' Kids' Fest";
   const subTitle = "Join Biggest Kids Festival of the Year!";
