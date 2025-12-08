@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./Navbar.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -263,6 +263,7 @@ export default function Navbar() {
       imageLink: item?.imageLink,
     }).toString();
     router.push(`/branch_details/${item.label}?${queryParams}`);
+    toggleNavLinks();
   };
   const handleSubMenuItemDropdownToggle = () => {
     setOpen((prev) => !prev);
@@ -369,6 +370,26 @@ export default function Navbar() {
     },
   ];
 
+  const handleCall = () => {
+    window.location.href = "tel:09610883388";
+  };
+
+  useEffect(() => {
+    if (window.innerWidth <= 860) {
+      const onScroll = () => {
+        setNavLinksOpen(false);
+      };
+
+      // Attach scroll listener to window
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Optional: Also watch for resize, if viewport may change
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+      };
+    }
+  }, []);
+
   return (
     <div className={styles.WholeBar}>
       <ToastContainer />
@@ -387,7 +408,7 @@ export default function Navbar() {
                     value={searchQuery}
                     onChange={handleSearchChange}
                     onKeyDown={handleSearchKeyDown} // Listen for Enter key
-                    placeholder="Search education items..."
+                    placeholder="Search..."
                     className={`${styles.searchInput} ${
                       searchOpen ? styles.open : ""
                     } text-gray-600`}
@@ -429,7 +450,10 @@ export default function Navbar() {
                   </a>
                 </div>
                 <div>
-                  <a href="tel:+09610883388" className="cl_white nodecoration">
+                  <a
+                    href="tel:09610883388"
+                    className="cl_white nodecoration flex justify-center items-center"
+                  >
                     <FontAwesomeIcon
                       icon={faPhoneVolume}
                       className={styles.icon}
@@ -437,18 +461,23 @@ export default function Navbar() {
                     <span className={styles.hotline_number}>09610883388</span>
                   </a>
                 </div>
-                <div>
-                  <button className={styles.buttonImage}>
+                <div className="flex">
+                  <button onClick={handleCall} className={styles.buttonImage}>
                     {" "}
                     <FontAwesomeIcon
                       icon={faPhoneVolume}
                       className={styles.top_icon}
                     />{" "}
                   </button>
-                  <button className={styles.buttonImage}>
+                  <button
+                    onClick={() => {
+                      router.push("/");
+                    }}
+                    className={styles.buttonImage}
+                  >
                     {" "}
                     <FontAwesomeIcon
-                      icon={faPenToSquare}
+                      icon={faHome}
                       className={styles.top_icon}
                     />
                   </button>
@@ -466,7 +495,7 @@ export default function Navbar() {
                       router.push("/apply_online");
                     }}
                   >
-                    Apply Online
+                    Apply Study Abroad
                   </button>
                   <button
                     className={styles.button}
@@ -512,14 +541,26 @@ export default function Navbar() {
                     </Link>
                     {dropdownOpen.education && (
                       <div className={styles.dropdownContent}>
-                        <Link href="/batch_schedule" className="cl_red">
+                        <Link
+                          onClick={toggleNavLinks}
+                          href="/batch_schedule"
+                          className="cl_red"
+                        >
                           Batch Schedule
                         </Link>
-                        <Link href="/course-fee" className="cl_red">
+                        <Link
+                          onClick={toggleNavLinks}
+                          href="/course-fee"
+                          className="cl_red"
+                        >
                           Course Fees
                         </Link>
                         {educationItems.map((item, index) => (
-                          <Link key={index} href={item.url}>
+                          <Link
+                            onClick={toggleNavLinks}
+                            key={index}
+                            href={item.url}
+                          >
                             {item.text}
                           </Link>
                         ))}
@@ -539,11 +580,19 @@ export default function Navbar() {
                     </Link>
                     {dropdownOpen.studyAbroad && (
                       <div className={styles.dropdownContent}>
-                        <Link href={"/course-finder"} className="cl_red">
+                        <Link
+                          onClick={toggleNavLinks}
+                          href={"/course-finder"}
+                          className="cl_red"
+                        >
                           Course Finder
                         </Link>
                         {studyAbroadItems.map((item, index) => (
-                          <Link key={index} href={item.url}>
+                          <Link
+                            onClick={toggleNavLinks}
+                            key={index}
+                            href={item.url}
+                          >
                             {item.text}
                           </Link>
                         ))}
@@ -565,6 +614,7 @@ export default function Navbar() {
                     {dropdownOpen.mentors_learning && (
                       <div className={styles.dropdownContent}>
                         <a
+                          onClick={toggleNavLinks}
                           href={
                             "https://mentorslearning.com/categoryLive/live-courses"
                           }
@@ -573,12 +623,17 @@ export default function Navbar() {
                           Live Courses
                         </a>
                         <a
+                          onClick={toggleNavLinks}
                           href={"https://mentorslearning.com/tests"}
                           target="_blank"
                         >
                           Tests
                         </a>
-                        <a href={"https://mentorslearning.com"} target="_blank">
+                        <a
+                          onClick={toggleNavLinks}
+                          href={"https://mentorslearning.com"}
+                          target="_blank"
+                        >
                           Recorded Courses
                         </a>
                       </div>

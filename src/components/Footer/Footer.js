@@ -2,6 +2,7 @@
 import React from "react";
 import styles from "./Footer.module.css";
 import { useRouter } from "next/navigation";
+import IASBadge from "../IASBadge";
 
 export default function Footer({ socialData }) {
   const router = useRouter();
@@ -169,9 +170,9 @@ export default function Footer({ socialData }) {
                 <li>
                   <a href="/footer/franchise">Franchise</a>
                 </li>
-                {/* added break due to no content */}
-                <br />
-                {/* added break due to no content */}
+                <li>
+                  <a href="/partner">Partners</a>
+                </li>
                 <li>
                   <a href="https://www.youtube.com/channel/UCUuhh02bJ5Uj0_Cczbbavag">
                     Videos

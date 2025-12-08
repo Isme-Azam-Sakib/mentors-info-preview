@@ -31,36 +31,31 @@ function Batch_Schedule() {
     const fetchCourses = async () => {
       try {
         const response = await fetch(
-          `/api/getCourses?branch_name=${encodeURIComponent(location)}`
+          `${
+            process.env.NEXT_PUBLIC_API_URL
+          }/batch-courses?branch_name=${encodeURIComponent(location)}`
         );
+
         const data = await response.json();
 
-        if (data.success) {
-          setCourses([]);
-          // Process courses to extract unique part after '-'
-          // const processedCourses = data.data.map((courseItem) => {
-          //   const parts = courseItem?.batch_course.split("-");
-          //   return parts.length > 1
-          //     ? parts.slice(1).join("-").trim() // Combine everything after the first part
-          //     : courseItem?.batch_course.trim();
-          // });
-          // // Deduplicate courses
-          // const uniqueCourses = [...new Set(processedCourses)];
+        if (data?.success) {
+          // Laravel returns: { success: true, data: [ { course_fullname: "" } ] }
           setCourses(data?.data);
         } else {
           setCourses([]);
         }
       } catch (error) {
+        // console.error("Error fetching courses:", error);
         setCourses([]);
       }
     };
+
     if (location !== "") {
       fetchCourses();
     }
   }, [location]);
 
   const handleSearch = async () => {
-    // Input validation
     if (!location || !course) {
       if (!location) {
         alert("Please select a location.");
@@ -71,36 +66,39 @@ function Batch_Schedule() {
         return;
       }
 
-      setNotFound(false); // Reset "Not Found" state
+      setNotFound(false);
       return;
     }
 
     setLoading(true);
-    setNotFound(false); // Reset "Not Found" state
+    setNotFound(false);
 
     try {
       const encodedLocation = encodeURIComponent(location);
       const encodedCourse = encodeURIComponent(course);
+
       const response = await fetch(
-        `/api/batch-schedule?location=${encodedLocation}&course=${encodedCourse}`
+        `${process.env.NEXT_PUBLIC_API_URL}/batches-details?location=${encodedLocation}&course=${encodedCourse}`
       );
 
       const text = await response.text();
 
       if (response.ok) {
-        const data = JSON.parse(text); // Parse only if it's valid JSON
-        if (data.success && data.data.length > 0) {
-          setResults(data.data);
-          setNotFound(false); // Results found
+        const data = JSON.parse(text);
+
+        if (data?.success && data?.data.length > 0) {
+          setResults(data?.data);
+          setNotFound(false);
         } else {
           setResults([]);
-          setNotFound(true); // No results found
+          setNotFound(true);
         }
       } else {
-        setNotFound(true); // Handle as "Not Found"
+        setNotFound(true);
       }
     } catch (error) {
-      setNotFound(true); // Handle as "Not Found"
+      // console.error("Search error:", error);
+      setNotFound(true);
     } finally {
       setLoading(false);
     }
@@ -135,8 +133,7 @@ function Batch_Schedule() {
             {courses.length > 0 &&
               courses.map((courseItem, index) => (
                 <option key={index} value={courseItem?.course_fullname}>
-                  {courseItem?.course_fullname}
-                  // {courseItem?.batch_course}
+                  {courseItem?.course_fullname || courseItem?.batch_course}
                 </option>
               ))}
           </select>

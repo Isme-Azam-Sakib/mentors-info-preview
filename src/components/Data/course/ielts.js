@@ -2,7 +2,7 @@ export const ielts = {
   bannerImage: "/images/breadcrumb_banner/1.jpg",
   title: "IELTS",
   description:
-    "The most popular English language proficiency test in the world, IELTS is recognized by more than 11,000 organizations in more than 140 countries, including the USA, UK, Canada, Australia, and New Zealand. proficiency. The highest possible band score is 9.0; most universities accept a score of 6.0 for undergraduate admission and 6.0-7.0 for graduate admission. There are two versions of the IELTS test.",
+    "The most popular English language proficiency test in the world, IELTS is recognized by more than 11,000 organizations in more than 140 countries, including the USA, UK, Canada, Australia, and New Zealand. proficiency. The highest possible band score is 9.0; most universities accept a score of 6.0-6.5 for undergraduate admission and 6.5-7.0 for graduate admission. There are two versions of the IELTS test.",
   image1: "/images/country/ielts_main_2.png",
   module1title: "Academic Module",
   module1des:
@@ -14,12 +14,12 @@ export const ielts = {
     {
       section: "Listening",
       timeAllotted: "30 minutes",
-      numberOfQuestions: "4 Sections",
+      numberOfQuestions: "4 parts",
     },
     {
       section: "Reading",
       timeAllotted: "60 minutes",
-      numberOfQuestions: "3 Passages",
+      numberOfQuestions: "3 sections",
     },
     {
       section: "Writing",
@@ -35,7 +35,7 @@ export const ielts = {
   why_mentors: {
     description: [
       "One stop service for IELTS- classes, registration and exam venue",
-      "Experience of almost two decades in the IELTS sector ",
+      "Experience of more than two decades in the IELTS sector ",
       "The best possible Instructors, who go through rigorous training period to ensure quality",
       "Up-to-date materials/ contents",
       "Student- friendly and appropriate course materials",
@@ -49,6 +49,36 @@ export const ielts = {
   },
   packages: {
     p1: {
+      name: "Regular Batches",
+      module: {
+        module1: {
+          name: "Reading Module",
+          classes: "5 classes",
+        },
+        module2: {
+          name: "Writing Module",
+          classes: "8 classes",
+        },
+        module3: {
+          name: "Listening Module",
+          classes: "6 classes",
+        },
+        module4: {
+          name: "Review Class",
+          classes: "6 classes",
+        },
+        module5: {
+          name: "Speaking Module",
+          classes: "5 classes",
+        },
+      },
+      list: [
+        "& Unlimited interviews at the Support Center",
+        "Separate Class for GT candidates. GT classes are arranged as per the requirements of students of the Batches.",
+        "20 Mock Tests in a very conveniently set-up schedule",
+      ],
+    },
+    p2: {
       name: "Crash Batches",
       module: {
         module1: {
@@ -57,19 +87,19 @@ export const ielts = {
         },
         module2: {
           name: "Writing Module",
-          classes: "7 classes",
+          classes: "4 classes",
         },
         module3: {
           name: "Listening Module",
-          classes: "8 classes",
+          classes: "4 classes",
         },
         module4: {
-          name: "Reading-Writing(review)",
-          classes: "6 classes",
+          name: "Review Class",
+          classes: "2 classes",
         },
         module5: {
           name: "Speaking Module",
-          classes: "1 Preview classes",
+          classes: "2 classes",
         },
       },
       list: [
@@ -78,28 +108,28 @@ export const ielts = {
         "10 Mock Tests in a very conveniently set-up schedule",
       ],
     },
-    p2: {
+    p3: {
       name: "Executive Batches",
       module: {
         module1: {
           name: "Reading Module",
-          classes: "4 classes",
+          classes: "5 classes",
         },
         module2: {
           name: "Writing Module",
-          classes: "7 classes",
+          classes: "8 classes",
         },
         module3: {
           name: "Listening Module",
-          classes: "8 classes",
+          classes: "6 classes",
         },
         module4: {
-          name: "Reading-Writing(review)",
+          name: "Review Class",
           classes: "6 classes",
         },
         module5: {
           name: "Speaking Module",
-          classes: "5 Preview classes",
+          classes: "5 classes",
         },
       },
       list: [

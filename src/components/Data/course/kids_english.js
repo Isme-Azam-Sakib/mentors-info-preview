@@ -3,7 +3,7 @@ export const kids_english = {
   title: "Kid's English",
   description:
     "Mentors’ Kids' English programme is designed to nurture the natural curiosity and creativity of children in Class 1 to 5. Tailored to suit young learners, this course combines fun, interactive lessons that engage visual, auditory, and kinaesthetic learning styles. By integrating stories, rhymes, games, and arts and crafts, we make learning English an enjoyable and effortless experience. The programme emphasizes building foundational communication skills, enhancing vocabulary, and fostering creativity, while providing a safe and encouraging environment for children to develop confidence and a love for the language. This course's goal is to make every child a global citizen by empowering them with the skills they need for a successful future and build the foundation for intermediate level English.",
-  image1: "/images/scrollEffect/mage1.png",
+  image1: "/images/scrollEffect/kid_english_class.jpg",
   // why_mentors: {
   //     description: "Kid's English score is internationally recognized as an English Language proficiency requirement for higher education, in almost all countries including the USA, the United Kingdom, Australia, Canada, and New Zealand. The highest possible band score is 9.0; most universities accept a score of 6.0 for undergraduate admission and 6.0-7.0 for graduate admission. There are two versions of the IELTS test.",
   //     imageUrl: '/images/IELTS.png'
@@ -68,11 +68,11 @@ export const kids_english = {
       module: {
         module1: {
           name: "Course Duration",
-          classes: "4 months",
+          classes: "3 months (each level)",
         },
         module2: {
           name: "Number of live classes",
-          classes: "34",
+          classes: "24 (per level)",
         },
         module3: {
           name: "Class Duration",
@@ -80,11 +80,11 @@ export const kids_english = {
         },
         module4: {
           name: "Target Level",
-          classes: "A1-A2 CEFR (Beginner to Elementary)",
+          classes: "A1-A2 (Beginner to Elementary)",
         },
         module5: {
           name: "Students",
-          classes: "Bangladeshi children aged 4-9 years old",
+          classes: "Bangladeshi children aged 4-10 years old",
         },
       },
     },
@@ -92,13 +92,13 @@ export const kids_english = {
   price: {
     type1: {
       name: "Kid's English batch",
-      money: "18400",
+      money: "6000",
       is_popular: false,
       list: [
-        "4 Months",
+        "3 months (each level)",
         "1.5hr/class",
-        "34 Classes",
-        "A1-A2 CEFR (Beginner to Elementary)",
+        "24 (per level)",
+        "A1-A2 (Beginner to Elementary)",
       ],
     },
   },

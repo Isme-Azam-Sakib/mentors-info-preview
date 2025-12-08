@@ -32,6 +32,35 @@ const coursePages = {
   sat: sat,
   after_ssc_english: after_ssc_english,
 };
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
+  const { course } = resolvedParams;
+
+  const courseDetails = coursePages[course] || null;
+  if (course == "advanced-writing-course") {
+    return {
+      title: `${courseDetails.page} | Mentors'`,
+      description: courseDetails?.sections?.[0]?.description,
+      keywords: [
+        courseDetails?.page,
+        "Mentors'",
+        "Education",
+        "Mentors' Learning",
+      ],
+    };
+  } else {
+    return {
+      title: `${courseDetails.title} | Mentors'`,
+      description: courseDetails?.description,
+      keywords: [
+        courseDetails?.title,
+        "Mentors'",
+        "Education",
+        "Mentors' Learning",
+      ],
+    };
+  }
+}
 
 export default async function CoursePage({ params }) {
   // Ensure params is awaited before accessing properties
@@ -43,7 +72,7 @@ export default async function CoursePage({ params }) {
   if (!courseDetails) {
     return <div>Course not found</div>;
   }
-
+  console.log(courseDetails);
   return (
     <Suspense fallback={<p>Loading...</p>}>
       {course == "advanced-writing-course" ? (

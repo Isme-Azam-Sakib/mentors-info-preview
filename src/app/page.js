@@ -8,6 +8,21 @@ import Event from "@/components/Event/Event";
 import Meta from "@/components/Meta";
 import OtherLocation from "@/components/OtherLocation/OtherLocation";
 import ScrollEffectComponent from "@/components/ScrollEffect/ScrollEffectComponent";
+import PartnerNew from "../components/Partner/PartnerNew";
+import Achievement from "../components/Achievement/Achievement";
+
+export const metadata = {
+  title: "Mentors' Information Site",
+  description: "Your one-stop solution for all educational needs",
+  keywords: [
+    "Mentors’",
+    "Study abroad",
+    "Education",
+    "Mentors’ Learning",
+    "Batch schedule",
+    "Course Finder",
+  ],
+};
 
 export default async function Home() {
   //get location
@@ -71,9 +86,10 @@ export default async function Home() {
 
   return (
     <main className={styles.main}>
-      <Meta title="Mentors' Information Site" />
+      {/* <Meta title="Mentors' Information Site" /> */}
       <HeroSection bannerData={bannerData?.content} />
       <ScrollEffectComponent platformData={platformData?.content} />
+      <Achievement />
       <GBreak1 educationPlatformData={educationPlatformData?.content} />
       <Event
         eventData={eventData?.data}
@@ -85,6 +101,7 @@ export default async function Home() {
       </div>
       <Gbreak2 onlineLearningData={onlineLearningData?.content} />
       <Testimony testimonialData={testimonialData?.content} />
+      <PartnerNew />
       <Location dhakaBranches={dhakaBranches} />
       <section id="other-branches">
         <OtherLocation

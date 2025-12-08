@@ -40,7 +40,7 @@ export const sat = {
 
   packages: {
     p1: {
-      name: "MENTORS COURSE FEATURES",
+      name: "MENTORS’ COURSE FEATURES",
       module: {
         module1: {
           name: "Course Duration",
@@ -69,19 +69,19 @@ export const sat = {
       name: "SAT",
       money: "15525",
       is_popular: false,
-      list: ["1.5 Months", "3 Days/Week", "30 Classes", "20 Mock Tests"],
+      list: ["2-2.5 Months", "3 Days/Week", "23 Classes", "5 Mock Tests"],
     },
     type2: {
       name: "SAT + IELTS Regular",
       money: "22500",
       is_popular: false,
-      list: ["1.5 Months", "3 Days/Week", "30 Classes", "20 Mock Tests"],
+      list: ["5.5-6 Months", "3 Days/Week", "53 Classes", "25 Mock Tests"],
     },
     type3: {
       name: "SAT + IELTS Crash",
       money: "19000",
       is_popular: true,
-      list: ["1.5 Months", "3 Days/Week", "30 Classes", "20 Mock Tests"],
+      list: ["4 Months", "3 Days/Week", "39 Classes", "15 Mock Tests"],
     },
   },
   // free_material: {

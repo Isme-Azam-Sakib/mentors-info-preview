@@ -27,7 +27,7 @@ function RequestCallPage() {
     Kalabagan: "taslima@mentors.com.bd",
     Banani: "mustarin.mentors@gmail.com",
     Mirpur: "badhon@mentors.com.bd",
-    Mouchak: "mouchak@mentors.Com.bd",
+    Mouchak: "mouchak@mentors.com.bd",
     "Uttara 1": ["sathi@mentors.com.bd", "sajib@mentors.com.bd"],
     "Uttara 2": "atia@mentors.com.bd",
     Wari: "anwar@mentors.com.bd",
@@ -69,32 +69,24 @@ function RequestCallPage() {
       return;
     }
 
-    // EmailJS: Send email to branch manager
     const branchManagerEmail = branchEmails[branch];
-    const emailTemplateParams = {
-      name,
-      mobile,
-      branch,
-      email,
-      message: `A new call request has been submitted. Please contact at ${mobile}. 
-For more details: 
-Name: ${name}, 
-Email: ${email}, 
-Mobile: ${mobile}, 
-Branch: ${branch}`,
-      from_name: name,
-      to_name: "Dear Concern",
-      to_email: Array.isArray(branchManagerEmail)
-        ? branchManagerEmail.join(",")
-        : branchManagerEmail,
-    };
 
     try {
-      const emailResponse = await emailjs.send(
-        "service_1fmfmxp", // Replace with your EmailJS service ID
-        "template_28xq639", // Replace with your EmailJS template ID
-        emailTemplateParams,
-        "USZml7_VqvIh6vsnI" // Replace with your EmailJS public key
+      const emailResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/request-call`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: formData?.name,
+            phone: formData?.mobile,
+            email: formData?.email,
+            branch: formData?.branch,
+            to_email: branchManagerEmail || null,
+          }),
+        }
       );
     } catch (emailError) {
       console.error("Error sending email:", emailError);

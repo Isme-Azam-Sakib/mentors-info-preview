@@ -26,7 +26,7 @@ export const pte = {
       module: {
         module1: {
           name: "Speaking Module",
-          classes: "5 Classes",
+          classes: "7 Classes",
         },
         module2: {
           name: "Writing Module",
@@ -63,7 +63,7 @@ export const pte = {
       module: {
         module1: {
           name: "Speaking Module",
-          classes: "5 Classes",
+          classes: "7 Classes",
         },
         module2: {
           name: "Writing Module",
@@ -104,7 +104,7 @@ export const pte = {
       list: [
         "2 Months",
         "3 Days/Week",
-        "22 Classes",
+        "24 Classes",
         "5 Mock Tests with AI scoring",
         "Support Centre FREE",
       ],
@@ -116,7 +116,7 @@ export const pte = {
       list: [
         "2 Months",
         "3 Days/Week",
-        "22 Classes",
+        "24 Classes",
         "5 Mock Tests with AI scoring",
         "Support Centre FREE",
       ],
