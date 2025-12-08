@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { Dropdown } from "antd";
 
 export default function Navbar() {
   const router = useRouter();
@@ -254,6 +255,11 @@ export default function Navbar() {
       email: "info@mentors.com.bd",
     },
   ];
+  const closeAllMenus = () => {
+    setOpen(false);
+    setActiveSubMenu(null);
+  };
+
   const handleSubMenuClick = (item) => {
     const queryParams = new URLSearchParams({
       name: item?.label,
@@ -262,13 +268,13 @@ export default function Navbar() {
       phone: item?.education,
       imageLink: item?.imageLink,
     }).toString();
+
+    closeAllMenus();
+    toggleNavLinks?.();
+
     router.push(`/branch_details/${item.label}?${queryParams}`);
-    toggleNavLinks();
   };
-  const handleSubMenuItemDropdownToggle = () => {
-    setOpen((prev) => !prev);
-    setActiveSubMenu(null);
-  };
+
   const items = [
     {
       key: "1",
@@ -389,6 +395,53 @@ export default function Navbar() {
       };
     }
   }, []);
+
+  const dropdownUI = (
+    <div className="w-full bg-white border rounded-sm shadow-lg z-20">
+      {items.map((item) => (
+        <div
+          key={item.key}
+          className="relative group"
+          onMouseEnter={() => setActiveSubMenu(item.key)}
+          onMouseLeave={() => setActiveSubMenu(null)}
+        >
+          <button
+            className="w-full flex items-center justify-between text-left text-[14px] 
+                       px-5 py-1.5 bg-[#f9f9f9] hover:bg-gray-100 text-[#6b6b6b] 
+                       hover:text-[#a00] border-b border-gray-200"
+          >
+            {item.label}
+            <FontAwesomeIcon icon={faCaretRight} />
+          </button>
+
+          {/* SUBMENU — Mobile below, Desktop right */}
+          {activeSubMenu === item.key && (
+            <div
+              className="
+                absolute 
+                left-0 top-full               /* mobile: below */
+                lg:left-full lg:top-0         /* desktop: right */
+                bg-gray-50 border rounded-sm shadow-md z-30 
+                w-full lg:w-auto
+              "
+            >
+              {item.children.map((child) => (
+                <button
+                  key={child.key}
+                  onClick={() => handleSubMenuClick(child)}
+                  className="w-full text-left text-[14px] px-5 py-1.5 bg-[#f9f9f9]
+                             hover:bg-gray-100 hover:text-[#a00] text-[#6b6b6b]
+                             border-b border-gray-200"
+                >
+                  {child.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div className={styles.WholeBar}>
@@ -639,59 +692,24 @@ export default function Navbar() {
                       </div>
                     )}
                   </div>
-                  <div className="relative inline-block">
-                    {/* Main dropdown toggle button */}
+                  <Dropdown
+                    open={open}
+                    onOpenChange={(v) => {
+                      setOpen(v);
+                      if (!v) setActiveSubMenu(null); // Reset submenu when dropdown closes
+                    }}
+                    trigger={["hover"]}
+                    placement="bottomLeft"
+                    dropdownRender={() => dropdownUI}
+                  >
                     <button
-                      onMouseEnter={handleSubMenuItemDropdownToggle}
-                      onClick={handleSubMenuItemDropdownToggle}
-                      className="flex items-center px-4 py-2 text-sm  text-[#6b6b6b] hover:text-[#a00] rounded-md focus:outline-none"
+                      onClick={() => setOpen(true)} // mobile tap behavior
+                      className="flex items-center px-4 py-2 text-sm text-[#6b6b6b] hover:text-[#a00]"
                     >
                       Test Centers
                       <FontAwesomeIcon icon={faCaretDown} className="ml-2" />
                     </button>
-
-                    {/* Dropdown menu */}
-                    {open && (
-                      <div
-                        className="absolute left-0 mt-2 w-full bg-white border rounded-sm shadow-lg z-10"
-                        onMouseLeave={() => setOpen(false)}
-                      >
-                        {items.map((item) => (
-                          <div key={item.key} className="relative">
-                            <button
-                              onMouseEnter={() =>
-                                setActiveSubMenu(
-                                  activeSubMenu === item.key ? null : item.key
-                                )
-                              }
-                              className="w-full text-left text-[14px] px-5 py-2 bg-[#f9f9f9] hover:bg-gray-100 text-[#6b6b6b] hover:text-[#a00] border-b-2 border-gray-200"
-                            >
-                              {item.label}
-                              <FontAwesomeIcon
-                                icon={faCaretRight}
-                                className="ml-2"
-                              />
-                            </button>
-
-                            {/* Submenu */}
-                            {activeSubMenu === item.key && (
-                              <div className="absolute left-0 sm:left-0 lg:left-full top-full sm:top-full lg:top-0 mt-2 w-auto bg-gray-50 border rounded-sm shadow-md z-20">
-                                {item.children.map((child) => (
-                                  <button
-                                    key={child.key}
-                                    onClick={() => handleSubMenuClick(child)}
-                                    className="w-full text-left text-[14px] px-5 py-2 bg-[#f9f9f9] hover:bg-gray-100 text-[#6b6b6b] hover:text-[#a00] border-b-2 border-gray-200"
-                                  >
-                                    {child.label}
-                                  </button>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  </Dropdown>
                 </div>
               </div>
               <div className={styles.bottomBar_right}>
