@@ -18,7 +18,7 @@ export const metadata = {
   ],
 };
 const page = () => {
-  const bannerImage = "/images/fest/kids_fest_banner_updated.png";
+  const bannerImage = "/images/fest/kids_fest_16_updated.jpg";
   const sectionImage = "/images/fest/kids_fest_section.png";
   const title = "Mentors' Kids' Fest";
   const subTitle = "Join Biggest Kids Festival of the Year!";
@@ -69,7 +69,7 @@ const page = () => {
               appearance.
               <br />
               <br />
-              Join the Mentors&apos; Kids&apos; Fest at our Mirpur Branch on 9
+              Join the Mentors&apos; Kids&apos; Fest at our Mirpur Branch on 16
               January 2026 (Friday).
               <br />
               <br />
