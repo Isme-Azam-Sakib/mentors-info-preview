@@ -70,7 +70,7 @@ const page = () => {
               <br />
               <br />
               Join the Mentors&apos; Kids&apos; Fest at our Mirpur Branch on 16
-              January 2026 (Tuesday).
+              January 2026 (Friday).
               <br />
               <br />
               Ensure your child’s participation! Register now!
