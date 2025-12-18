@@ -304,18 +304,18 @@ const Page = () => {
           onChange={handleChange}
         >
           <option value="">Select Course</option>
-          <option value="ielts">IELTS</option>
-          <option value="after_ssc">After SSC</option>
-          <option value="bba">BBA</option>
-          <option value="mba">MBA</option>
-          <option value="foundation_grammar_writing">
+          <option value="IELTS">IELTS</option>
+          <option value="After SSC">After SSC</option>
+          <option value="BBA">BBA</option>
+          <option value="MBA">MBA</option>
+          <option value="Foundation Grammar & Writing">
             Foundation Grammar & Writing
           </option>
-          <option value="spoken_english">Spoken English</option>
-          <option value="pte">PTE</option>
-          <option value="sat">SAT</option>
-          <option value="ged">GED</option>
-          <option value="kid's_english">Kids&apos; English</option>
+          <option value="Spoken English">Spoken English</option>
+          <option value="PTE">PTE</option>
+          <option value="SAT">SAT</option>
+          <option value="GED">GED</option>
+          <option value="Kid's English">Kids&apos; English</option>
         </select>
 
         <label className={styles.label}>Do you have any disability? *</label>
