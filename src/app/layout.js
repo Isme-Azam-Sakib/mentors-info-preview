@@ -1,11 +1,12 @@
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
-import Footer from "@/components/Footer/Footer";
+import FooterNew from "@/components/FooterNew";
 import NProgressHandler from "@/components/NProgressHandler";
 import { Suspense } from "react";
 import Chatbot from "@/components/MentorsAI/ChatBot";
+import { LeadCollectModalProvider } from "@/contexts/LeadCollectModalContext";
 
 // Import FontAwesome styles globally
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -13,7 +14,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import PageViewTracker from "./analytics/PageViewTracker";
 config.autoAddCss = false; // Disable automatic CSS addition by FontAwesome
 
-const inter = Inter({ subsets: ["latin"] });
+const manrope = Manrope({ subsets: ["latin"] });
 
 // export const metadata = {
 //   title: "Mentors' Information Site",
@@ -101,7 +102,7 @@ export default async function RootLayout({ children }) {
         </Script>
         {/* <title>{metadata.title}</title> */}
       </head>
-      <body className={inter.className}>
+      <body className={`${manrope.className} bg-bgMain`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -114,13 +115,15 @@ export default async function RootLayout({ children }) {
         {/* Google Tag Manager (noscript) */}
 
         <PageViewTracker />
-        <Suspense fallback={<> Loading</>}>
-          <Navbar />
-          <NProgressHandler />
-          <Chatbot />
-          <main>{children}</main>
-          <Footer socialData={footerData?.data?.social_links} />
-        </Suspense>
+        <LeadCollectModalProvider>
+          <Suspense fallback={<> Loading</>}>
+            <Navbar />
+            <NProgressHandler />
+            <Chatbot />
+            <main>{children}</main>
+            <FooterNew socialData={footerData?.data?.social_links} />
+          </Suspense>
+        </LeadCollectModalProvider>
       </body>
     </html>
   );

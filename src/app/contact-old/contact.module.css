@@ -1,0 +1,53 @@
+.locations {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 0 40px;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  background: url('/images/map.png') no-repeat;
+  background-size: cover;
+}
+
+.slip {
+  width: 100%;
+  height: auto;
+}
+
+.background {
+  background-color: #F8F8F8;
+}
+
+.messageBox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4% 0;
+}
+
+@media only screen and (max-width: 991px) {
+  .locations {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 40px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .locations {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 0 40px;
+  }
+  
+  .messageBox {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4% 0;
+  }
+}

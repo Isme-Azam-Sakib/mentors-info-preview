@@ -1,3 +1,4 @@
+@import "~@flaticon/flaticon-uicons/css/all/all";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,12 +14,14 @@
 
   --red: #b51d21;
   --red2: #b51d21bf;
-  --primary: #b51d21;
   --blue: #0e1726;
-
+  
   --orange: #fe4646;
   --orange2: #ff9415;
-
+  
+  --background: #f9f9f9;
+  --gray: #f2f2f2;
+  
   --grey: #333f48;
   --grey2: #575555;
   --grey3: #f7f7fa;
@@ -29,9 +32,20 @@
   --grey8: #a4a0a0;
   --grey9: #8f95b2;
   --grey10: #d8dae5;
+
+
+  /* new colors */
+  --accent: #D71921;
+  --bg-main: #F9F9F9;
+  --bg-secondary: #F2F2F2;
+  --body-text: #525252;
+  --heading-color: #000000;
+  --border: #D9D9D9;
+  --body-text-2: #A6A6A6;
 }
 body {
   scroll-behavior: smooth;
+  font-family: 'Manrope', sans-serif;
 }
 .cl_red {
   color: var(--red) !important;
@@ -147,7 +161,7 @@ body {
   max-width: 1320px;
   margin: 0 auto;
   padding: 0 15px;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 .ic_container_black {
   max-width: 1320px;
@@ -605,4 +619,78 @@ body {
   .fs_14 {
     font-size: 11px;
   }
+}
+@keyframes pulseAccentShadow {
+  0%, 100% {
+    box-shadow: 0 2px 12px rgba(215, 25, 33, 0.4);
+  }
+  50% {
+    box-shadow: 0 2px 24px rgba(215, 25, 33, 0.8);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.carousel-item {
+  width: calc(50% - 0.5rem);
+}
+@media (min-width: 768px) {
+  .carousel-item {
+    width: calc(25% - 1.125rem);
+  }
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+
+
+.event-slider-container .slick-slider {
+  overflow: visible !important;
+  position: relative;
+}
+
+.event-slider-container .slick-list {
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+  padding: 8px 0 !important;
+  margin: -8px 0 !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.event-slider-container .slick-track {
+  display: flex !important;
+  align-items: stretch !important;
+  height: auto !important;
+}
+
+.event-slider-container .slick-slide {
+  height: auto !important;
+}
+
+.event-slider-container .slick-slide > div {
+  height: 100%;
 }

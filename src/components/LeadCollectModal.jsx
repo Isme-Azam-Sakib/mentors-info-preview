@@ -1,0 +1,459 @@
+"use client";
+import React, { useState, useEffect } from "react";
+
+const LeadCollectModal = ({ 
+  config, 
+  trackingData, 
+  onClose,
+  downloadUrl = "#",
+  buttonText = "Download Now"
+}) => {
+  const { modalConfig, apiEndpoint } = config || {};
+  
+  if (!modalConfig) return null;
+
+  const [currentPageIndex, setCurrentPageIndex] = useState(0);
+  const [formData, setFormData] = useState({});
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isFormSubmitted, setIsFormSubmitted] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+  const formDataKey = `leadForm_${trackingData?.ctaId || 'default'}`;
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(formDataKey);
+    if (savedData) {
+      try {
+        const parsed = JSON.parse(savedData);
+        setFormData(parsed.data || {});
+        setCurrentPageIndex(parsed.lastPage || 0);
+      } catch (e) {
+        console.error("Error loading saved form data:", e);
+      }
+    }
+  }, [formDataKey]);
+
+  const handleCloseModal = () => {
+    if (isRedirecting) {
+      return;
+    }
+    
+    if (!isSubmitting && !isFormSubmitted) {
+      const abandonmentData = {
+        ...trackingData,
+        timestamp: new Date().toISOString(),
+        formData: formData,
+        lastPage: currentPageIndex
+      };
+      
+      console.log("Form abandoned:", abandonmentData);
+      
+      localStorage.setItem(formDataKey, JSON.stringify({
+        data: formData,
+        lastPage: currentPageIndex
+      }));
+      
+      onClose();
+    } else if (isFormSubmitted) {
+      onClose();
+      localStorage.removeItem(formDataKey);
+      setFormData({});
+      setCurrentPageIndex(0);
+      setErrors({});
+      setIsFormSubmitted(false);
+      setIsRedirecting(false);
+    }
+  };
+
+  const validatePage = (pageIndex) => {
+    const page = modalConfig.pages[pageIndex];
+    if (!page) return true;
+
+    const pageErrors = {};
+    page.fields.forEach(field => {
+      const fieldValue = formData[field.name]?.trim() || "";
+      
+      if (field.required && !fieldValue) {
+        pageErrors[field.name] = `${field.label} is required`;
+      } else if (fieldValue) {
+        if (field.type === "email") {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldValue)) {
+            pageErrors[field.name] = "Please enter a valid email address (e.g., example@email.com)";
+          }
+        } else if (field.type === "tel") {
+          const phoneDigits = fieldValue.replace(/\D/g, "");
+          if (!phoneDigits.startsWith("01")) {
+            pageErrors[field.name] = "Phone number must start with 01";
+          } else if (phoneDigits.length !== 11) {
+            pageErrors[field.name] = `Phone number must be exactly 11 digits. You entered ${phoneDigits.length} digit${phoneDigits.length !== 1 ? 's' : ''}.`;
+          } else if (!/^01[3-9]\d{8}$/.test(phoneDigits)) {
+            pageErrors[field.name] = "Please enter a valid Bangladeshi mobile number (01XXXXXXXXX)";
+          }
+        } else if (field.type === "text" && field.required && fieldValue.length < 2) {
+          pageErrors[field.name] = `${field.label} must be at least 2 characters long`;
+        } else if (field.name === "interestedCourse" && field.required && !fieldValue) {
+          pageErrors[field.name] = `Please select a ${field.label}`;
+        }
+      }
+    });
+
+    setErrors(pageErrors);
+    return Object.keys(pageErrors).length === 0;
+  };
+
+  const handleNext = () => {
+    if (validatePage(currentPageIndex)) {
+      if (currentPageIndex < modalConfig.pages.length - 1) {
+        setCurrentPageIndex(currentPageIndex + 1);
+      } else {
+        setCurrentPageIndex(modalConfig.pages.length);
+      }
+    }
+  };
+
+  const handleBack = () => {
+    if (currentPageIndex > 0) {
+      setCurrentPageIndex(currentPageIndex - 1);
+      setErrors({});
+    }
+  };
+
+  const validateField = (fieldName, value, page) => {
+    if (!page) return null;
+    
+    const field = page.fields.find(f => f.name === fieldName);
+    if (!field) return null;
+
+    const fieldValue = value?.trim() || "";
+    
+    if (field.required && !fieldValue) {
+      return `${field.label} is required`;
+    }
+    
+    if (fieldValue) {
+      if (field.type === "email") {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldValue)) {
+          return "Please enter a valid email address (e.g., example@email.com)";
+        }
+      } else if (field.type === "tel") {
+        const phoneDigits = fieldValue.replace(/\D/g, "");
+        if (!phoneDigits.startsWith("01")) {
+          return "Phone number must start with 01";
+        } else if (phoneDigits.length !== 11) {
+          return `Phone number must be exactly 11 digits. You entered ${phoneDigits.length} digit${phoneDigits.length !== 1 ? 's' : ''}.`;
+        } else if (!/^01[3-9]\d{8}$/.test(phoneDigits)) {
+          return "Please enter a valid Bangladeshi mobile number (01XXXXXXXXX)";
+        }
+      } else if (field.type === "text" && field.required && fieldValue.length < 2) {
+        return `${field.label} must be at least 2 characters long`;
+      } else if (field.name === "interestedCourse" && field.required && !fieldValue) {
+        return `Please select a ${field.label}`;
+      }
+    }
+    
+    return null;
+  };
+
+  const handleFieldChange = (fieldName, value) => {
+    setFormData(prev => ({ ...prev, [fieldName]: value }));
+    
+    const currentPage = modalConfig.pages[currentPageIndex];
+    const error = validateField(fieldName, value, currentPage);
+    
+    if (error) {
+      setErrors(prev => ({ ...prev, [fieldName]: error }));
+    } else {
+      setErrors(prev => {
+        const newErrors = { ...prev };
+        delete newErrors[fieldName];
+        return newErrors;
+      });
+    }
+  };
+
+  const handleSubmit = async () => {
+    if (currentPageIndex < modalConfig.pages.length && !validatePage(currentPageIndex)) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    const submissionData = {
+      ...formData,
+      ...trackingData,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      console.log("Form submission data:", submissionData);
+      
+      localStorage.removeItem(formDataKey);
+      setIsFormSubmitted(true);
+      
+      if (modalConfig.submitPage?.redirectAfterSubmit) {
+        setIsRedirecting(true);
+        const redirectDelay = modalConfig.submitPage.redirectAfterSubmit.delay || 2000;
+        setTimeout(() => {
+          window.open(modalConfig.submitPage.redirectAfterSubmit.url, modalConfig.submitPage.redirectAfterSubmit.target || "_blank");
+          setTimeout(() => {
+            setIsRedirecting(false);
+            onClose();
+          }, 500);
+        }, redirectDelay);
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      setIsFormSubmitted(true);
+      setIsRedirecting(false);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDownload = async () => {
+    setIsDownloading(true);
+    try {
+      if (downloadUrl && downloadUrl !== "#") {
+        window.open(downloadUrl, "_blank");
+      }
+    } catch (error) {
+      console.error("Error downloading:", error);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  const handleAdditionalLink = () => {
+    if (modalConfig.submitPage?.additionalLink?.url && modalConfig.submitPage.additionalLink.url !== "#") {
+      window.open(modalConfig.submitPage.additionalLink.url, "_blank");
+    }
+  };
+
+  const courses = [
+    "IELTS",
+    "Spoken English",
+    "Advanced Writing",
+    "Grammar & Writing",
+    "After SSC English",
+    "GED",
+    "IBA-BBA",
+    "IBA-MBA",
+    "Kid's English",
+    "PTE",
+    "SAT"
+  ];
+
+  const currentPage = currentPageIndex < modalConfig.pages.length ? modalConfig.pages[currentPageIndex] : null;
+  const isSubmitPage = currentPageIndex === modalConfig.pages.length;
+
+  return (
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50"
+      onClick={(e) => {
+        if (!isRedirecting) {
+          handleCloseModal(e);
+        }
+      }}
+    >
+      <div 
+        className="bg-white rounded-[50px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {!isFormSubmitted && (
+          <div className="flex items-center gap-2 mb-4 sm:mb-6">
+            <i className="fi fi-rr-exclamation-triangle text-[#FFC107] text-xl sm:text-2xl"></i>
+            <p className="text-black text-base sm:text-lg font-semibold">
+              {isSubmitPage 
+                ? (modalConfig.submitPage?.headerText || "Review and submit your information")
+                : (currentPage?.headerText || "For next step, enter the details below")
+              }
+            </p>
+          </div>
+        )}
+
+        {isFormSubmitted ? (
+          <div className="text-center py-8">
+            <div className="text-green-500 text-4xl mb-4">
+              <i className="fi fi-rr-check-circle"></i>
+            </div>
+            <p className="text-black text-lg mb-6">
+              {isRedirecting 
+                ? (modalConfig.submitPage?.redirectAfterSubmit?.message || "Redirecting you...") 
+                : "Form submitted successfully!"}
+            </p>
+            {isRedirecting && (
+              <div className="mb-4">
+                <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
+              </div>
+            )}
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              {modalConfig.submitPage?.additionalLink && !isRedirecting && (
+                <button
+                  onClick={handleAdditionalLink}
+                  className="bg-white border-2 border-[#b51d21] text-black font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors"
+                >
+                  <span>{modalConfig.submitPage.additionalLink.text}</span>
+                  {modalConfig.submitPage.additionalLink.icon === "compass" && (
+                    <i className="fi fi-br-compass-alt text-black"></i>
+                  )}
+                </button>
+              )}
+              {!isRedirecting && !modalConfig.submitPage?.hideDownloadButton && (
+                <button
+                  onClick={handleDownload}
+                  disabled={isDownloading}
+                  className="text-white bg-accent font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#b51d21] transition-colors disabled:opacity-50 shadow-md"
+                >
+                  {isDownloading ? (
+                    <>
+                      <span>Downloading...</span>
+                      <i className="fi fi-rr-spinner animate-spin"></i>
+                    </>
+                  ) : (
+                    <>
+                      <span>{buttonText}</span>
+                      <i className="fi fi-rr-cloud-download"></i>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+          </div>
+        ) : isSubmitPage ? (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center py-8">
+              {modalConfig.submitPage?.additionalLink && (
+                <button
+                  onClick={handleAdditionalLink}
+                  disabled={isSubmitting}
+                  className="bg-white border-2 border-accent text-black font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md w-full sm:w-auto"
+                >
+                  <span>{modalConfig.submitPage.additionalLink.text}</span>
+                  {modalConfig.submitPage.additionalLink.icon === "compass" && (
+                    <i className="fi fi-br-compass-alt text-black"></i>
+                  )}
+                </button>
+              )}
+              <button
+                onClick={handleSubmit}
+                disabled={isSubmitting}
+                className="text-white bg-accent font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#b51d21] transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md w-full sm:w-auto"
+              >
+                <span>{modalConfig.submitPage?.submitButton?.text || "Submit"}</span>
+                {modalConfig.submitPage?.submitButton?.icon === "paper-plane" && (
+                  <i className="fi fi-rr-paper-plane"></i>
+                )}
+                {isSubmitting && (
+                  <i className="fi fi-rr-spinner animate-spin"></i>
+                )}
+              </button>
+            </div>
+          </div>
+        ) : currentPage ? (
+          <div className="space-y-6">
+            <div className="space-y-4">
+              {currentPage.fields.map((field) => (
+                <div key={field.name}>
+                  <div className="relative">
+                    {field.name === "interestedCourse" && field.options ? (
+                      <select
+                        value={formData[field.name] || ""}
+                        onChange={(e) => handleFieldChange(field.name, e.target.value)}
+                        disabled={isSubmitting}
+                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base appearance-none cursor-pointer ${
+                          errors[field.name] ? "ring-2 ring-red-500" : ""
+                        }`}
+                        style={{
+                          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E")`,
+                          backgroundRepeat: 'no-repeat',
+                          backgroundPosition: 'right 1.5rem center',
+                          paddingRight: '3rem'
+                        }}
+                      >
+                        <option value="" disabled>
+                          {field.required ? `${field.label} *` : `Select ${field.label}`}
+                        </option>
+                        {field.options.map((option) => (
+                          <option key={option.value || option} value={option.value || option}>
+                            {option.label || option}
+                          </option>
+                        ))}
+                      </select>
+                    ) : field.name === "interestedCourse" ? (
+                      <select
+                        value={formData[field.name] || ""}
+                        onChange={(e) => handleFieldChange(field.name, e.target.value)}
+                        disabled={isSubmitting}
+                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base appearance-none cursor-pointer ${
+                          errors[field.name] ? "ring-2 ring-red-500" : ""
+                        }`}
+                        style={{
+                          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E")`,
+                          backgroundRepeat: 'no-repeat',
+                          backgroundPosition: 'right 1.5rem center',
+                          paddingRight: '3rem'
+                        }}
+                      >
+                        <option value="" disabled>
+                          {field.required ? `${field.label} *` : `Select ${field.label}`}
+                        </option>
+                        {courses.map((course) => (
+                          <option key={course} value={course}>
+                            {course}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input
+                        type={field.type}
+                        value={formData[field.name] || ""}
+                        onChange={(e) => handleFieldChange(field.name, e.target.value)}
+                        placeholder={field.required ? `${field.label} *` : field.label}
+                        disabled={isSubmitting}
+                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 placeholder-[#A9A9A9] border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base ${
+                          errors[field.name] ? "ring-2 ring-red-500" : ""
+                        }`}
+                      />
+                    )}
+                  </div>
+                  {errors[field.name] && (
+                    <p className="text-red-500 text-sm mt-1 ml-2">{errors[field.name]}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-between gap-3">
+              {currentPage.showBack && currentPage.backButton && (
+                <button
+                  onClick={handleBack}
+                  disabled={isSubmitting}
+                  className="text-white bg-accent font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#b51d21] transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+                >
+                  {currentPage.backButton.icon === "<" && (
+                    <i className="fi fi-rr-angle-left"></i>
+                  )}
+                  <span>{currentPage.backButton.text}</span>
+                </button>
+              )}
+              
+              <button
+                onClick={handleNext}
+                disabled={isSubmitting}
+                className="text-white bg-accent font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#b51d21] transition-colors disabled:opacity-50 disabled:cursor-not-allowed ml-auto shadow-md"
+              >
+                <span>{currentPage.nextButton?.text || "Next"}</span>
+                {currentPage.nextButton?.icon === ">" && (
+                  <i className="fi fi-rr-angle-right"></i>
+                )}
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+};
+
+export default LeadCollectModal;

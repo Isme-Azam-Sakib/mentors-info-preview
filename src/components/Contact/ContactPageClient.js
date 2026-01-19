@@ -3,7 +3,6 @@
 import React from "react";
 import MessageBox from "@/components/MessageBox/MessageBox";
 import Contact from "@/components/Contact/Contact";
-import styles from "@/app/contact/contact.module.css";
 import BreadcrumbBanner from "../Breadcrumb/BreadcrumbBanner";
 
 const ContactPageClient = ({
@@ -16,7 +15,7 @@ const ContactPageClient = ({
       <BreadcrumbBanner title="Contact Us" />
 
       <div className="ic_container">
-        <div className={styles.messageBox}>
+        <div className="flex flex-row items-center justify-between my-16 md:flex-col-reverse md:items-center">
           <div>
             <h3 className="fs_40">
               Or visit
@@ -31,9 +30,10 @@ const ContactPageClient = ({
             <MessageBox />
           </div>
         </div>
+
         <div>
           {/* <h1 className="fs_40 cl_white">Our Other Branches</h1> */}
-          <div className={styles.locations}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 px-10">
             {dhakaBranches?.map((center) => (
               <Contact
                 key={center?.id}
@@ -48,10 +48,11 @@ const ContactPageClient = ({
           </div>
         </div>
       </div>
-      <div className={styles.background}>
+      
+      <div className="bg-[#F8F8F8]">
         <div className="ic_container_grey">
           <h1 className="fs_40 ">Our Other Branches</h1>
-          <div className={styles.locations}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 px-10">
             {otherBranches?.map((center) => (
               <Contact
                 key={center?.id}
@@ -65,7 +66,7 @@ const ContactPageClient = ({
             ))}
           </div>
           <h1 className="fs_40">Overseas Office</h1>
-          <div className={styles.locations}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 px-10">
             {overseasBranches?.map((center) => (
               <Contact
                 key={center?.id}
@@ -81,8 +82,8 @@ const ContactPageClient = ({
           <h1 className="fs_40 txt_center">Find us here...</h1>
         </div>
 
-        <div className={styles.map}>
-          <img src="/images/slip2.png" className={styles.slip}></img>
+        <div className="w-full h-auto bg-[url('/images/map.png')] bg-cover bg-no-repeat">
+          <img src="/images/slip2.png" className="w-full h-auto" alt="Map" />
         </div>
       </div>
     </div>

@@ -1,0 +1,268 @@
+{
+    "success": true,
+    "data": {
+        "id": null,
+        "title": "Spoken English",
+        "slug": "spoken-english",
+        "status": "published",
+        "is_active": true,
+        "sections": {
+            "top_banner": {
+                "data": {
+                    "image": "",
+                    "title": "Spoken English",
+                    "subtitle": "Spoken English and Phonetics course is designed and tailored to help students to improve their English-Speaking skills by enhancing their public-speaking abilities and refining their pronunciation."
+                },
+                "order": 1,
+                "is_active": true
+            },
+            "overview": {
+                "data": {
+                    "thumbnail": "",
+                    "video_url": "https://www.youtube.com/watch?v=hnRrFrM0tNU",
+                    "statistics": [
+                        {
+                            "icon": null,
+                            "order": 1,
+                            "title": "Students",
+                            "is_active": true,
+                            "stats_number": "50,000+"
+                        },
+                        {
+                            "icon": null,
+                            "order": 2,
+                            "title": "Teachers",
+                            "is_active": true,
+                            "stats_number": "314+"
+                        },
+                        {
+                            "icon": null,
+                            "order": 3,
+                            "title": "Completed",
+                            "is_active": true,
+                            "stats_number": "20,000+"
+                        }
+                    ],
+                    "description": "Spoken English and Phonetics course is designed and tailored to help students to improve their English-Speaking skills by enhancing their public-speaking abilities and refining their pronunciation. It is specifically designed to provide a foundation for students struggling with fundamental English language skills, making it helpful and beneficial even for those with very basic proficiency. With our interactive activities, our students will learn fluency, improve vocabulary and develop the ability to express themselves confidently. One of our core values is developing our student's English-speaking skills but we also believe that it is not only about learning a language but also about developing confidence, communication skills, and cultural understanding."
+                },
+                "order": 2,
+                "is_active": true
+            },
+            "course_contents": {
+                "items": [
+                    {
+                        "icon": null,
+                        "order": 1,
+                        "title": "Impromptu Speeches",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 2,
+                        "title": "Topic-based Presentations",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 3,
+                        "title": "Live News Reporting",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 4,
+                        "title": "Everyday Conversation Phrases",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 5,
+                        "title": "Debates",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 6,
+                        "title": "Role-play Activities (Talk-shows)",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 7,
+                        "title": "Interview skills (Do's and don'ts of Interviews)",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 8,
+                        "title": "IELTS based listening drills",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 9,
+                        "title": "The 44 sounds of IPA/ Words Stress",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 10,
+                        "title": "Building Rapport",
+                        "is_active": true,
+                        "description": ""
+                    }
+                ],
+                "order": 3,
+                "is_active": true
+            },
+            "banners": {
+                "items": [
+                    {
+                        "order": 2,
+                        "title": "Foundation Grammar & Writing",
+                        "image": "",
+                        "responsive_image": null,
+                        "button_info": [],
+                        "link": "https://mentorslearning.com/courselive/online-spoken-english-and-phonetics",
+                        "is_active": true
+                    }
+                ],
+                "order": 4,
+                "is_active": false
+            },
+            "why_choose_us": {
+                "items": [
+                    {
+                        "icon": null,
+                        "order": 1,
+                        "title": "Structured Learning Guidelines (Lecture sheets, Language club)",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 2,
+                        "title": "Expert and Professional Teachers with EFL experience.",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 3,
+                        "title": "Regular assessment and feedback provided by the teachers.",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 4,
+                        "title": "Free Access to Language Club.",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 5,
+                        "title": "Official partner of the British Council, IDP and Pearson VUE.",
+                        "is_active": true,
+                        "description": ""
+                    },
+                    {
+                        "icon": null,
+                        "order": 6,
+                        "title": "Guidelines and Support for Study Abroad",
+                        "is_active": true,
+                        "description": ""
+                    }
+                ],
+                "order": 5,
+                "is_active": true
+            },
+            "free_materials": {
+                "data": {
+                    "link": null,
+                    "image": null,
+                    "title": "Get Free Materials To Ace In Spoken English",
+                    "subtitle": "Get Free Materials"
+                },
+                "order": 6,
+                "is_active": true
+            },
+            "benefits": {
+                "data": {
+                    "title": "Added Benefits",
+                    "subtitle": "Course Benefits",
+                    "statistics": [
+                        {
+                            "icon": null,
+                            "order": 1,
+                            "title": "Exams",
+                            "is_active": true,
+                            "stats_number": "02"
+                        },
+                        {
+                            "icon": null,
+                            "order": 2,
+                            "title": "Live Classes",
+                            "is_active": true,
+                            "stats_number": "22"
+                        },
+                        {
+                            "icon": null,
+                            "order": 3,
+                            "title": "Language Club",
+                            "is_active": true,
+                            "stats_number": "2 Months"
+                        }
+                    ]
+                },
+                "order": 9,
+                "is_active": true
+            },
+            "join_us": {
+                "data": {
+                    "link": "https://mentorslearning.com/courselive/online-spoken-english-and-phonetics",
+                    "image": null,
+                    "title": "Get this course online now",
+                    "subtitle": "Connect with learners and mentors across the country. Receive announcements, tips, practice material, and be part of an active Spoken English preparation community.",
+                    "banner_image": null
+                },
+                "order": 10,
+                "is_active": true
+            },
+            "faq": {
+                "items": [
+                    {
+                        "order": 1,
+                        "answer": "Yes, all classes are recorded and available for review. You can access the recordings for up to one year after course completion.",
+                        "question": "Are the classes recorded?",
+                        "is_active": true
+                    },
+                    {
+                        "order": 2,
+                        "answer": "You'll receive personalized feedback on your Writing and Speaking tasks, along with detailed performance analytics to track your progress throughout the course.",
+                        "question": "What kind of feedback will I receive?",
+                        "is_active": true
+                    },
+                    {
+                        "order": 3,
+                        "answer": "Yes, we offer one year of post-course support. You can continue to access materials, ask questions, and receive guidance until you achieve your target band score.",
+                        "question": "Is there support after course completion?",
+                        "is_active": true
+                    }
+                ],
+                "order": 11,
+                "is_active": false
+            }
+        }
+    }
+}

@@ -59,37 +59,37 @@ const HeroSection = ({ bannerData }) => {
       <div className={styles.container}>
         <div className={styles.topContainer}>
           <div className={styles.staticSection}>
-            <h1>
-              {/* Welcome To <span className="cl_red">Mentors&apos;</span>
-              <br />
-              <span>
-                Strive. Learn. Upgrade - Explore new horizons with us!
-              </span> */}
+            <h1 className="font-bold leading-tight text-3xl md:text-5xl lg:text-6xl" >
               {bannerData?.header}
             </h1>
             <p>{bannerData?.description}</p>
-            <button
-              className={styles.btn_course}
-              onClick={() =>
-                bannerData?.first_button_link
-                  ? window.open(bannerData?.first_button_link, "_blank")
-                  : window.open("https://mentorslearning.com/", "_blank")
-              } // Navigate to courses page
-            >
-              {bannerData?.first_button_txt}
-            </button>
-            <button
-              className={styles.btn_Study}
-              onClick={() =>
-                handleNavigation(
-                  bannerData?.second_button_link
-                    ? bannerData?.second_button_link
-                    : "/studyabroad"
-                )
-              } // Navigate to study abroad page
-            >
-              {bannerData?.second_button_txt}
-            </button>
+            <div className="flex items-center gap-3 mt-5">
+              <button
+                className="bg-accent transition-all duration-300 hover:bg-accent-700 text-white px-6 py-3 rounded-[40px] font-medium hover:opacity-90 transition-opacity"
+                onClick={() =>
+                  bannerData?.first_button_link
+                    ? window.open(bannerData?.first_button_link, "_blank")
+                    : window.open("https://mentorslearning.com/", "_blank")
+                }
+              >
+                {bannerData?.first_button_txt}
+              </button>
+              <span className="bg-transparent text-gray-500 border border-gray w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium">
+                or
+              </span>
+              <button
+                className="text-gray-700 hover:text-gray-900 cursor-pointer font-medium transition-colors"
+                onClick={() =>
+                  handleNavigation(
+                    bannerData?.second_button_link
+                      ? bannerData?.second_button_link
+                      : "/studyabroad"
+                  )
+                }
+              >
+                {bannerData?.second_button_txt}
+              </button>
+            </div>
           </div>
 
           <div

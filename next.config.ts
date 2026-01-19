@@ -3,7 +3,7 @@ const nextConfig = {
   optimizeFonts: false,
   reactStrictMode: false,
   images: {
-    domains: ["145.223.20.213", "cms.mentors.com.bd"],
+    domains: ["145.223.20.213", "cms.mentors.com.bd", "192.168.10.90", "192.168.10.32"],
   },
 };
 module.exports = nextConfig;

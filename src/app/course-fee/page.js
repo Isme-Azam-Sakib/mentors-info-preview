@@ -1,6 +1,6 @@
 import React from "react";
-import BreadcrumbBanner from "@/components/Breadcrumb/BreadcrumbBanner";
-import FeeStructureTable from "@/components/courseFee/FeeStructureTable";
+import FeeStructureTable from "@/components/FeeStructureTable";
+import TitleHeader from "@/components/TitleHeader";
 
 export const metadata = {
   title: `Course Fee | Mentors'`,
@@ -27,7 +27,10 @@ async function CourseFeePage() {
 
   return (
     <>
-      <BreadcrumbBanner title="Course Fees" />
+      <TitleHeader
+        title="Course Fees"
+        image="/images/hero-banner/course-fee.png"
+      />
       <FeeStructureTable feesData={feesData?.data?.data} />
     </>
   );
