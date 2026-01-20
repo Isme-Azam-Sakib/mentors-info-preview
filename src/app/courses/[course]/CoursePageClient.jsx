@@ -12,6 +12,7 @@ import OnlineCourseCTA from "@/components/CourseDetails/OnlineCourseCTA";
 import Benefits from "@/components/CourseDetails/Benefits";
 import PackagePricing from "@/components/CourseDetails/PackagePricing";
 import CourseSidebarMenu from "@/components/CourseDetails/CourseSidebarMenu";
+import LazyLoadWrapper from "@/components/LazyLoadWrapper";
 
 const sectionIdMap = {
   overview: "overview",
@@ -98,7 +99,7 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
 
   const renderSection = (key, sectionData) => {
     if (!key) return null;
-    
+
     const sectionId = sectionIdMap[key];
     if (!sectionId) return null;
 
@@ -106,14 +107,28 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
       case "overview":
         return (
           <div key={key} id={sectionId}>
-            <CourseOverview overviewData={sectionData} />
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <CourseOverview overviewData={sectionData} />
+            </LazyLoadWrapper>
           </div>
         );
 
       case "course_contents":
         return (
           <div key={key} id={sectionId}>
-            <CourseContents courseContentsData={sectionData} />
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <CourseContents courseContentsData={sectionData} />
+            </LazyLoadWrapper>
           </div>
         );
 
@@ -123,7 +138,14 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
         return (
           <div key={key} className="w-full py-8 sm:py-12 md:py-16 lg:py-10">
             <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
-              <ImageSlider slides={bannerSlides} />
+              <LazyLoadWrapper
+                threshold={0.8}
+                duration={200}
+                once={false}
+                fadeIn={true}
+                slideUp={true}>
+                <ImageSlider slides={bannerSlides} />
+              </LazyLoadWrapper>
             </div>
           </div>
         );
@@ -131,7 +153,14 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
       case "why_choose_us":
         return (
           <div key={key} id={sectionId}>
-            <WhyChooseUs whyChooseUsData={sectionData} />
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <WhyChooseUs whyChooseUsData={sectionData} />
+            </LazyLoadWrapper>
           </div>
         );
 
@@ -139,7 +168,14 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
         return (
           <div key={key} id={sectionId} className="w-full py-8 sm:py-12 md:py-16 lg:py-10">
             <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
-              <LeadCollectCTA freeMaterialsData={sectionData} />
+              <LazyLoadWrapper
+                threshold={0.8}
+                duration={200}
+                once={false}
+                fadeIn={true}
+                slideUp={true}>
+                <LeadCollectCTA freeMaterialsData={sectionData} />
+              </LazyLoadWrapper>
             </div>
           </div>
         );
@@ -147,31 +183,70 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
       case "benefits":
         return (
           <div key={key} id={sectionId}>
-            <Benefits benefitsData={sectionData} />
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <Benefits benefitsData={sectionData} />
+            </LazyLoadWrapper>
           </div>
         );
 
       case "join_us":
-        return <OnlineCourseCTA key={key} joinUsData={sectionData} />;
+        return (
+          <div key={key} id={sectionId}>
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <OnlineCourseCTA key={key} joinUsData={sectionData} />
+            </LazyLoadWrapper>
+          </div>
+        );
 
       case "faq":
         return (
           <div key={key} id={sectionId}>
-            <FAQSection faqData={sectionData} />
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <FAQSection faqData={sectionData} />
+            </LazyLoadWrapper>
           </div>
         );
 
       case "packages_pricing":
         return (
           <div key={key} id={sectionId}>
-            <PackagePricing courseSlug={courseSlug} />
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <PackagePricing courseSlug={courseSlug} />
+            </LazyLoadWrapper>
           </div>
         );
 
       case "free_courses":
         return (
           <div key={key} id={sectionId}>
-            <FreeCourses courseSlug={courseSlug} />
+            <LazyLoadWrapper
+              threshold={0.8}
+              duration={200}
+              once={false}
+              fadeIn={true}
+              slideUp={true}>
+              <FreeCourses courseSlug={courseSlug} />
+            </LazyLoadWrapper>
           </div>
         );
 
@@ -183,7 +258,7 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
   return (
     <div>
       <CourseSidebarMenu sections={menuSections} />
-      
+
       <TitleHeader title={title} image={image} />
 
       {sortedSections.map(([key, sectionData]) => renderSection(key, sectionData))}

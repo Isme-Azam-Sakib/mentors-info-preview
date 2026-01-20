@@ -54,6 +54,7 @@ export const packages = {
                 "20 Mock Tests in a very conveniently set-up schedule"
             ]
         },
+
         type2: {
             title: "IELTS Crash",
             classes: {

@@ -1,15 +1,15 @@
 "use client";
 import React, { useState, useEffect } from "react";
 
-const LeadCollectModal = ({ 
-  config, 
-  trackingData, 
+const LeadCollectModal = ({
+  config,
+  trackingData,
   onClose,
   downloadUrl = "#",
   buttonText = "Download Now"
 }) => {
   const { modalConfig, apiEndpoint } = config || {};
-  
+
   if (!modalConfig) return null;
 
   const [currentPageIndex, setCurrentPageIndex] = useState(0);
@@ -38,7 +38,7 @@ const LeadCollectModal = ({
     if (isRedirecting) {
       return;
     }
-    
+
     if (!isSubmitting && !isFormSubmitted) {
       const abandonmentData = {
         ...trackingData,
@@ -46,14 +46,14 @@ const LeadCollectModal = ({
         formData: formData,
         lastPage: currentPageIndex
       };
-      
-      console.log("Form abandoned:", abandonmentData);
-      
+
+      // console.log("Form abandoned:", abandonmentData);
+
       localStorage.setItem(formDataKey, JSON.stringify({
         data: formData,
         lastPage: currentPageIndex
       }));
-      
+
       onClose();
     } else if (isFormSubmitted) {
       onClose();
@@ -73,7 +73,7 @@ const LeadCollectModal = ({
     const pageErrors = {};
     page.fields.forEach(field => {
       const fieldValue = formData[field.name]?.trim() || "";
-      
+
       if (field.required && !fieldValue) {
         pageErrors[field.name] = `${field.label} is required`;
       } else if (fieldValue) {
@@ -121,16 +121,16 @@ const LeadCollectModal = ({
 
   const validateField = (fieldName, value, page) => {
     if (!page) return null;
-    
+
     const field = page.fields.find(f => f.name === fieldName);
     if (!field) return null;
 
     const fieldValue = value?.trim() || "";
-    
+
     if (field.required && !fieldValue) {
       return `${field.label} is required`;
     }
-    
+
     if (fieldValue) {
       if (field.type === "email") {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldValue)) {
@@ -151,16 +151,16 @@ const LeadCollectModal = ({
         return `Please select a ${field.label}`;
       }
     }
-    
+
     return null;
   };
 
   const handleFieldChange = (fieldName, value) => {
     setFormData(prev => ({ ...prev, [fieldName]: value }));
-    
+
     const currentPage = modalConfig.pages[currentPageIndex];
     const error = validateField(fieldName, value, currentPage);
-    
+
     if (error) {
       setErrors(prev => ({ ...prev, [fieldName]: error }));
     } else {
@@ -179,6 +179,53 @@ const LeadCollectModal = ({
 
     setIsSubmitting(true);
     
+    const getDeviceType = () => {
+      if (typeof window === 'undefined') return 'unknown';
+      const width = window.innerWidth;
+      if (width < 768) return 'mobile';
+      if (width < 1024) return 'tablet';
+      return 'desktop';
+    };
+
+    const getUtmParams = () => {
+      if (typeof window === 'undefined') return {};
+      const params = new URLSearchParams(window.location.search);
+      const utmParams = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(key => {
+        if (params.has(key)) {
+          utmParams[key] = params.get(key);
+        }
+      });
+      return utmParams;
+    };
+
+    // const getIp = async () => {
+    //   try {
+    //     const res = await fetch("https://api.ipify.org?format=json");
+    //     const data = await res.json();
+    //     return data?.ip || "unknown";
+    //   } catch {
+    //     return "unknown";
+    //   }
+    // };
+
+    const getDeviceInfo = () => {
+      if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+        return {
+          userAgent: "unknown",
+          language: "unknown",
+          platform: "unknown",
+          screen: "0x0"
+        };
+      }
+      return {
+        userAgent: navigator?.userAgent || "unknown",
+        language: navigator?.language || "unknown",
+        platform: navigator?.platform || "unknown",
+        screen: `${window?.screen?.width || 0}x${window?.screen?.height || 0}`
+      };
+    };
+
     const submissionData = {
       ...formData,
       ...trackingData,
@@ -186,11 +233,54 @@ const LeadCollectModal = ({
     };
 
     try {
-      console.log("Form submission data:", submissionData);
+      // const ipAddress = await getIp();
       
+      const apiPayload = {
+        phone: formData.phone || "",
+        name: formData.name || formData.fullName || "",
+        email: formData.email || "",
+        interested_course: formData.interestedCourse || "",
+        source: "Mentors info site",
+        source_page: trackingData?.sourcePage || (typeof window !== 'undefined' ? window.location.pathname : "/"),
+        source_section: trackingData?.ctaId || "unknown",
+        button_text: trackingData?.buttonText || buttonText || "",
+        message: formData.message || "",
+        meta_data: {
+          ...getUtmParams(),
+          device: {
+            type: getDeviceType(),
+            ...getDeviceInfo()
+          },
+          // ip: ipAddress,
+          timestamp: new Date().toISOString(),
+        }
+      };
+
+      // console.log("Form submission data:", submissionData);
+      // console.log("API payload:", apiPayload);
+
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/leads`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(apiPayload),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to submit lead data");
+      }
+
+      // console.log("Lead data stored successfully:", data);
+
       localStorage.removeItem(formDataKey);
       setIsFormSubmitted(true);
-      
+
       if (modalConfig.submitPage?.redirectAfterSubmit) {
         setIsRedirecting(true);
         const redirectDelay = modalConfig.submitPage.redirectAfterSubmit.delay || 2000;
@@ -204,6 +294,10 @@ const LeadCollectModal = ({
       }
     } catch (error) {
       console.error("Error submitting form:", error);
+      console.error("Error details:", {
+        message: error.message,
+        payload: apiPayload
+      });
       setIsFormSubmitted(true);
       setIsRedirecting(false);
     } finally {
@@ -248,7 +342,7 @@ const LeadCollectModal = ({
   const isSubmitPage = currentPageIndex === modalConfig.pages.length;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50"
       onClick={(e) => {
         if (!isRedirecting) {
@@ -256,15 +350,22 @@ const LeadCollectModal = ({
         }
       }}
     >
-      <div 
-        className="bg-white rounded-[50px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl"
+      <div
+        className="bg-white rounded-[50px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
+        {!isFormSubmitted && !isSubmitPage && (
+          <div className="absolute top-6 right-6 sm:top-8 sm:right-8">
+            <span className="text-gray-500 text-sm font-medium">
+              {currentPageIndex + 1}/{modalConfig.pages.length}
+            </span>
+          </div>
+        )}
         {!isFormSubmitted && (
           <div className="flex items-center gap-2 mb-4 sm:mb-6">
             <i className="fi fi-rr-exclamation-triangle text-[#FFC107] text-xl sm:text-2xl"></i>
             <p className="text-black text-base sm:text-lg font-semibold">
-              {isSubmitPage 
+              {isSubmitPage
                 ? (modalConfig.submitPage?.headerText || "Review and submit your information")
                 : (currentPage?.headerText || "For next step, enter the details below")
               }
@@ -278,8 +379,8 @@ const LeadCollectModal = ({
               <i className="fi fi-rr-check-circle"></i>
             </div>
             <p className="text-black text-lg mb-6">
-              {isRedirecting 
-                ? (modalConfig.submitPage?.redirectAfterSubmit?.message || "Redirecting you...") 
+              {isRedirecting
+                ? (modalConfig.submitPage?.redirectAfterSubmit?.message || "Redirecting you...")
                 : "Form submitted successfully!"}
             </p>
             {isRedirecting && (
@@ -361,9 +462,8 @@ const LeadCollectModal = ({
                         value={formData[field.name] || ""}
                         onChange={(e) => handleFieldChange(field.name, e.target.value)}
                         disabled={isSubmitting}
-                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base appearance-none cursor-pointer ${
-                          errors[field.name] ? "ring-2 ring-red-500" : ""
-                        }`}
+                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base appearance-none cursor-pointer ${errors[field.name] ? "ring-2 ring-red-500" : ""
+                          }`}
                         style={{
                           backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E")`,
                           backgroundRepeat: 'no-repeat',
@@ -385,9 +485,8 @@ const LeadCollectModal = ({
                         value={formData[field.name] || ""}
                         onChange={(e) => handleFieldChange(field.name, e.target.value)}
                         disabled={isSubmitting}
-                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base appearance-none cursor-pointer ${
-                          errors[field.name] ? "ring-2 ring-red-500" : ""
-                        }`}
+                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base appearance-none cursor-pointer ${errors[field.name] ? "ring-2 ring-red-500" : ""
+                          }`}
                         style={{
                           backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E")`,
                           backgroundRepeat: 'no-repeat',
@@ -411,9 +510,8 @@ const LeadCollectModal = ({
                         onChange={(e) => handleFieldChange(field.name, e.target.value)}
                         placeholder={field.required ? `${field.label} *` : field.label}
                         disabled={isSubmitting}
-                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 placeholder-[#A9A9A9] border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base ${
-                          errors[field.name] ? "ring-2 ring-red-500" : ""
-                        }`}
+                        className={`w-full px-6 py-4 rounded-full bg-[#F7F7F7] text-gray-900 placeholder-[#A9A9A9] border-none outline-none focus:ring-2 focus:ring-[#b51d21] disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base ${errors[field.name] ? "ring-2 ring-red-500" : ""
+                          }`}
                       />
                     )}
                   </div>
@@ -437,7 +535,7 @@ const LeadCollectModal = ({
                   <span>{currentPage.backButton.text}</span>
                 </button>
               )}
-              
+
               <button
                 onClick={handleNext}
                 disabled={isSubmitting}
