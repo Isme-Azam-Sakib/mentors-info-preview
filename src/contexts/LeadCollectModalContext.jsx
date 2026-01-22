@@ -32,6 +32,7 @@ export const LeadCollectModalProvider = ({ children }) => {
       {children}
       {modalState.isOpen && (
         <LeadCollectModal
+          key={`${modalState.config?.modalConfig?.title || 'modal'}-${modalState.trackingData?.ctaId || 'default'}-${Date.now()}`}
           config={modalState.config}
           trackingData={modalState.trackingData}
           onClose={closeModal}

@@ -12,6 +12,7 @@ import { LeadCollectModalProvider } from "@/contexts/LeadCollectModalContext";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import PageViewTracker from "./analytics/PageViewTracker";
+import ImageContextMenuHandler from "@/components/ImageContextMenuHandler";
 config.autoAddCss = false; // Disable automatic CSS addition by FontAwesome
 
 const manrope = Manrope({ subsets: ["latin"] });
@@ -115,6 +116,7 @@ export default async function RootLayout({ children }) {
         {/* Google Tag Manager (noscript) */}
 
         <PageViewTracker />
+        <ImageContextMenuHandler />
         <LeadCollectModalProvider>
           <Suspense fallback={<> Loading</>}>
             <Navbar />

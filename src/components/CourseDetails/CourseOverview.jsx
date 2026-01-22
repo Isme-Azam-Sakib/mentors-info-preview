@@ -1,8 +1,108 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import SvgIcon from "../SvgIcon";
+
+const AnimatedNumber = ({ value, duration = 2000 }) => {
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const elementRef = useRef(null);
+  const formatRef = useRef(null);
+
+  useEffect(() => {
+    const cleanVal = value.toString().replace(/,/g, "");
+    const hasM = /M/i.test(cleanVal);
+    const hasK = /K/i.test(cleanVal);
+    const hasPlus = cleanVal.includes("+");
+    
+    const numStr = cleanVal.replace(/[^0-9.]/g, "");
+    let num = parseFloat(numStr) || 0;
+    
+    if (hasM) {
+      num *= 1000000;
+    } else if (hasK) {
+      num *= 1000;
+    }
+    
+    formatRef.current = { num, hasM, hasK, hasPlus };
+  }, [value]);
+
+  const formatNumber = (num) => {
+    if (!formatRef.current) return "0";
+    const format = formatRef.current;
+    
+    if (format.hasM) {
+      const millions = num / 1000000;
+      const formatted = millions.toFixed(2).replace(/\.?0+$/, "");
+      return formatted + "M";
+    }
+    if (format.hasK) {
+      const thousands = num / 1000;
+      return Math.floor(thousands) + "K";
+    }
+    if (num >= 1000) {
+      return Math.floor(num).toLocaleString();
+    }
+    return Math.floor(num).toString();
+  };
+
+  useEffect(() => {
+    if (!formatRef.current) return;
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAnimated) {
+            setHasAnimated(true);
+            const startTime = Date.now();
+            const startValue = 0;
+            const targetValue = formatRef.current.num;
+
+            const animate = () => {
+              const now = Date.now();
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+
+              const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+              const currentValue = startValue + (targetValue - startValue) * easeOutQuart;
+
+              setCount(currentValue);
+
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              } else {
+                setCount(targetValue);
+              }
+            };
+
+            requestAnimationFrame(animate);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => {
+      if (elementRef.current) {
+        observer.unobserve(elementRef.current);
+      }
+    };
+  }, [value, duration, hasAnimated]);
+
+  const formatted = formatNumber(count);
+  const suffix = formatRef.current?.hasPlus ? "+" : "";
+
+  return (
+    <span ref={elementRef}>
+      {formatted}{suffix}
+    </span>
+  );
+};
 
 export default function CourseOverview({ overviewData }) {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -25,22 +125,22 @@ export default function CourseOverview({ overviewData }) {
 
   const convertToEmbedUrl = (url) => {
     if (!url) return url;
-    
+
     if (url.includes('youtube.com/watch?v=')) {
       const videoId = url.split('v=')[1]?.split('&')[0];
       return `https://www.youtube.com/embed/${videoId}`;
     }
-    
+
     if (url.includes('youtu.be/')) {
       const videoId = url.split('youtu.be/')[1]?.split('?')[0];
       return `https://www.youtube.com/embed/${videoId}`;
     }
-    
+
     if (url.includes('vimeo.com/')) {
       const videoId = url.split('vimeo.com/')[1]?.split('?')[0];
       return `https://player.vimeo.com/video/${videoId}`;
     }
-    
+
     return url;
   };
 
@@ -71,7 +171,7 @@ export default function CourseOverview({ overviewData }) {
     if (!iconUrl) return null;
 
     const isSvg = iconUrl.toLowerCase().endsWith('.svg');
-    
+
     if (isSvg) {
       return (
         <SvgIcon
@@ -126,7 +226,10 @@ export default function CourseOverview({ overviewData }) {
                         </div>
                       </div>
                       <div className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
-                        {stat.stats_number}
+                        <AnimatedNumber
+                          value={stat.stats_number}
+                          duration={2000}
+                        />
                       </div>
                       <div className="text-xs sm:text-sm md:text-base text-gray-600 font-medium leading-tight mt-1">
                         {stat.title}

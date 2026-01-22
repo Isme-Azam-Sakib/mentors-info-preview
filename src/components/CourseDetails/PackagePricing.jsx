@@ -4,15 +4,17 @@ import React, { useState, useEffect, useRef } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { packages } from "@/components/Data/packages";
 
-const calculateOriginalPrice = (currentPrice, discountPercent = 30) => {
-    if (!currentPrice) return null;
-    const price = typeof currentPrice === 'string'
-        ? parseFloat(currentPrice.replace(/[^\d.]/g, ''))
-        : parseFloat(currentPrice);
-    if (isNaN(price)) return null;
-    return Math.round(price / (1 - discountPercent / 100));
+const calculateDiscountedPrice = (originalPrice, discountPercent) => {
+    if (!originalPrice || !discountPercent) return null;
+    const price = typeof originalPrice === 'string'
+        ? parseFloat(originalPrice.replace(/[^\d.]/g, ''))
+        : parseFloat(originalPrice);
+    const discount = typeof discountPercent === 'string'
+        ? parseFloat(discountPercent.replace(/[^\d.]/g, ''))
+        : parseFloat(discountPercent);
+    if (isNaN(price) || isNaN(discount)) return null;
+    return Math.round(price * (1 - discount / 100));
 };
 
 const formatPrice = (price) => {
@@ -35,33 +37,28 @@ export default function PackagePricing({ courseSlug }) {
         const fetchPricing = async () => {
             try {
                 const response = await fetch(
-                    `${process.env.NEXT_PUBLIC_API_URL}/get-course-fees`,
+                    `${process.env.NEXT_PUBLIC_API_URL}/get-related-package/${courseSlug}`,
                     { cache: "no-store" }
                 );
                 const data = await response.json();
 
-                let allCourses = [];
-
-                if (data?.data?.course_fee_contents) {
-                    allCourses = data.data.course_fee_contents;
-                } else if (data?.data?.data) {
-                    data.data.data.forEach((feeGroup) => {
-                        if (feeGroup?.course_fee_contents) {
-                            allCourses = allCourses.concat(feeGroup.course_fee_contents);
-                        }
-                    });
+                if (data?.success && data?.data) {
+                    setPricingData(data.data);
+                } else {
+                    setPricingData([]);
                 }
-
-                setPricingData(allCourses);
             } catch (error) {
                 console.error("Error fetching pricing data:", error);
+                setPricingData([]);
             } finally {
                 setLoading(false);
             }
         };
 
-        fetchPricing();
-    }, []);
+        if (courseSlug) {
+            fetchPricing();
+        }
+    }, [courseSlug]);
 
     useEffect(() => {
         const updateSlidesToShow = () => {
@@ -125,15 +122,9 @@ export default function PackagePricing({ courseSlug }) {
         };
     }, []);
 
-    if (!courseSlug || !packages[courseSlug]) {
+    if (!courseSlug) {
         return null;
     }
-
-    const coursePackages = packages[courseSlug];
-    const packageTypes = Object.keys(coursePackages).map(key => ({
-        key,
-        ...coursePackages[key]
-    }));
 
     const handlePrev = () => {
         sliderRef.current?.slickPrev();
@@ -145,7 +136,7 @@ export default function PackagePricing({ courseSlug }) {
 
     const getSliderSettings = () => {
         return {
-            infinite: packageTypes.length > slidesToShow,
+            infinite: pricingData.length > slidesToShow,
             slidesToShow: slidesToShow,
             slidesToScroll: 1,
             arrows: false,
@@ -166,7 +157,7 @@ export default function PackagePricing({ courseSlug }) {
     useEffect(() => {
         const updateShowNavigation = () => {
             if (typeof window !== 'undefined') {
-                setShowNavigation(packageTypes.length > 3 && window.innerWidth >= 1024);
+                setShowNavigation(pricingData.length > 3 && window.innerWidth >= 1024);
             }
         };
         updateShowNavigation();
@@ -174,33 +165,7 @@ export default function PackagePricing({ courseSlug }) {
             window.addEventListener('resize', updateShowNavigation);
             return () => window.removeEventListener('resize', updateShowNavigation);
         }
-    }, [packageTypes.length]);
-
-    const findPricingForPackage = (packageTitle) => {
-        const course = pricingData.find(c => {
-            const courseName = c?.course_name?.toLowerCase() || "";
-            const title = packageTitle?.toLowerCase() || "";
-
-            if (courseName === title) return true;
-
-            if (title === "ielts executive") {
-                return courseName.includes("executive");
-            }
-
-            if (title === "ielts crash") {
-                return courseName.includes("crash") && !courseName.includes("regular") && !courseName.includes("executive");
-            }
-
-            if (title === "ielts regular") {
-                return courseName.includes("regular") && !courseName.includes("executive") && !courseName.includes("crash") && !courseName.includes("weekend");
-            }
-
-            if (courseName.includes(title) && title.length > 5) return true;
-
-            return false;
-        });
-        return course;
-    };
+    }, [pricingData.length]);
 
     if (loading) {
         return (
@@ -248,181 +213,212 @@ export default function PackagePricing({ courseSlug }) {
                     </div>
                 </div>
 
-                <div className="package-pricing-slider-container relative overflow-visible py-5">
-                    <Slider ref={sliderRef} {...getSliderSettings()}>
-                        {packageTypes.map((pkg, index) => {
-                        const pricing = findPricingForPackage(pkg.title);
-                        const discountPercent = 30;
+                {pricingData.length > 0 ? (
+                    <div className="package-pricing-slider-container relative overflow-visible py-5">
+                        <Slider ref={sliderRef} {...getSliderSettings()}>
+                            {pricingData.map((pkg, index) => {
+                                const offlinePricing = pkg.pricing?.offline;
+                                const onlinePricing = pkg.pricing?.online;
+                                
+                                const offlineOriginalPrice = offlinePricing?.original_price;
+                                const offlineDiscount = offlinePricing?.discount;
+                                const hasDiscount = (d) => d != null && String(d).trim() !== "" && parseFloat(d) > 0;
+                                
+                                let offlinePrice = null;
+                                if (offlineOriginalPrice != null) {
+                                    if (hasDiscount(offlineDiscount)) {
+                                        offlinePrice = calculateDiscountedPrice(offlineOriginalPrice, offlineDiscount);
+                                    } else {
+                                        offlinePrice = offlineOriginalPrice;
+                                    }
+                                } else if (pkg.offline && pkg.offline !== "_") {
+                                    offlinePrice = pkg.offline;
+                                }
+                                
+                                const onlineOriginalPrice = onlinePricing?.original_price;
+                                const onlineDiscount = onlinePricing?.discount;
+                                
+                                let onlinePrice = null;
+                                if (onlineOriginalPrice != null) {
+                                    if (hasDiscount(onlineDiscount)) {
+                                        onlinePrice = calculateDiscountedPrice(onlineOriginalPrice, onlineDiscount);
+                                    } else {
+                                        onlinePrice = onlineOriginalPrice;
+                                    }
+                                } else if (pkg.online && pkg.online !== "_" && pkg.online !== "") {
+                                    onlinePrice = pkg.online;
+                                }
 
-                        const onCampusPrice = pricing?.on_campus_fee;
-                        const onlinePrice = pricing?.online_fee;
+                                const content = pkg.content || {};
 
-                        const onCampusOriginal = onCampusPrice && onCampusPrice !== "" && onCampusPrice !== "-" ? calculateOriginalPrice(onCampusPrice, discountPercent) : null;
-                        const onlineOriginal = onlinePrice && onlinePrice !== "" && onlinePrice !== "-" && onlinePrice !== "_" ? calculateOriginalPrice(onlinePrice, discountPercent) : null;
+                                return (
+                                    <div key={index}>
+                                        <div
+                                            className="bg-white rounded-[30px] sm:rounded-[35px] md:rounded-[40px] lg:rounded-[50px] p-6 sm:p-8 md:p-10 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow duration-300 h-full"
+                                        >
+                                            <h3 className="text-2xl sm:text-3xl font-bold text-black mb-6 sm:mb-8">
+                                                {pkg.title}
+                                            </h3>
 
-                        return (
-                            <div key={index}>
-                                <div
-                                    className="bg-white rounded-[30px] sm:rounded-[35px] md:rounded-[40px] lg:rounded-[50px] p-6 sm:p-8 md:p-10 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow duration-300 h-full"
-                                >
-                                <h3 className="text-2xl sm:text-3xl font-bold text-black mb-6 sm:mb-8">
-                                    {pkg.title}
-                                </h3>
-
-                                {((onCampusPrice && onCampusPrice !== "-" && onCampusPrice !== "") || (onlinePrice && onlinePrice !== "-" && onlinePrice !== "_" && onlinePrice !== "")) && (
-                                    <div className="flex items-start gap-4 sm:gap-6 mb-6 sm:mb-8">
-                                        {onCampusPrice && onCampusPrice !== "-" && onCampusPrice !== "" && (
-                                            <>
-                                                <div className="flex-1">
-                                                    <div className="flex items-center gap-2 mb-2">
-                                                        <i className="fi fi-br-building text-black text-base"></i>
-                                                        <span className="text-sm font-semibold text-black">On Campus</span>
-                                                    </div>
-                                                    <div className="flex items-baseline gap-2 flex-wrap mb-1">
-                                                        {onCampusOriginal && (
-                                                            <>
-                                                                <span className="text-sm text-gray-400 line-through">
-                                                                    {formatPrice(onCampusOriginal)}
-                                                                </span>
-                                                                <span className="bg-[#FCEFEF] text-accent text-xs font-semibold px-2 py-1 rounded-md">
-                                                                    {discountPercent}% off
-                                                                </span>
-                                                            </>
-                                                        )}
-                                                    </div>
-                                                    <p className="text-2xl sm:text-3xl font-bold text-black">
-                                                        ৳ {formatPrice(onCampusPrice)}
-                                                    </p>
-                                                </div>
-                                                {onlinePrice && onlinePrice !== "-" && onlinePrice !== "_" && onlinePrice !== "" && (
-                                                    <div className="w-px bg-gray-200 h-full min-h-[60px]"></div>
-                                                )}
-                                            </>
-                                        )}
-
-                                        {onlinePrice && onlinePrice !== "-" && onlinePrice !== "_" && (
-                                            <div className="flex-1">
-                                                <div className="flex items-center gap-2 mb-2">
-                                                    <i className="fi fi-sr-video-camera-alt text-black text-base"></i>
-                                                    <span className="text-sm font-semibold text-black">Online</span>
-                                                </div>
-                                                <div className="flex items-baseline gap-2 flex-wrap mb-1">
-                                                    {onlineOriginal && (
+                                            {((offlinePrice && offlinePrice !== "-" && offlinePrice !== "") || (onlinePrice && onlinePrice !== "-" && onlinePrice !== "_" && onlinePrice !== "")) && (
+                                                <div className="flex items-start gap-4 sm:gap-6 mb-6 sm:mb-8">
+                                                    {offlinePrice && offlinePrice !== "-" && offlinePrice !== "" && (
                                                         <>
-                                                            <span className="text-sm text-gray-400 line-through">
-                                                                {formatPrice(onlineOriginal)}
-                                                            </span>
-                                                            <span className="bg-[#FCEFEF] text-accent text-xs font-semibold px-2 py-1 rounded-md">
-                                                                {discountPercent}% off
-                                                            </span>
+                                                            <div className="flex-1">
+                                                                <div className="flex items-center gap-2 mb-2">
+                                                                    <i className="fi fi-br-building text-black text-base"></i>
+                                                                    <span className="text-sm font-semibold text-black">On Campus</span>
+                                                                </div>
+                                                                <div className="flex items-baseline gap-2 flex-wrap mb-1">
+                                                                    {offlineOriginalPrice && hasDiscount(offlineDiscount) && (
+                                                                        <>
+                                                                            <span className="text-sm text-gray-400 line-through">
+                                                                                {formatPrice(offlineOriginalPrice)}
+                                                                            </span>
+                                                                            <span className="bg-[#FCEFEF] text-accent text-xs font-semibold px-2 py-1 rounded-md">
+                                                                                {offlineDiscount}% off
+                                                                            </span>
+                                                                        </>
+                                                                    )}
+                                                                </div>
+                                                                <p className="text-2xl sm:text-3xl font-bold text-black">
+                                                                    ৳ {formatPrice(offlinePrice)}
+                                                                </p>
+                                                            </div>
+                                                            {onlinePrice && onlinePrice !== "-" && onlinePrice !== "_" && onlinePrice !== "" && (
+                                                                <div className="w-px bg-gray-200 h-full min-h-[60px]"></div>
+                                                            )}
                                                         </>
                                                     )}
+
+                                                    {onlinePrice && onlinePrice !== "-" && onlinePrice !== "_" && onlinePrice !== "" && (
+                                                        <div className="flex-1">
+                                                            <div className="flex items-center gap-2 mb-2">
+                                                                <i className="fi fi-sr-video-camera-alt text-black text-base"></i>
+                                                                <span className="text-sm font-semibold text-black">Online</span>
+                                                            </div>
+                                                            <div className="flex items-baseline gap-2 flex-wrap mb-1">
+                                                                {onlineOriginalPrice && hasDiscount(onlineDiscount) && (
+                                                                    <>
+                                                                        <span className="text-sm text-gray-400 line-through">
+                                                                            {formatPrice(onlineOriginalPrice)}
+                                                                        </span>
+                                                                        <span className="bg-[#FCEFEF] text-accent text-xs font-semibold px-2 py-1 rounded-md">
+                                                                            {onlineDiscount}% off
+                                                                        </span>
+                                                                    </>
+                                                                )}
+                                                            </div>
+                                                            <p className="text-2xl sm:text-3xl font-bold text-black">
+                                                                ৳ {formatPrice(onlinePrice)}
+                                                            </p>
+                                                        </div>
+                                                    )}
                                                 </div>
-                                                <p className="text-2xl sm:text-3xl font-bold text-black">
-                                                    ৳ {formatPrice(onlinePrice)}
-                                                </p>
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
+                                            )}
 
-                                {pkg.classes && (
-                                    <div className="mb-6 sm:mb-8">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <div className="flex items-center gap-2">
-                                                <i className="fi fi-rr-users-alt text-black text-base"></i>
-                                                <span className="text-base font-bold text-black">Classes</span>
-                                            </div>
-                                            <span className="text-base text-black">{pkg.classes.total} Classes</span>
-                                        </div>
-                                        <ul className="space-y-2">
-                                            {pkg.classes.items?.map((item, idx) => (
-                                                <li key={idx} className="flex items-start gap-2">
-                                                    <i className="fi fi-rr-check text-green-500 text-sm mt-1 flex-shrink-0"></i>
-                                                    <span className="text-sm text-black">
-                                                        {item.name} - <span className="font-bold">{item.count}</span>
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}
+                                            {content.classes && (
+                                                <div className="mb-6 sm:mb-8">
+                                                    <div className="flex items-center justify-between mb-4">
+                                                        <div className="flex items-center gap-2">
+                                                            <i className="fi fi-rr-users-alt text-black text-base"></i>
+                                                            <span className="text-base font-bold text-black">Classes</span>
+                                                        </div>
+                                                        <span className="text-base text-black">{content.classes.total} Classes</span>
+                                                    </div>
+                                                    <ul className="space-y-2">
+                                                        {content.classes.items?.map((item, idx) => (
+                                                            <li key={idx} className="flex items-start gap-2">
+                                                                <i className="fi fi-rr-check text-green-500 text-sm mt-1 flex-shrink-0"></i>
+                                                                <span className="text-sm text-black">
+                                                                    {item.name} - <span className="font-bold">{item.count}</span>
+                                                                </span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            )}
 
-                                {pkg.tests && (
-                                    <div className="mb-6 sm:mb-8">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <div className="flex items-center gap-2">
-                                                <i className="fi fi-rr-clipboard-list text-black text-base"></i>
-                                                <span className="text-base font-bold text-black">Tests</span>
-                                            </div>
-                                            <span className="text-base text-black">{pkg.tests.total} Tests</span>
-                                        </div>
-                                        <ul className="space-y-2">
-                                            {pkg.tests.items?.map((item, idx) => (
-                                                <li key={idx} className="flex items-start gap-2">
-                                                    <i className="fi fi-rr-check text-green-500 text-sm mt-1 flex-shrink-0"></i>
-                                                    <span className="text-sm text-black">
-                                                        {item.name} - <span className="font-bold">{item.count}</span>
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}
+                                            {content.tests && (
+                                                <div className="mb-6 sm:mb-8">
+                                                    <div className="flex items-center justify-between mb-4">
+                                                        <div className="flex items-center gap-2">
+                                                            <i className="fi fi-rr-clipboard-list text-black text-base"></i>
+                                                            <span className="text-base font-bold text-black">Tests</span>
+                                                        </div>
+                                                        <span className="text-base text-black">{content.tests.total} Tests</span>
+                                                    </div>
+                                                    <ul className="space-y-2">
+                                                        {content.tests.items?.map((item, idx) => (
+                                                            <li key={idx} className="flex items-start gap-2">
+                                                                <i className="fi fi-rr-check text-green-500 text-sm mt-1 flex-shrink-0"></i>
+                                                                <span className="text-sm text-black">
+                                                                    {item.name} - <span className="font-bold">{item.count}</span>
+                                                                </span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            )}
 
-                                {pkg.course_duration && (
-                                    <div className="flex items-center justify-between mb-2">
-                                        <div className="flex items-center gap-2">
-                                            <i className="fi fi-rr-calendar text-black text-base"></i>
-                                            <span className="text-base font-bold text-black">Course Duration</span>
-                                        </div>
-                                        <span className="text-base text-black">{pkg.course_duration}</span>
-                                    </div>
-                                )}
+                                            {content.course_duration && (
+                                                <div className="flex items-center justify-between mb-2">
+                                                    <div className="flex items-center gap-2">
+                                                        <i className="fi fi-rr-calendar text-black text-base"></i>
+                                                        <span className="text-base font-bold text-black">Course Duration</span>
+                                                    </div>
+                                                    <span className="text-base text-black">{content.course_duration}</span>
+                                                </div>
+                                            )}
 
-                                {pkg.class_duration && (
-                                    <div className="flex items-center justify-between mb-2">
-                                        <div className="flex items-center gap-2">
-                                            <i className="fi fi-rr-clock text-black text-base"></i>
-                                            <span className="text-base font-bold text-black">Class Duration</span>
-                                        </div>
-                                        <span className="text-base text-black">{pkg.class_duration}</span>
-                                    </div>
-                                )}
+                                            {content.class_duration && (
+                                                <div className="flex items-center justify-between mb-2">
+                                                    <div className="flex items-center gap-2">
+                                                        <i className="fi fi-rr-clock text-black text-base"></i>
+                                                        <span className="text-base font-bold text-black">Class Duration</span>
+                                                    </div>
+                                                    <span className="text-base text-black">{content.class_duration}</span>
+                                                </div>
+                                            )}
 
-                                {pkg.class_days && (
-                                    <div className="flex items-center justify-between mb-2">
-                                        <div className="flex items-center gap-2">
-                                            <i className="fi fi-rr-calendar-days text-black text-base"></i>
-                                            <span className="text-base font-bold text-black">Class Days</span>
-                                        </div>
-                                        <span className="text-base text-black">{pkg.class_days}</span>
-                                    </div>
-                                )}
+                                            {content.class_days && (
+                                                <div className="flex items-center justify-between mb-2">
+                                                    <div className="flex items-center gap-2">
+                                                        <i className="fi fi-rr-calendar-days text-black text-base"></i>
+                                                        <span className="text-base font-bold text-black">Class Days</span>
+                                                    </div>
+                                                    <span className="text-base text-black">{content.class_days}</span>
+                                                </div>
+                                            )}
 
-                                {pkg.exclusive_benefits && pkg.exclusive_benefits.length > 0 && (
-                                    <div className="py-6">
-                                        <div className="flex items-center gap-4 mb-4">
-                                            <div className="flex-1 h-px bg-gray-200"></div>
-                                            <span className="text-xs uppercase text-gray-400 tracking-wider">EXCLUSIVE BENEFITS</span>
-                                            <div className="flex-1 h-px bg-gray-200"></div>
+                                            {content.exclusive_benefits && content.exclusive_benefits.length > 0 && (
+                                                <div className="py-6">
+                                                    <div className="flex items-center gap-4 mb-4">
+                                                        <div className="flex-1 h-px bg-gray-200"></div>
+                                                        <span className="text-xs uppercase text-gray-400 tracking-wider">EXCLUSIVE BENEFITS</span>
+                                                        <div className="flex-1 h-px bg-gray-200"></div>
+                                                    </div>
+                                                    <ul className="space-y-2">
+                                                        {content.exclusive_benefits.map((benefit, idx) => (
+                                                            <li key={idx} className="flex items-start gap-2">
+                                                                <i className="fi fi-rr-check text-green-500 text-sm mt-1 flex-shrink-0"></i>
+                                                                <span className="text-sm text-black">{benefit}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            )}
                                         </div>
-                                        <ul className="space-y-2">
-                                            {pkg.exclusive_benefits.map((benefit, idx) => (
-                                                <li key={idx} className="flex items-start gap-2">
-                                                    <i className="fi fi-rr-check text-green-500 text-sm mt-1 flex-shrink-0"></i>
-                                                    <span className="text-sm text-black">{benefit}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
                                     </div>
-                                )}
-                                </div>
-                            </div>
-                        );
-                        })}
-                    </Slider>
-                </div>
+                                );
+                            })}
+                        </Slider>
+                    </div>
+                ) : !loading && (
+                    <div className="text-center py-8 text-gray-500">
+                        No packages available
+                    </div>
+                )}
             </div>
         </div>
     );

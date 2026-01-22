@@ -22,21 +22,21 @@ export const ielts = {
           "video_url": "https://mentorslearning.com/courselive/online-ielts-regular",
           "statistics": [
             {
-              "icon": "http://192.168.10.32:8000/storage/overview/data/NRQdxVep75Gk9dNiNtv7u7KNQitejZyiUeYovxyy.svg",
+              "icon": "/images/course_details/students.svg",
               "order": 1,
               "title": "Students",
               "is_active": true,
               "stats_number": "50,000+"
             },
             {
-              "icon": "http://192.168.10.32:8000/storage/overview/data/5ltkDMXuSmwyJNtv12RzGeY9d45Ybnx9Fi8mEWKT.svg",
+              "icon": "/images/course_details/teacher.svg",
               "order": 2,
               "title": "Teachers",
               "is_active": true,
               "stats_number": "314+"
             },
             {
-              "icon": "http://192.168.10.32:8000/storage/overview/data/hfLfZglsvAPZsnbtT1ahIYxrjYGGqgwhOhwxtbL8.svg",
+              "icon": "/images/course_details/success.svg",
               "order": 3,
               "title": "Completed",
               "is_active": true,
@@ -51,42 +51,42 @@ export const ielts = {
       "course_contents": {
         "items": [
           {
-            "icon": "http://192.168.10.32:8000/storage/course_contents/items/aIf1cahY1KTIjzzU3EmjrdpEM5ep8jxmxKlKEZrh.svg",
+            "icon": "/images/course_details/speaking.svg",
             "order": 1,
             "title": "Personalized Writing and Speaking Feedback",
             "is_active": true,
             "description": "Every Writing and Speaking class includes individual feedback to refine accuracy, coherence, fluency, and task performance"
           },
           {
-            "icon": "http://192.168.10.32:8000/storage/course_contents/items/IAnVNQDj4Bmjpwv4CAsrU4CaIt9qmkQGtQhbcsgB.svg",
+            "icon": "/images/course_details/comprehension.svg",
             "order": 2,
             "title": "Comprehensive Module Coverage",
             "is_active": true,
             "description": "Complete coverage of Listening, Reading, Writing, and Speaking modules with detailed strategies and techniques"
           },
           {
-            "icon": "http://192.168.10.32:8000/storage/course_contents/items/IdtH1Hby9L8xNVhpZ6MMUnyxHjIRvpGccPE9NHGP.svg",
+            "icon": "/images/course_details/classes.svg",
             "order": 3,
             "title": "Live Interactive Classes",
             "is_active": true,
             "description": "Real-time online classes with expert instructors who provide immediate feedback and answer your questions"
           },
           {
-            "icon": "http://192.168.10.32:8000/storage/course_contents/items/5iLSW5qComw9c5n4sORVdehmVnFudDKXX32YJqiq.svg",
+            "icon": "/images/course_details/comprehension.svg",
             "order": 4,
             "title": "Authentic Practice Materials",
             "is_active": true,
             "description": "Access to official IELTS practice tests and materials that mirror the actual exam format"
           },
           {
-            "icon": "http://192.168.10.32:8000/storage/course_contents/items/w9oAggqk9stJ7oS5H7wNDIC7KY2ukyHO7AO1O9ci.svg",
+            "icon": "/images/course_details/classes.svg",
             "order": 5,
             "title": "Flexible Schedule",
             "is_active": true,
             "description": "Choose from multiple batch timings that fit your schedule, with recorded sessions available for review"
           },
           {
-            "icon": "http://192.168.10.32:8000/storage/course_contents/items/Et1xS8iaQ7s2HJoZsbJh6yw4Rrxub694E1G7iSyv.svg",
+            "icon": "/images/course_details/speaking.svg",
             "order": 6,
             "title": "Progress Tracking",
             "is_active": true,
@@ -175,21 +175,21 @@ export const ielts = {
           "subtitle": "Progress Tracking and Performance Analysis",
           "statistics": [
             {
-              "icon": "http://192.168.10.32:8000/storage/benefits/data/XqMGnPtQ4oxPqrfQxnvSwI6xqFgEbgQ0vrkMUDWT.svg",
+              "icon": "/images/course_details/success.svg",
               "order": 1,
               "title": "Mock Tests",
               "is_active": true,
               "stats_number": "20"
             },
             {
-              "icon": "http://192.168.10.32:8000/storage/benefits/data/M6ZUQtAJwjNAMYzo3x3o7Z6CXtK4JmaeIibmlpjn.svg",
+              "icon": "/images/course_details/classes.svg",
               "order": 2,
               "title": "Live Classes",
               "is_active": true,
               "stats_number": "30"
             },
             {
-              "icon": "http://192.168.10.32:8000/storage/benefits/data/gh2VQ1ZNkzk7YgvurLr6mIygXtuuIKaQuYAHx9aY.svg",
+              "icon": "/images/course_details/comprehension.svg",
               "order": 3,
               "title": "Course Duration",
               "is_active": true,

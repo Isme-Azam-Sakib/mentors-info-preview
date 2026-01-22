@@ -3,6 +3,8 @@ import React, { useState, useEffect } from "react";
 import styles from "./HeroSection.module.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+
 
 const HeroSection = ({ bannerData }) => {
   const router = useRouter(); // Initialize the router
@@ -77,18 +79,13 @@ const HeroSection = ({ bannerData }) => {
               <span className="bg-transparent text-gray-500 border border-gray w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium">
                 or
               </span>
-              <button
+              <Link
                 className="text-gray-700 hover:text-gray-900 cursor-pointer font-medium transition-colors"
-                onClick={() =>
-                  handleNavigation(
-                    bannerData?.second_button_link
-                      ? bannerData?.second_button_link
-                      : "/studyabroad"
-                  )
-                }
+                href={bannerData?.second_button_link || "https://studyabroadmentors.com/"}
+                target="_blank"
               >
                 {bannerData?.second_button_txt}
-              </button>
+              </Link>
             </div>
           </div>
 

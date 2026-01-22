@@ -1,0 +1,68 @@
+[
+    {
+        "title": "IELTS regular",
+        "type": "package",
+        "pricing": {
+            "offline": {
+                "discount": "20",
+                "original_price": "12500"
+            },
+            "online": {
+                "discount": "20",
+                "original_price": "18000"
+            }
+        },
+        "content": {
+            "classes": {
+                "total": "43",
+                "items": [
+                    {
+                        "name": "Writing Module",
+                        "count": "8"
+                    },
+                    {
+                        "name": "Reading Module",
+                        "count": "5"
+                    },
+                    {
+                        "name": "Listening Module",
+                        "count": "6"
+                    },
+                    {
+                        "name": "Review Class",
+                        "count": "6"
+                    },
+                    {
+                        "name": "Speaking Module",
+                        "count": "5"
+                    }
+                ]
+            },
+            "tests": {
+                "total": "20",
+                "items": [
+                    {
+                        "name": "Practice test",
+                        "count": "06"
+                    },
+                    {
+                        "name": "Full Mock Test",
+                        "count": "10"
+                    },
+                    {
+                        "name": "Solve Class",
+                        "count": "01"
+                    }
+                ]
+            },
+            "course_duration": "3.5 Months",
+            "class_duration": "2 hours",
+            "class_days": "3 days/week",
+            "exclusive_benefwits": [
+                "Unlimited interviews at the Support Center",
+                "Separate Class for GT candidates. GT classes are arranged as per the requirements of students of the Batches.",
+                "20 Mock Tests in a very conveniently set-up schedule"
+            ]
+        }
+    }
+]

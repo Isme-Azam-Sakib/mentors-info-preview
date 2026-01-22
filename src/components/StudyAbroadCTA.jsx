@@ -7,7 +7,7 @@ const StudyAbroadCTA = ({
   heading = "Planning on higher education in abroad?",
   subtitle = "Explore Mentors' Study Abroad and get free expert consultation for your dream destination.",
   buttonText = "Learn More",
-  buttonUrl = "/studyabroad",
+  buttonUrl = "https://studyabroadmentors.com/",
   backgroundPattern = "/images/study-abroad-cta/msa-cta-bg.png",
   ctaImage = "/images/study-abroad-cta/msa-hero.png",
 }) => {
@@ -53,7 +53,7 @@ const StudyAbroadCTA = ({
                 <p className="text-sm sm:text-base md:text-lg text-bodyText mb-6 sm:mb-8 leading-relaxed max-w-lg">
                   {subtitle}
                 </p>
-                <Link href={buttonUrl}>
+                <Link href={buttonUrl} target="_blank">
                   <button className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-base px-5 sm:px-6 md:px-8 py-2 sm:py-2 md:py-3 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2">
                     <span>{buttonText}</span>
                     <i className="fi fi-rr-arrow-small-right text-xl sm:text-2xl md:text-3xl opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-[30px] sm:group-hover:max-w-[36px] md:group-hover:max-w-[42px] transform translate-x-[10px] group-hover:translate-x-5 transition-all duration-300 overflow-hidden"></i>

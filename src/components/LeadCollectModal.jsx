@@ -19,40 +19,68 @@ const LeadCollectModal = ({
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
+  const [phoneSubmitted, setPhoneSubmitted] = useState(false);
+  const [leadSessionId, setLeadSessionId] = useState(null);
+  const [modalOpenedAt, setModalOpenedAt] = useState(null);
   const formDataKey = `leadForm_${trackingData?.ctaId || 'default'}`;
 
   useEffect(() => {
-    const savedData = localStorage.getItem(formDataKey);
-    if (savedData) {
+    setFormData({});
+    setCurrentPageIndex(0);
+    setErrors({});
+    setIsFormSubmitted(false);
+    setIsSubmitting(false);
+    setIsRedirecting(false);
+    setPhoneSubmitted(false);
+    
+    const saved = localStorage.getItem(formDataKey);
+    if (saved) {
       try {
-        const parsed = JSON.parse(savedData);
-        setFormData(parsed.data || {});
-        setCurrentPageIndex(parsed.lastPage || 0);
+        const parsed = JSON.parse(saved);
+        const lastPage = typeof parsed.lastPage === 'number' ? parsed.lastPage : 0;
+        
+        if (lastPage < modalConfig.pages.length) {
+          if (parsed.data) setFormData(parsed.data);
+          setCurrentPageIndex(lastPage);
+          
+          if (parsed.leadSessionId && parsed.modalOpenedAt) {
+            setLeadSessionId(parsed.leadSessionId);
+            setModalOpenedAt(parsed.modalOpenedAt);
+            return;
+          }
+        } else {
+          localStorage.removeItem(formDataKey);
+        }
       } catch (e) {
         console.error("Error loading saved form data:", e);
+        localStorage.removeItem(formDataKey);
       }
     }
-  }, [formDataKey]);
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+    const opened = new Date().toISOString();
+    setLeadSessionId(id);
+    setModalOpenedAt(opened);
+  }, [formDataKey, modalConfig.pages.length]);
 
-  const handleCloseModal = () => {
+  const handleCloseModal = async () => {
     if (isRedirecting) {
       return;
     }
 
     if (!isSubmitting && !isFormSubmitted) {
-      const abandonmentData = {
-        ...trackingData,
-        timestamp: new Date().toISOString(),
-        formData: formData,
-        lastPage: currentPageIndex
-      };
-
-      // console.log("Form abandoned:", abandonmentData);
-
-      localStorage.setItem(formDataKey, JSON.stringify({
-        data: formData,
-        lastPage: currentPageIndex
-      }));
+      const phone = formData.phone?.trim();
+      const hasPhone = phone && leadSessionId && modalOpenedAt;
+      if (hasPhone) {
+        await submitPartialForm(formData);
+        localStorage.removeItem(formDataKey);
+      } else {
+        localStorage.setItem(formDataKey, JSON.stringify({
+          data: formData,
+          lastPage: currentPageIndex,
+          leadSessionId: leadSessionId || undefined,
+          modalOpenedAt: modalOpenedAt || undefined
+        }));
+      }
 
       onClose();
     } else if (isFormSubmitted) {
@@ -63,6 +91,10 @@ const LeadCollectModal = ({
       setErrors({});
       setIsFormSubmitted(false);
       setIsRedirecting(false);
+      setPhoneSubmitted(false);
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+      setLeadSessionId(id);
+      setModalOpenedAt(new Date().toISOString());
     }
   };
 
@@ -102,13 +134,81 @@ const LeadCollectModal = ({
     return Object.keys(pageErrors).length === 0;
   };
 
-  const handleNext = () => {
-    if (validatePage(currentPageIndex)) {
-      if (currentPageIndex < modalConfig.pages.length - 1) {
-        setCurrentPageIndex(currentPageIndex + 1);
-      } else {
-        setCurrentPageIndex(modalConfig.pages.length);
-      }
+  const submitPartialForm = async (data) => {
+    if (!leadSessionId || !modalOpenedAt) return;
+    const phone = (data.phone || "").trim().replace(/\D/g, "");
+    if (!phone) return;
+
+    try {
+      const getDeviceType = () => {
+        if (typeof window === 'undefined') return 'unknown';
+        const w = window.innerWidth;
+        if (w < 768) return 'mobile';
+        if (w < 1024) return 'tablet';
+        return 'desktop';
+      };
+      const getUtmParams = () => {
+        if (typeof window === 'undefined') return {};
+        const p = new URLSearchParams(window.location.search);
+        const u = {};
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(k => {
+          if (p.has(k)) u[k] = p.get(k);
+        });
+        return u;
+      };
+      const getDeviceInfo = () => {
+        if (typeof window === 'undefined' || typeof navigator === 'undefined')
+          return { userAgent: "unknown", language: "unknown", platform: "unknown", screen: "0x0" };
+        return {
+          userAgent: navigator?.userAgent || "unknown",
+          language: navigator?.language || "unknown",
+          platform: navigator?.platform || "unknown",
+          screen: `${window?.screen?.width || 0}x${window?.screen?.height || 0}`
+        };
+      };
+
+      const apiPayload = {
+        phone,
+        name: data.name || data.fullName || "",
+        email: data.email || "",
+        interested_course: data.interestedCourse || "",
+        source: "Mentors info site",
+        source_page: trackingData?.sourcePage || (typeof window !== 'undefined' ? window.location.pathname : "/"),
+        source_section: trackingData?.ctaId || "unknown",
+        button_text: trackingData?.buttonText || buttonText || "",
+        message: data.message || "",
+        lead_session_id: leadSessionId,
+        modal_opened_at: modalOpenedAt,
+        update_existing: true,
+        meta_data: {
+          ...getUtmParams(),
+          device: { type: getDeviceType(), ...getDeviceInfo() },
+          timestamp: new Date().toISOString(),
+          partial_submission: true
+        }
+      };
+
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(apiPayload),
+      });
+    } catch (e) {
+      console.error("Error submitting partial form:", e);
+    }
+  };
+
+  const handleNext = async () => {
+    if (!validatePage(currentPageIndex)) {
+      return;
+    }
+
+    const isLastPage = currentPageIndex === modalConfig.pages.length - 1;
+
+    if (isLastPage) {
+      await handleSubmit(true);
+    } else {
+      setCurrentPageIndex(currentPageIndex + 1);
     }
   };
 
@@ -172,10 +272,11 @@ const LeadCollectModal = ({
     }
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (navigateToSubmitPage = false) => {
     if (currentPageIndex < modalConfig.pages.length && !validatePage(currentPageIndex)) {
       return;
     }
+    if (!leadSessionId || !modalOpenedAt) return;
 
     setIsSubmitting(true);
     
@@ -198,16 +299,6 @@ const LeadCollectModal = ({
       });
       return utmParams;
     };
-
-    // const getIp = async () => {
-    //   try {
-    //     const res = await fetch("https://api.ipify.org?format=json");
-    //     const data = await res.json();
-    //     return data?.ip || "unknown";
-    //   } catch {
-    //     return "unknown";
-    //   }
-    // };
 
     const getDeviceInfo = () => {
       if (typeof window === 'undefined' || typeof navigator === 'undefined') {
@@ -233,10 +324,10 @@ const LeadCollectModal = ({
     };
 
     try {
-      // const ipAddress = await getIp();
+      const phoneDigits = (formData.phone || "").replace(/\D/g, "");
       
       const apiPayload = {
-        phone: formData.phone || "",
+        phone: phoneDigits,
         name: formData.name || formData.fullName || "",
         email: formData.email || "",
         interested_course: formData.interestedCourse || "",
@@ -245,19 +336,19 @@ const LeadCollectModal = ({
         source_section: trackingData?.ctaId || "unknown",
         button_text: trackingData?.buttonText || buttonText || "",
         message: formData.message || "",
+        lead_session_id: leadSessionId,
+        modal_opened_at: modalOpenedAt,
+        update_existing: true,
         meta_data: {
           ...getUtmParams(),
           device: {
             type: getDeviceType(),
             ...getDeviceInfo()
           },
-          // ip: ipAddress,
           timestamp: new Date().toISOString(),
+          partial_submission: false
         }
       };
-
-      // console.log("Form submission data:", submissionData);
-      // console.log("API payload:", apiPayload);
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/leads`,
@@ -276,32 +367,41 @@ const LeadCollectModal = ({
         throw new Error(data.message || "Failed to submit lead data");
       }
 
-      // console.log("Lead data stored successfully:", data);
-
       localStorage.removeItem(formDataKey);
-      setIsFormSubmitted(true);
 
-      if (modalConfig.submitPage?.redirectAfterSubmit) {
-        setIsRedirecting(true);
-        const redirectDelay = modalConfig.submitPage.redirectAfterSubmit.delay || 2000;
-        setTimeout(() => {
-          window.open(modalConfig.submitPage.redirectAfterSubmit.url, modalConfig.submitPage.redirectAfterSubmit.target || "_blank");
+      if (navigateToSubmitPage) {
+        setCurrentPageIndex(modalConfig.pages.length);
+        setIsSubmitting(false);
+      } else {
+        setIsFormSubmitted(true);
+        if (modalConfig.submitPage?.redirectAfterSubmit) {
+          setIsRedirecting(true);
+          const redirectDelay = modalConfig.submitPage.redirectAfterSubmit.delay || 2000;
           setTimeout(() => {
-            setIsRedirecting(false);
-            onClose();
-          }, 500);
-        }, redirectDelay);
+            window.open(modalConfig.submitPage.redirectAfterSubmit.url, modalConfig.submitPage.redirectAfterSubmit.target || "_blank");
+            setTimeout(() => {
+              setIsRedirecting(false);
+              onClose();
+            }, 500);
+          }, redirectDelay);
+        }
       }
     } catch (error) {
       console.error("Error submitting form:", error);
       console.error("Error details:", {
-        message: error.message,
-        payload: apiPayload
+        message: error.message
       });
-      setIsFormSubmitted(true);
+      if (navigateToSubmitPage) {
+        setCurrentPageIndex(modalConfig.pages.length);
+      } else {
+        setIsFormSubmitted(true);
+      }
       setIsRedirecting(false);
-    } finally {
       setIsSubmitting(false);
+    } finally {
+      if (!navigateToSubmitPage) {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -436,19 +536,6 @@ const LeadCollectModal = ({
                   )}
                 </button>
               )}
-              <button
-                onClick={handleSubmit}
-                disabled={isSubmitting}
-                className="text-white bg-accent font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#b51d21] transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md w-full sm:w-auto"
-              >
-                <span>{modalConfig.submitPage?.submitButton?.text || "Submit"}</span>
-                {modalConfig.submitPage?.submitButton?.icon === "paper-plane" && (
-                  <i className="fi fi-rr-paper-plane"></i>
-                )}
-                {isSubmitting && (
-                  <i className="fi fi-rr-spinner animate-spin"></i>
-                )}
-              </button>
             </div>
           </div>
         ) : currentPage ? (

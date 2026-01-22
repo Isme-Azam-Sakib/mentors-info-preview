@@ -9,6 +9,7 @@ import LeadCollectCTA from "@/components/LeadCollectCTA";
 import FreeCourses from "@/components/CourseDetails/FreeCourses";
 import FAQSection from "@/components/CourseDetails/FAQSection";
 import OnlineCourseCTA from "@/components/CourseDetails/OnlineCourseCTA";
+import LearningCTA from "@/components/LearningCTA";
 import Benefits from "@/components/CourseDetails/Benefits";
 import PackagePricing from "@/components/CourseDetails/PackagePricing";
 import CourseSidebarMenu from "@/components/CourseDetails/CourseSidebarMenu";
@@ -195,6 +196,13 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
         );
 
       case "join_us":
+        const joinUsData = sectionData?.data || sectionData;
+        const mappedLearningData = {
+          title_two: joinUsData?.title,
+          description: joinUsData?.subtitle,
+          button_txt: "Learn More",
+          button_link: joinUsData?.link || "https://mentorslearning.com/",
+        };
         return (
           <div key={key} id={sectionId}>
             <LazyLoadWrapper
@@ -202,8 +210,9 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
               duration={200}
               once={false}
               fadeIn={true}
-              slideUp={true}>
-              <OnlineCourseCTA key={key} joinUsData={sectionData} />
+              slideUp={true}
+            >
+              <LearningCTA onlineLearningData={mappedLearningData} />
             </LazyLoadWrapper>
           </div>
         );

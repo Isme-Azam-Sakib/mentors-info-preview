@@ -1,9 +1,11 @@
 "use client";
-import React, { forwardRef } from "react";
+import React, { forwardRef, useState } from "react";
 import Contact from "@/components/Contact/Contact";
 
 const Branches = forwardRef(
   ({ dhakaBranches, otherBranches, overseasBranches, id, className }, _ref) => {
+    const [showAllOffices, setShowAllOffices] = useState(false);
+
     const filterActiveBranches = (branches) => {
       return branches?.filter((branch) => branch?.is_active !== false) || [];
     };
@@ -11,6 +13,10 @@ const Branches = forwardRef(
     const activeDhakaBranches = filterActiveBranches(dhakaBranches);
     const activeOtherBranches = filterActiveBranches(otherBranches);
     const activeOverseasBranches = filterActiveBranches(overseasBranches);
+
+    const hasOtherBranches = activeOtherBranches && activeOtherBranches.length > 0;
+    const hasOverseasBranches = activeOverseasBranches && activeOverseasBranches.length > 0;
+    const showViewAllButton = (hasOtherBranches || hasOverseasBranches) && !showAllOffices;
 
     return (
       <div className={`${className || ""}`} id={id}>
@@ -34,11 +40,25 @@ const Branches = forwardRef(
                       locationInsideDhaka={true}
                     />
                   ))}
+                  {showViewAllButton && (
+                    <button
+                      onClick={() => setShowAllOffices(true)}
+                      className="group relative bg-white rounded-[30px] lg:rounded-[40px] p-5 sm:p-6 shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col items-center justify-center min-h-[200px] border-gray-300"
+                    >
+                      <div className="absolute inset-0 bg-gray-100 scale-0 group-hover:scale-100 origin-bottom-right transition-transform duration-300 rounded-[30px] lg:rounded-[40px] z-0"></div>
+                      <div className="relative z-10 text-center">
+                        <i className="fi fi-rr-arrow-down text-4xl sm:text-5xl text-accent mb-3 sm:mb-4"></i>
+                        <h2 className="text-xl sm:text-2xl md:text-2xl font-bold text-headingcolor">
+                          View All Offices
+                        </h2>
+                      </div>
+                    </button>
+                  )}
                 </div>
               </div>
             )}
 
-            {activeOtherBranches && activeOtherBranches.length > 0 && (
+            {showAllOffices && activeOtherBranches && activeOtherBranches.length > 0 && (
               <div className="mb-12 sm:mb-16">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-headingcolor text-center mb-8 sm:mb-10 md:mb-12">
                   Other Branches
@@ -59,7 +79,7 @@ const Branches = forwardRef(
               </div>
             )}
 
-            {activeOverseasBranches && activeOverseasBranches.length > 0 && (
+            {showAllOffices && activeOverseasBranches && activeOverseasBranches.length > 0 && (
               <div className="mb-12 sm:mb-16">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-headingcolor text-center mb-8 sm:mb-10 md:mb-12">
                   Overseas Branch

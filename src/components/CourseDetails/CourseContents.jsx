@@ -9,6 +9,7 @@ const getDefaultBookIcon = () => (
 );
 
 export default function CourseContents({ courseContentsData }) {
+
   if (!courseContentsData || !courseContentsData.is_active) {
     return null;
   }
@@ -69,7 +70,7 @@ export default function CourseContents({ courseContentsData }) {
           {activeItems.map((item, index) => (
             <div
               key={index}
-              className="bg-transparent rounded-[25px] sm:rounded-[40px] p-4 sm:p-5 md:p-6 shadow-sm border border-bgSecondary hover:border-none hover:bg-bgMain transition-all duration-300"
+              className="bg-transparent rounded-[25px] sm:rounded-[40px] p-4 sm:p-5 md:p-6 shadow-sm border border-bgSecondary hover:border-none hover:bg-bgMain transition-all duration-300 group"
             >
               <div className="flex items-start gap-3 sm:gap-4 mb-3 ">
                 <div className="flex-shrink-0 mt-0.5">

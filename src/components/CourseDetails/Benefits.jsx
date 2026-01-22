@@ -223,7 +223,7 @@ export default function Benefits({ benefitsData }) {
                                 onClick={handleApplyOnline}
                                 className="flex-1 bg-accent text-white px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 rounded-[50px] text-sm sm:text-base font-medium hover:opacity-90 transition-opacity"
                                 style={{
-                                    animationName: 'pulseAccentShadow',
+                                    // animationName: 'pulseAccentShadow',
                                     animationDuration: '3s',
                                     animationTimingFunction: 'ease-in-out',
                                     animationIterationCount: 'infinite',
@@ -235,7 +235,7 @@ export default function Benefits({ benefitsData }) {
                                 onClick={handleFreeCourses}
                                 className="flex-1 bg-accent text-white px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 rounded-[50px] text-sm sm:text-base font-medium hover:opacity-90 transition-opacity"
                                 style={{
-                                    animationName: 'pulseAccentShadow',
+                                    // animationName: 'pulseAccentShadow',
                                     animationDuration: '3s',
                                     animationTimingFunction: 'ease-in-out',
                                     animationIterationCount: 'infinite',

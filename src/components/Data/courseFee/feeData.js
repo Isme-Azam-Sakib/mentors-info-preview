@@ -1,5 +1,3 @@
-// data/feeStructure.js
-
 export const feeData = {
     courses: [
       {

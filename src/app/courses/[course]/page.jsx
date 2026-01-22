@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import CoursePageClient from "./CoursePageClient";
+import { ielts } from "@/components/Data/courses/ielts";
 
 async function getCourseData(courseSlug) {
   try {
@@ -20,11 +21,19 @@ async function getCourseData(courseSlug) {
   }
 }
 
+// function getStaticCourseData(courseSlug) {
+//   if (courseSlug === "ielts") {
+//     return ielts;
+//   }
+//   return null;
+// }
+
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const { course } = resolvedParams;
 
   const courseDetails = await getCourseData(course);
+  // const courseDetails = getStaticCourseData(course);
   const title = courseDetails?.data?.title || "Course";
   const description = courseDetails?.data?.sections?.overview?.data?.description || "";
 
@@ -37,7 +46,7 @@ export async function generateMetadata({ params }) {
       "Education",
       "Mentors' Learning",
     ],
-  };
+};
 }
 
 export default async function CoursePage({ params }) {
@@ -45,6 +54,7 @@ export default async function CoursePage({ params }) {
   const { course } = resolvedParams;
 
   const courseDetails = await getCourseData(course);
+  // const courseDetails = getStaticCourseData(course);
 
   if (!courseDetails || !courseDetails.success) {
     return (

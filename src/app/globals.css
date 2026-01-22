@@ -622,10 +622,16 @@ body {
 }
 @keyframes pulseAccentShadow {
   0%, 100% {
-    box-shadow: 0 2px 12px rgba(215, 25, 33, 0.4);
+    box-shadow: 0 2px 16px rgba(255, 37, 164, 0.411);
+  }
+  25% {
+    box-shadow: 0 2px 24px rgba(255, 240, 30, 0.493);
   }
   50% {
-    box-shadow: 0 2px 24px rgba(215, 25, 33, 0.8);
+    box-shadow: 0 2px 16px rgba(30, 255, 206, 0.404);
+  }
+  75% {
+    box-shadow: 0 2px 24px rgba(255, 158, 30, 0.432);
   }
 }
 
@@ -693,4 +699,16 @@ body {
 
 .event-slider-container .slick-slide > div {
   height: 100%;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+[data-custom-cursor="true"] * {
+  cursor: inherit !important;
 }

@@ -23,7 +23,7 @@ export default function FAQSection({ faqData }) {
     };
 
     return (
-        <section className="w-full py-8 sm:py-12 md:py-16 lg:py-20 bg-gray-50">
+        <section className="w-full py-8 sm:py-12 md:py-16 lg:py-20">
             <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
                 <div className="mb-8 sm:mb-12 md:mb-16 relative">
                     <div className="flex items-center gap-2 sm:gap-3 md:gap-4 relative z-10">

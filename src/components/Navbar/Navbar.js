@@ -129,122 +129,7 @@ export default function Navbar() {
     { text: "SAT", url: "/courses/sat" },
   ];
 
-  const studyAbroadItems = [
-    { text: "USA", url: "/studyabroad/usa" },
-    { text: "Australia", url: "/studyabroad/australia" },
-    { text: "Malaysia", url: "/studyabroad/malaysia" },
-    { text: "UK", url: "/studyabroad/uk" },
-    { text: "Canada", url: "/studyabroad/canada" },
-    { text: "Japan", url: "/studyabroad/japan" },
-    { text: "New Zealand", url: "/studyabroad/newzealand" },
-    { text: "Sweden", url: "/studyabroad/sweden" },
-    { text: "Denmark", url: "/studyabroad/denmark" },
-    { text: "Ireland", url: "/studyabroad/ireland" },
-  ];
 
-  const ieltsBranches = [
-    {
-      branchName: "Kalabagan",
-      branchUrl: "/ielts/kalabagan",
-      address: "166/1 Mirpur Road (Beside Dolphin Goli), Kalabagan,Dhaka-1205.",
-      education: "48116710, 58151198,01713243401, 01713243403",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad:
-        "01713243421, 01713243425, 01713243427, 01713243422,Whatsapp: 01713243411",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-    {
-      branchName: "Uttara - 1",
-      branchUrl: "/ielts/uttara-1",
-      address:
-        "Level 4, Millenium Tower, House- 02, Road- 07, Sector- 03, Uttara, Dhaka",
-      education: "8933410-11,01713243438, 01713243439",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad: "01713243420",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-    {
-      branchName: "Uttara - 2",
-      branchUrl: "/ielts/uttara-2",
-      address: "Level-7, Plot 17, Sonarga Jonopoth, Sector-13, Uttara",
-      education: "48959796,01701215984, 01701215994",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad: "01713384398",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-    {
-      branchName: "Mirpur",
-      branchUrl: "/ielts/mirpur",
-      address:
-        "House 14, Main Road Section 7 (Beside Mirpur 11 Central Mosque), Pallabi, Mirpur, Dhaka.",
-      education: "58050271,01713243435, 01713243436, 01701215992",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad: "01713243437, 01701215957",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-    {
-      branchName: "Banani",
-      branchUrl: "/ielts/banani",
-      address:
-        "Taneem Square (1st Fl), 158/E Kamal Ataturk Avenue, Banani, Dhaka-1213.",
-      education: "48811738,01713243428, 01713243429, 01713243430",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad: "01713243416",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-    {
-      branchName: "Wari",
-      branchUrl: "/ielts/wari",
-      address: "7 Folder Street (Wari Abed High School Building) Wari, Dhaka",
-      education: "01713243404",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad: "01713243420",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-  ];
-  const GEDBranches = [
-    {
-      branchName: "Kalabagan",
-      branchUrl: "/ged/kalabagan",
-      address: "166/1 Mirpur Road (Beside Dolphin Goli), Kalabagan,Dhaka-1205.",
-      education: "48116710, 58151198,01713243401, 01713243403",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad:
-        "01713243421, 01713243425, 01713243427, 01713243422,Whatsapp: 01713243411",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-    {
-      branchName: "Chittagong",
-      branchUrl: "/ged/chittagong",
-      address:
-        "Mannan Bhaban 156, Nur Ahmed Road, Jubilee Road, Chattogram, Postal Code: 4000",
-      education: "01713243432",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad: "01713206698",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-  ];
-  const PTEBranches = [
-    {
-      branchName: "Chittagong",
-      branchUrl: "/pte/chittagong",
-      address:
-        "Mannan Bhaban 156, Nur Ahmed Road, Jubilee Road, Chattogram, Postal Code: 4000",
-      education: "01713243432",
-      educationFBPageLink: "https://www.facebook.com/Mentorsbd",
-      studyAbroad: "01713206698",
-      studyAbroadFBPageLink: "https://www.facebook.com/MentorsSA",
-      email: "info@mentors.com.bd",
-    },
-  ];
   const closeAllMenus = () => {
     setOpen(false);
     setActiveSubMenu(null);
@@ -573,7 +458,7 @@ export default function Navbar() {
       <>
         <div className="bg-bgMain">
           <div className="ic_container_navbar">
-            <nav className="flex flex-col md:flex-row justify-between items-center h-[55px] py-2 md:py-2.5 px-3 sm:px-4 md:px-5 lg:px-6 bg-bgMain text-black overflow-visible gap-2 sm:gap-3 md:gap-4 lg:gap-6">
+            <nav className="flex flex-col md:flex-row justify-between items-center h-[55px] py-2 md:py-2.5 px-3 sm:px-4 md:px-5 lg:px-6  text-black overflow-visible gap-2 sm:gap-3 md:gap-4 lg:gap-6">
               <div className="hidden md:flex items-center lg:text-sm  w-full md:w-auto">
                 <div className="relative flex items-center bg-bgsecondary rounded-[20px] py-1.5 md:py-2 px-3 md:px-4 w-full md:w-[250px] lg:w-[300px] xl:w-[350px] ">
                   <i className="fi fi-br-search text-bodyText lg:text-xs text-sm md:text-base lg:text-lg mr-2 md:mr-2.5"></i>
@@ -612,31 +497,32 @@ export default function Navbar() {
                 </a>
                 <button
                   onClick={handleFreeCourses}
-                  className="bg-accent text-white border border-1 border-[#FF041D] py-1.5 md:py-2 lg:py-2.5 px-3 md:px-4 lg:px-5 xl:px-6 rounded-[50px] lg:text-xs md:text-sm lg:text-base font-medium cursor-pointer transition-transform duration-300 hover:translate-y-[-2px] whitespace-nowrap  "
+                  className="bg-accent text-white border border-1 border-[#f4ddff] py-1.5 md:py-2 lg:py-2.5 px-3 md:px-4 lg:px-5 xl:px-6 rounded-[50px] lg:text-xs md:text-sm lg:text-base font-medium cursor-pointer transition-transform duration-300 hover:translate-y-[-2px] whitespace-nowrap  "
                   style={{
                     animationName: 'pulseAccentShadow',
                     animationDuration: '4s',
                     animationTimingFunction: 'ease-in-out',
                     animationIterationCount: 'infinite',
-                    boxShadow: '0 2px 12px rgba(215, 25, 33, 0.4)'
+                    boxShadow: '0 2px 12px #FF177C'
                   }}
                 >
                   Free Courses
                 </button>
+
                 <button
                   onClick={handleApplyOnline}
-                  className="bg-accent text-white border border-1 border-[#FF041D] py-1.5 md:py-2 lg:py-2.5 px-3 md:px-4 lg:px-5 xl:px-6 rounded-[50px] lg:text-xs md:text-sm lg:text-base font-medium cursor-pointer transition-transform duration-300 hover:translate-y-[-2px] whitespace-nowrap "
+                  className="bg-accent text-white border border-1 border-[#f4ddff] py-1.5 md:py-2 lg:py-2.5 px-3 md:px-4 lg:px-5 xl:px-6 rounded-[50px] lg:text-xs md:text-sm lg:text-base font-medium cursor-pointer transition-transform duration-300 hover:translate-y-[-2px] whitespace-nowrap "
                   style={{
                     animationName: 'pulseAccentShadow',
                     animationDuration: '3s',
                     animationTimingFunction: 'ease-in-out',
                     animationIterationCount: 'infinite',
-                    boxShadow: '0 2px 12px rgba(215, 25, 33, 0.4)'
+                    boxShadow: '0 2px 12px #FF177C'
                   }}
                 >
                   Apply Online
                 </button>
-                
+
               </div>
             </nav>
           </div>
@@ -726,7 +612,6 @@ export default function Navbar() {
             >
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center p-4 sm:p-5 md:p-6 border-b border-border">
-                  <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-headingcolor">Menu</h2>
                   <button
                     onClick={toggleNavLinks}
                     className="text-headingcolor hover:text-accent transition-colors p-1"

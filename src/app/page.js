@@ -97,15 +97,8 @@ export default async function Home() {
       <HeroSection bannerData={bannerData?.content} />
 
       {/* Study Abroad CTA */}
-      <LazyLoadWrapper
-        threshold={0.8}
-        duration={200}
-        once={false}
-        fadeIn={true}
-        slideUp={true}
-      >
-        <StudyAbroadCTA />
-      </LazyLoadWrapper>
+
+      <StudyAbroadCTA />
 
       {/* Stats Figure */}
       <LazyLoadWrapper
@@ -222,8 +215,9 @@ export default async function Home() {
         slideUp={true}
       >
         <Branches
-          // id="other-branches"
           dhakaBranches={dhakaBranches}
+          otherBranches={otherBranches}
+          overseasBranches={overseasBranches}
         />
       </LazyLoadWrapper>
 
