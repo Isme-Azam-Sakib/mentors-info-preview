@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import { CustomInput } from "@/components/CustomInput";
 import Branches from "@/components/Branches";
 import SvgIcon from "@/components/SvgIcon";
+import NearestBranch from "@/components/NearestBranch";
 
 const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasBranches }) => {
   const [formData, setFormData] = useState({
@@ -78,15 +79,15 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
           {/* Left Side - Header Section */}
           <div className="order-2 lg:order-1 space-y-6">
            {/* Contact Info Cards */}
-            <div className="grid grid-cols-3  gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {/* Hotline Card */}
               <div className="bg-white rounded-[30px] p-6 shadow-md hover:shadow-lg transition-all duration-300">
                 <div className="flex flex-col items-center text-center">
                   <div className="mb-4">
-                    <i className="fi fi-sr-phone-call text-4xl text-headingcolor"></i>
+                    <i className="fi fi-sr-phone-call text-2xl sm:text-3xl md:text-4xl text-headingcolor"></i>
                   </div>
-                  <h3 className="text-sm text-bodyText2 mb-2">Hotline</h3>
-                  <p className="text-md font-semibold text-headingcolor">09610883388</p>
+                  <h3 className="text-xs sm:text-sm text-bodyText2 mb-2">Hotline</h3>
+                  <p className="text-sm sm:text-base md:text-lg font-semibold text-headingcolor">09610883388</p>
                 </div>
               </div>
 
@@ -94,12 +95,12 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
               <div className="bg-white rounded-[30px] p-6 shadow-md hover:shadow-lg transition-all duration-300">
                 <div className="flex flex-col items-center text-center">
                   <div className="mb-4">
-                    <i className="fi fi-sr-envelope text-4xl text-headingcolor"></i>
+                    <i className="fi fi-sr-envelope text-2xl sm:text-3xl md:text-4xl text-headingcolor"></i>
                   </div>
-                  <h3 className="text-sm text-bodyText2 mb-2">E-mail</h3>
+                  <h3 className="text-xs sm:text-sm text-bodyText2 mb-2">E-mail</h3>
                   <a
                     href="mailto:info@mentors.com.bd"
-                    className="text-md font-semibold text-headingcolor hover:text-accent transition-colors"
+                    className="text-sm sm:text-base md:text-lg font-semibold text-headingcolor hover:text-accent transition-colors"
                   >
                     info@mentors.com.bd
                   </a>
@@ -110,17 +111,17 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
               <div className="bg-white rounded-[30px] p-6 shadow-md hover:shadow-lg transition-all duration-300">
                 <div className="flex flex-col items-center text-center">
                   <div className="mb-4">
-                    <i className="fi fi-sr-clock text-4xl text-headingcolor"></i>
+                    <i className="fi fi-sr-clock text-2xl sm:text-3xl md:text-4xl text-headingcolor"></i>
                   </div>
-                  <h3 className="text-sm text-bodyText2 mb-2">Office hours</h3>
-                  <p className="text-md font-semibold text-headingcolor">10.00 AM - 8.00 PM</p>
+                  <h3 className="text-xs sm:text-sm text-bodyText2 mb-2">Office hours</h3>
+                  <p className="text-sm sm:text-base md:text-lg font-semibold text-headingcolor">10.00 AM - 8.00 PM</p>
                 </div>
               </div>
             </div>
 
             {/* Social Media Section */}
             <div className="pt-4">
-              <p className="text-bodyText text-sm mb-4">Also follow us in:</p>
+              <p className="text-bodyText text-xs sm:text-sm mb-4">Also follow us in:</p>
               <div className="flex items-center gap-4">
                 {socialLinks?.length > 0 ? (
                   socialLinks.map((social, index) => {
@@ -164,7 +165,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
             <h2 className="text-2xl md:text-3xl font-bold text-headingcolor mb-4">
               Share your details
             </h2>
-            <p className="text-bodyText mb-6">
+            <p className="text-bodyText text-sm sm:text-base mb-6">
               or email us at{" "}
               <a
                 href="mailto:info@mentors.com.bd"
@@ -234,6 +235,12 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
           </div>
         </div>
       </div>
+
+      <NearestBranch
+        dhakaBranches={dhakaBranches}
+        otherBranches={otherBranches}
+        overseasBranches={overseasBranches}
+      />
 
       <Branches
         dhakaBranches={dhakaBranches}

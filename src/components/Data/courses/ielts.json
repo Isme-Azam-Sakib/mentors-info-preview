@@ -1,0 +1,241 @@
+{
+    "success": true,
+    "data": {
+        "id": null,
+        "title": "IELTS",
+        "slug": "ielts",
+        "status": "published",
+        "is_active": true,
+        "sections": {
+            "top_banner": {
+                "data": {
+                    "image": "",
+                    "title": "Spoken English",
+                    "subtitle": "Spoken English and Phonetics course is designed and tailored to help students to improve their English-Speaking skills by enhancing their public-speaking abilities and refining their pronunciation."
+                },
+                "order": 1,
+                "is_active": true
+            },
+            "overview": {
+                "data": {
+                    "thumbnail": "",
+                    "video_url": "https://www.youtube.com/watch?v=hnRrFrM0tNU",
+                    "statistics": [
+                        {
+                            "icon": null,
+                            "order": 1,
+                            "title": "Students",
+                            "is_active": true,
+                            "stats_number": "50,000+"
+                        },
+                        {
+                            "icon": null,
+                            "order": 2,
+                            "title": "Teachers",
+                            "is_active": true,
+                            "stats_number": "314+"
+                        },
+                        {
+                            "icon": null,
+                            "order": 3,
+                            "title": "Completed",
+                            "is_active": true,
+                            "stats_number": "25,000+"
+                        }
+                    ],
+                    "description": "Fast, Flexible & Globally Recognized English Test. Pearson Test of English (PTE) fully computer-based English proficiency test, যা Worldwide হাজারো Universities, Colleges এবং Governments দ্বারা accepted. এই টেস্টে একসাথে speaking, listening, reading, writing skills পরীক্ষা নেয়া হয় এবং ৪৮ ঘণ্টার মধ্যে results চলে আসে। যেহেতু AI দিয়ে scoring করা হয় তাই reilable এবং hassle-free."
+                },
+                "order": 2,
+                "is_active": true
+            },
+            "course_contents": {
+                "items": [
+                    {
+                        "icon": null,
+                        "order": 1,
+                        "title": "Personalized Feedback",
+                        "is_active": true,
+                        "description": "Speaking test নিয়ে সাথে সাথে feedback এবং improve করার জন্য tips & tricks শেয়ার করা হয়। এছাড়া Support center থেকে সরাসরি Writing চেক করা হয়।"
+                    },
+                    {
+                        "icon": null,
+                        "order": 2,
+                        "title": "Real IELTS Practice",
+                        "is_active": true,
+                        "description": "Actual IELTS exam-এর মতো official practice materials দিয়ে practice করানো হয়। "
+                    },
+                    {
+                        "icon": null,
+                        "order": 3,
+                        "title": "Progress Tracking:",
+                        "is_active": true,
+                        "description": "আপনার কতখানি improvement হলো তা regular track করা হয় এবং সেই অনুযায়ী clear guidance দেয়া হয়।"
+                    }
+                ],
+                "order": 3,
+                "is_active": true
+            },
+            "banners": {
+                "items": [
+                    {
+                        "order": 2,
+                        "title": "Foundation Grammar & Writing",
+                        "image": "",
+                        "responsive_image": null,
+                        "button_info": [],
+                        "link": "https://mentorslearning.com/courselive/online-spoken-english-and-phonetics",
+                        "is_active": true
+                    }
+                ],
+                "order": 4,
+                "is_active": false
+            },
+            "why_choose_us": {
+                "items": [
+                    {
+                        "icon": null,
+                        "order": 1,
+                        "title": "Expert Instructors",
+                        "is_active": true,
+                        "description": "Certified এবং experienced IELTS মেন্টরদের দ্বারা ক্লাস পরিচালিত হয় "
+                    },
+                    {
+                        "icon": null,
+                        "order": 2,
+                        "title": "Proven Strategies",
+                        "is_active": true,
+                        "description": "Time management এবং smart test-taking techniques শেখানো হয় "
+                    },
+                    {
+                        "icon": null,
+                        "order": 3,
+                        "title": "24/7 Support",
+                        "is_active": true,
+                        "description": "Mentors' Community group, Support center, Call center থেকে সার্বক্ষণিক সহায়তা পাওয়া যায়"
+                    },
+                    {
+                        "icon": null,
+                        "order": 4,
+                        "title": "Mock Tests",
+                        "is_active": true,
+                        "description": "নিয়মিত mock tests দিয়ে confidence build করা যায় এবং নিজের preparation level যাচাই করা যায় "
+                    }
+                ],
+                "order": 5,
+                "is_active": true
+            },
+            "free_materials": {
+                "data": {
+                    "link": null,
+                    "image": null,
+                    "title": "Get Free Materials To Ace In Spoken English",
+                    "subtitle": "Get Free Materials"
+                },
+                "order": 6,
+                "is_active": true
+            },
+            "benefits": {
+                "data": {
+                    "title": "Added Benefits",
+                    "subtitle": "IELTS কোর্সে কী কী থাকছে ?",
+                    "statistics": [
+                        {
+                            "icon": null,
+                            "order": 1,
+                            "title": "Mock Tests",
+                            "is_active": true,
+                            "stats_number": "20"
+                        },
+                        {
+                            "icon": null,
+                            "order": 2,
+                            "title": "Live Classes",
+                            "is_active": true,
+                            "stats_number": "30"
+                        },
+                        {
+                            "icon": null,
+                            "order": 3,
+                            "title": "Course Duration",
+                            "is_active": true,
+                            "stats_number": "3.5 Months"
+                        }
+                    ]
+                },
+                "order": 9,
+                "is_active": true
+            },
+            "join_us": {
+                "data": {
+                    "link": "https://mentorslearning.com/courselive/online-spoken-english-and-phonetics",
+                    "image": null,
+                    "title": "Get this course online now",
+                    "subtitle": "Connect with learners and mentors across the country. Receive announcements, tips, practice material, and be part of an active Spoken English preparation community.",
+                    "banner_image": null
+                },
+                "order": 10,
+                "is_active": true
+            },
+            "faq": {
+                "items": [
+                    {
+                        "order": 1,
+                        "question": "IELTS basic course কাদের জন্য?",
+                        "answer": "যারা English Grammar, Writing এবং Speaking-এ একটু দুর্বল তাদের জন্য এটি suggest করা হয়। IELTS Regular course করার পাশাপাশি Foundation Grammar & Writing course এবং Spoken & Phonetics course সম্পন্ন করলে তাদের প্রস্তুতি নেয়া সহজ হয়ে যায়।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 2,
+                        "question": "এই কোর্স থেকে কী শিখবো?",
+                        "answer": " Listening, Reading, Writing, এবং Speaking - IELTS-এর সব module থেকে বিভিন্ন exercise সম্পন্ন করার ফলে detailed knowledge gain করতে পারবেন। ",
+                        "is_active": true
+                    },
+                    {
+                        "order": 3,
+                        "question": "Online না On-campus? কোনটি বেশি ভালো হবে?",
+                        "answer": "আপনার ব্যক্তিগত preference অনুযায়ী বেছে নিতে পারবেন যেকোনো মাধ্যম কারণ সব কোর্স পরিচালিত করে আমাদের অভিজ্ঞ মেন্টররা।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 4,
+                        "question": " কতদিন ক্লাস করতে হবে?",
+                        "answer": "মূলত course duration হয় সাড়ে ৩ মাসের। প্রতি সপ্তাহে ২ ঘন্টা করে, ৩টি করে ক্লাস হবে। এছাড়া ৩০টি রেকর্ডেড লাইভ ক্লাস এবং ২০টি মক টেস্ট থাকবে।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 5,
+                        "question": " সব ক্লাস কী রেকর্ডেড থাকবে?",
+                        "answer": "Online IELTS-এর সব ক্লাস রেকর্ডেড থাকবে, যা কোর্স সম্পন্ন করার ১ বছর পর্যন্ত access করা যাবে। সাথে অনেক free materials-ও থাকবে। ",
+                        "is_active": true
+                    },
+                    {
+                        "order": 5,
+                        "question": " সব ক্লাস কী রেকর্ডেড থাকবে?",
+                        "answer": "Online IELTS-এর সব ক্লাস রেকর্ডেড থাকবে, যা কোর্স সম্পন্ন করার ১ বছর পর্যন্ত access করা যাবে। সাথে অনেক free materials-ও থাকবে। ",
+                        "is_active": true
+                    },
+                    {
+                        "order": 6,
+                        "question": "ID কার্ড বা Money receipt হারিয়ে গেলে কী করবো?",
+                        "answer": "যে ব্রাঞ্চে ভর্তি হয়েছেন সেখানে যোগাযোগ করতে হবে। ",
+                        "is_active": true
+                    },
+                    {
+                        "order": 7,
+                        "question": "Class venue change করা যাবে?",
+                        "answer": "On-campus ক্লাসের location change করতে হলে অবশ্যই যে branch office-এ ভর্তি হয়েছিলেন সেখানে যোগাযোগ করতে হবে।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 8,
+                        "question": "কোর্স কমপ্লিট করার পর কোনো সাপোর্ট পাওয়া যাবে?",
+                        "answer": "হ্যাঁ, কোর্স শেষ হওয়ার এক বছর পর্যন্ত সাপোর্ট provide করা হয়। যেমন Study Abroad support বা specific কোনো module-এ আরও better marks তুলতে guide করা হয়। ",
+                        "is_active": true
+                    }
+                ],
+                "order": 11,
+                "is_active": false
+            }
+        }
+    }
+}

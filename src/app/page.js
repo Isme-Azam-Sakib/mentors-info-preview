@@ -218,6 +218,7 @@ export default async function Home() {
           dhakaBranches={dhakaBranches}
           otherBranches={otherBranches}
           overseasBranches={overseasBranches}
+          enableViewAllButton={true}
         />
       </LazyLoadWrapper>
 

@@ -14,8 +14,25 @@ const Batch_Schedule = forwardRef(({ onSearchTriggered }, ref) => {
   function trimCourseName(fullName) {
     const parts = fullName.split("-");
     return parts.length > 1
-      ? parts.slice(1).join("-").trim() // Everything after the first part, joined by a hyphen
-      : fullName.trim(); // If there's no hyphen, just return the trimmed name
+      ? parts.slice(1).join("-").trim()
+      : fullName.trim();
+  }
+
+  function formatDate(dateString) {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString;
+    
+    const months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    
+    const day = date.getDate();
+    const month = months[date.getMonth()];
+    const year = date.getFullYear();
+    
+    return `${day} ${month}, ${year}`;
   }
   // Fetch unique courses when the component mounts
   useEffect(() => {
@@ -164,7 +181,7 @@ const Batch_Schedule = forwardRef(({ onSearchTriggered }, ref) => {
         </div>
       </div>
 
-      {loading ? (
+      {loading ? (  
         <p className="text-center mt-5 text-sm md:text-base">Loading...</p>
       ) : notFound ? (
         <p className="text-center mt-5 text-sm md:text-base px-4">
@@ -195,7 +212,7 @@ const Batch_Schedule = forwardRef(({ onSearchTriggered }, ref) => {
                     <div className="space-y-0.5 md:space-y-1 text-left">
                       <p className="text-xs text-gray-500 text-left">Batch Starts:</p>
                       <p className="text-xs md:text-sm lg:text-base font-bold text-gray-700 text-left">
-                        {result.start_date}
+                        {formatDate(result.start_date)}
                       </p>
                     </div>
                   </div>

@@ -11,6 +11,8 @@ import LazyLoadWrapper from "@/components/LazyLoadWrapper";
 
 function BatchSchedulePage() {
   const [recentlySearched, setRecentlySearched] = useState([]);
+  const [hotSearches, setHotSearches] = useState([]);
+  const [isLoadingHotSearches, setIsLoadingHotSearches] = useState(true);
   const batchScheduleRef = useRef(null);
 
   const slides = [
@@ -33,6 +35,27 @@ function BatchSchedulePage() {
 
   useEffect(() => {
     setRecentlySearched(getRecentlySearched());
+  }, []);
+
+  useEffect(() => {
+    const fetchHotSearches = async () => {
+      try {
+        setIsLoadingHotSearches(true);
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/batches/hot-searches`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setHotSearches(data?.data || data || []);
+        }
+      } catch (error) {
+        console.error("Error fetching hot searches:", error);
+      } finally {
+        setIsLoadingHotSearches(false);
+      }
+    };
+
+    fetchHotSearches();
   }, []);
 
   const handleSearchAgain = (location, course) => {
@@ -82,9 +105,9 @@ function BatchSchedulePage() {
         image="/images/batch_schedule.png"
       />
       <div className="ic_container py-8 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6 lg:gap-8 lg:h-[calc(100vh-200px)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6 lg:gap-8">
           {/* Left Column */}
-          <div className="lg:overflow-y-auto lg:pr-2 lg:custom-scrollbar">
+          <div>
             <Suspense fallback={<div>Loading Batch Schedule...</div>}>
               <ImageSlider
                 slides={slides}
@@ -114,7 +137,7 @@ function BatchSchedulePage() {
           </div>
 
           {/* Right Column */}
-          <div className="space-y-8 lg:overflow-y-auto lg:pr-2 lg:custom-scrollbar">
+          <div className="space-y-8">
             {/* Hot Searches Section */}
             <div>
               <h2 className="text-xl md:text-2xl font-bold text-headingcolor mb-4 flex items-center gap-2">
@@ -122,47 +145,52 @@ function BatchSchedulePage() {
                 <span>Hot Searches:</span>
               </h2>
               <div className="space-y-3">
-                {/* Placeholder Hot Search Cards */}
-                {[1, 2, 3, 4].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-[30px] p-4 border border-border hover:shadow-lg transition-all duration-300"
-                  >
-                    <div className="flex items-center">
-                      {/* Left Section - Course & Location */}
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <i className="fi fi-sr-graduation-cap text-accent"></i>
-                          <span className="text-base font-semibold text-headingcolor">
-                            Spoken English & Phonetics
-                          </span>
+                {isLoadingHotSearches ? (
+                  <p className="text-bodyText2 text-sm text-center py-4">Loading hot searches...</p>
+                ) : hotSearches.length === 0 ? (
+                  <p className="text-bodyText2 text-sm text-center py-4">No hot searches available</p>
+                ) : (
+                  hotSearches.map((item, index) => (
+                    <div
+                      key={item.rank || index}
+                      onClick={() => handleSearchAgain(item.branch, item.course)}
+                      className="rounded-[30px] p-4 border border-border hover:shadow-lg transition-all duration-300 cursor-pointer"
+                    >
+                      <div className="flex items-center">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <i className="fi fi-sr-graduation-cap text-accent"></i>
+                            <span className="text-base font-semibold text-headingcolor">
+                              {item.course}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <i className="fi fi-sr-marker text-accent"></i>
+                            <span className="text-sm text-bodyText">{item.branch}</span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <i className="fi fi-sr-marker text-accent"></i>
-                          <span className="text-sm text-bodyText">Uttara - 1</span>
+
+                        <div className="w-px h-12 bg-gray-200 mx-4"></div>
+
+                        <div className="flex flex-col items-center justify-center ">
+                          <p className="text-xl md:text-2xl font-bold text-accent">
+                            {String(item.batch_available || 0).padStart(2, "0")}
+                          </p>
+                          <p className="text-xs text-headingcolor mt-1">Available <br /> batches</p>
                         </div>
-                      </div>
 
-                      {/* Vertical Divider */}
-                      <div className="w-px h-12 bg-gray-200 mx-4"></div>
+                        <div className="w-px h-12 bg-gray-200 mx-4"></div>
 
-                      {/* Middle Section - Available Batches */}
-                      <div className="flex flex-col items-center justify-center ">
-                        <p className="text-xl md:text-2xl font-bold text-accent">03</p>
-                        <p className="text-xs text-headingcolor mt-1">Available <br /> batches</p>
-                      </div>
-
-                      {/* Vertical Divider */}
-                      <div className="w-px h-12 bg-gray-200 mx-4"></div>
-
-                      {/* Right Section - Seats Left */}
-                      <div className="flex flex-col items-center justify-center ">
-                        <p className="text-xl md:text-2xl font-bold text-accent">24</p>
-                        <p className="text-xs text-headingcolor mt-1">Seats Left</p>
+                        <div className="flex flex-col items-center justify-center ">
+                          <p className="text-xl md:text-2xl font-bold text-accent">
+                            {(item.seat_available || 0) > 5 ? "5+" : (item.seat_available || 0)}
+                          </p>
+                          <p className="text-xs text-headingcolor mt-1">Seat(s) Left</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
 

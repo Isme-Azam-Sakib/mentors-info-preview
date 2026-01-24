@@ -1,0 +1,241 @@
+{
+    "success": true,
+    "data": {
+        "id": null,
+        "title": "Spoken English",
+        "slug": "spoken-english",
+        "status": "published",
+        "is_active": true,
+        "sections": {
+            "top_banner": {
+                "data": {
+                    "image": "",
+                    "title": "Spoken English",
+                    "subtitle": "Spoken English and Phonetics course is designed and tailored to help students to improve their English-Speaking skills by enhancing their public-speaking abilities and refining their pronunciation."
+                },
+                "order": 1,
+                "is_active": true
+            },
+            "overview": {
+                "data": {
+                    "thumbnail": "",
+                    "video_url": "https://www.youtube.com/watch?v=hnRrFrM0tNU",
+                    "statistics": [
+                        {
+                            "icon": null,
+                            "order": 1,
+                            "title": "Students",
+                            "is_active": true,
+                            "stats_number": "50,000+"
+                        },
+                        {
+                            "icon": null,
+                            "order": 2,
+                            "title": "Teachers",
+                            "is_active": true,
+                            "stats_number": "314+"
+                        },
+                        {
+                            "icon": null,
+                            "order": 3,
+                            "title": "Completed",
+                            "is_active": true,
+                            "stats_number": "25,000+"
+                        }
+                    ],
+                    "description": "Fast, Flexible & Globally Recognized English Test. Pearson Test of English (PTE) fully computer-based English proficiency test, যা Worldwide হাজারো Universities, Colleges এবং Governments দ্বারা accepted. এই টেস্টে একসাথে speaking, listening, reading, writing skills পরীক্ষা নেয়া হয় এবং ৪৮ ঘণ্টার মধ্যে results চলে আসে। যেহেতু AI দিয়ে scoring করা হয় তাই reilable এবং hassle-free."
+                },
+                "order": 2,
+                "is_active": true
+            },
+            "course_contents": {
+                "items": [
+                    {
+                        "icon": null,
+                        "order": 1,
+                        "title": "Expert Guidance",
+                        "is_active": true,
+                        "description": "আমাদের experienced instructors আপনাকে strategically একদম step-by-step guide করবে target score achieve করতে। "
+                    },
+                    {
+                        "icon": null,
+                        "order": 2,
+                        "title": "Personalized Preparation",
+                        "is_active": true,
+                        "description": "আপনার strengths & weaknesses অনুযায়ী Customized practice plan দেয়া হবে যেন দ্রুত improvement হয়."
+                    },
+                    {
+                        "icon": null,
+                        "order": 3,
+                        "title": "Comprehensive Support",
+                        "is_active": true,
+                        "description": "Test registration থেকে শুরু করে practice materials, mock tests এবং score guidance - সব support দেয়া হবে  confidently exam face করার জন্য। "
+                    }
+                ],
+                "order": 3,
+                "is_active": true
+            },
+            "banners": {
+                "items": [
+                    {
+                        "order": 2,
+                        "title": "Foundation Grammar & Writing",
+                        "image": "",
+                        "responsive_image": null,
+                        "button_info": [],
+                        "link": "https://mentorslearning.com/courselive/online-spoken-english-and-phonetics",
+                        "is_active": true
+                    }
+                ],
+                "order": 4,
+                "is_active": false
+            },
+            "why_choose_us": {
+                "items": [
+                    {
+                        "icon": null,
+                        "order": 1,
+                        "title": "Proven Results",
+                        "is_active": true,
+                        "description": "আমাদের হাত ধরে হাজারো শিক্ষার্থী সফলভাবে high PTE scores achieve করেছে। "
+                    },
+                    {
+                        "icon": null,
+                        "order": 2,
+                        "title": "Flexible Schedule",
+                        "is_active": true,
+                        "description": "Online অথবা On-Campus কোর্স, আপনার সুবিধা অনুযায়ী যেকোনো মাধ্যম বেছে নিতে পারবেন।"
+                    },
+                    {
+                        "icon": null,
+                        "order": 3,
+                        "title": "Interactive Learning",
+                        "is_active": true,
+                        "description": "আপনাকে confident করে তুলতে engaging ক্লাস conduct করা হয়।"
+                    },
+                    {
+                        "icon": null,
+                        "order": 4,
+                        "title": "Clear Guidance",
+                        "is_active": true,
+                        "description": "Best result নিশ্চিত করতে যতো tips & tricks দরকার সব provide করা হয়।"
+                    }
+                ],
+                "order": 5,
+                "is_active": true
+            },
+            "free_materials": {
+                "data": {
+                    "link": null,
+                    "image": null,
+                    "title": "Get Free Materials To Ace In Spoken English",
+                    "subtitle": "Get Free Materials"
+                },
+                "order": 6,
+                "is_active": true
+            },
+            "benefits": {
+                "data": {
+                    "title": "Added Benefits",
+                    "subtitle": "PTE কোর্সে কী কী থাকছে ?",
+                    "statistics": [
+                        {
+                            "icon": null,
+                            "order": 1,
+                            "title": "Mock Tests",
+                            "is_active": true,
+                            "stats_number": "20"
+                        },
+                        {
+                            "icon": null,
+                            "order": 2,
+                            "title": "Live Classes",
+                            "is_active": true,
+                            "stats_number": "30"
+                        },
+                        {
+                            "icon": null,
+                            "order": 3,
+                            "title": "Course Duration",
+                            "is_active": true,
+                            "stats_number": "3.5 Months"
+                        }
+                    ]
+                },
+                "order": 9,
+                "is_active": true
+            },
+            "join_us": {
+                "data": {
+                    "link": "https://mentorslearning.com/courselive/online-spoken-english-and-phonetics",
+                    "image": null,
+                    "title": "Get this course online now",
+                    "subtitle": "Connect with learners and mentors across the country. Receive announcements, tips, practice material, and be part of an active Spoken English preparation community.",
+                    "banner_image": null
+                },
+                "order": 10,
+                "is_active": true
+            },
+            "faq": {
+                "items": [
+                    {
+                        "order": 1,
+                        "question": "অন্য English Tests রেখে PTE কেন choose করবো?",
+                        "answer": "PTE রেজাল্ট পাওয়া যায় মাত্র ৪৮ ঘন্টার মধ্যে, AI-powered scoring করা হয় এবং flexible test dates choose করা যায়; এছাড়াও  academic এবং career goals সবকিছুর জন্যেই কার্যকর",
+                        "is_active": true
+                    },
+                    {
+                        "order": 2,
+                        "question": "PTE test কতক্ষণ হয়?",
+                        "answer": "সব module মিলিয়ে সাধারণত ৩ ঘন্টা সময় লাগে।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 3,
+                        "question": "রেজাল্ট পেতে কতদিন সময় লাগবে ?",
+                        "answer": "PTE ফলাফল সাধারণত ৪৮ ঘন্টার মধ্যে পাওয়া যায়।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 4,
+                        "question": "ভালো PTE score কতো?",
+                        "answer": "বেশিরভাগ বিশ্ববিদ্যালয়ের জন্য ৬৫+ স্কোরকে প্রতিযোগিতামূলক বলে মনে করা হয়। এটি নির্ভর করবে প্রতিষ্ঠান বা ভিসার প্রয়োজনীয়তার উপর।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 5,
+                        "question": "PTE কতবার দেয়া যায়?",
+                        "answer": "কোনো লিমিট নেই, চাইলে retake test-ও দেয়া যায়।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 5,
+                        "question": " সব ক্লাস কী রেকর্ডেড থাকবে?",
+                        "answer": "Online IELTS-এর সব ক্লাস রেকর্ডেড থাকবে, যা কোর্স সম্পন্ন করার ১ বছর পর্যন্ত access করা যাবে। সাথে অনেক free materials-ও থাকবে। ",
+                        "is_active": true
+                    },
+                    {
+                        "order": 6,
+                        "question": "PTE কি IELTS-এর চেয়ে সহজ?",
+                        "answer": "PTE কম্পিউটার-ভিত্তিক এবং AI দ্বারা স্কোর করা হয়, যা কিছু শিক্ষার্থীর জন্য সহজ বলে মনে করে। এটি নির্ভর করবে আপনার ইংরেজি দক্ষতা এবং কম্পিউটার ব্যবহারে স্বচ্ছন্দ্যের উপর।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 7,
+                        "question": "আমি কি PTE online বাসায় থেকে দিতে পারবো?",
+                        "answer": "On-campus ক্লাসের location change করতে হলে অবশ্যই যে branch office-এ ভর্তি হয়েছিলেন সেখানে যোগাযোগ করতে হবে।",
+                        "is_active": true
+                    },
+                    {
+                        "order": 8,
+                        "question": "কোর্স কমপ্লিট করার পর কোনো সাপোর্ট পাওয়া যাবে?",
+                        "answer": "PTE Academic পরীক্ষা দিতে হবে authorized test centers-এর মাধ্যমে। কিছু দেশে Pearson আলাদাভাবে PTE Home / PTE General অফার করে, তবে academic purposes-এর জন্য অবশ্যই official test center থেকে পরীক্ষা দিতে হবে।",
+                        "is_active": true
+                    }
+                ],
+                "order": 11,
+                "is_active": false
+            }
+        }
+    }
+}

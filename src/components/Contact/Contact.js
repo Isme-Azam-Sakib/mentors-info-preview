@@ -11,6 +11,7 @@ const Contact = ({
   phone,
   locationInsideDhaka,
   url,
+  branchId,
 }) => {
   const googleMapsUrl = url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
@@ -28,6 +29,7 @@ const Contact = ({
       className="group relative bg-white rounded-[30px] lg:rounded-[40px] p-5 sm:p-6 shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
       onClick={handleMapClick}
       style={{ cursor: 'url(/cursor-location.svg), pointer' }}
+      data-branch-id={branchId}
     >
       <div className="absolute inset-0 bg-gray-100 scale-0 group-hover:scale-100 origin-bottom-right transition-transform duration-300 rounded-[30px] lg:rounded-[40px] z-0"></div>
 
