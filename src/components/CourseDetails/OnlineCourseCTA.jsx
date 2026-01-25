@@ -16,7 +16,7 @@ export default function OnlineCourseCTA({ joinUsData }) {
   }
 
   return (
-    <div className="w-full py-8 sm:py-12 md:py-16 lg:py-20 bg-gray-50">
+    <div className="w-full py-8 sm:py-12 md:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
         <div className="relative bg-gray-900 rounded-[30px] sm:rounded-[35px] md:rounded-[40px] lg:rounded-[50px] overflow-hidden border border-gray-700/50">
           <div className="relative grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 lg:gap-8 items-center p-6 sm:p-8 md:p-10 lg:p-12 min-h-[300px] sm:min-h-[350px] md:min-h-[400px] lg:min-h-[450px]">

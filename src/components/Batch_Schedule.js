@@ -129,7 +129,7 @@ const Batch_Schedule = forwardRef(({ onSearchTriggered }, ref) => {
   };
 
   return (
-    <div className="w-full mx-auto text-center px-4 md:px-0">
+    <div className="w-full mx-auto text-center px-2 md:px-0">
       {/* Filters */}
       <div className="mt-6 md:mt-10">
         <h2 className="text-lg md:text-2xl font-bold text-black block mb-3 text-left">Batch availability :</h2>

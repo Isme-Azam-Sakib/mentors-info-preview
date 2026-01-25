@@ -177,7 +177,7 @@ const ImageSlider = ({
               key={index}
               onClick={() => goToSlide(index)}
               disabled={isTransitioning}
-              className={`transition-all duration-300 rounded-full ${
+              className={`transition-all duration-300 rounded-[40px] ${
                 index === currentSlide
                   ? "w-2.5 h-2.5 bg-headingcolor scale-110"
                   : "w-2 h-2 bg-[#D9D9D9] hover:bg-gray-400 hover:scale-110"

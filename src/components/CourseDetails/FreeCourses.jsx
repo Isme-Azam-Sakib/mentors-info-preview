@@ -120,7 +120,7 @@ export default function FreeCourses({ courseSlug }) {
   const showNavigation = courses.length > 2;
 
   return (
-    <div className="w-full py-4 sm:py-6 md:py-8 lg:py-10 bg-gray-50">
+    <div className="w-full py-4 sm:py-6 md:py-8 lg:py-10">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
         <div className="mb-8 sm:mb-12 md:mb-16 relative">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 sm:gap-4 md:gap-5 lg:gap-6">

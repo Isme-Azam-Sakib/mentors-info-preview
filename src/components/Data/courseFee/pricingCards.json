@@ -14,7 +14,7 @@
         },
         "content": {
             "classes": {
-                "total": "43",
+                "total": "32",
                 "items": [
                     {
                         "name": "Writing Module",
@@ -62,6 +62,80 @@
                 "Unlimited interviews at the Support Center",
                 "Separate Class for GT candidates. GT classes are arranged as per the requirements of students of the Batches.",
                 "20 Mock Tests in a very conveniently set-up schedule"
+            ]
+        }
+    },
+    {
+        "title": "Spoken English",
+        "type": "package",
+        "pricing": {
+            "offline": {
+                "discount": "0",
+                "original_price": "8395"
+            },
+            "online": {
+                "discount": "0",
+                "original_price": "4970"
+            }
+        },
+        "content": {
+            "classes": {
+                "total": "22",
+                "items": [
+                    {
+                        "name": "Speaking & Phonetics",
+                        "count": "22"
+                    }
+                ]
+            },
+            "tests": {
+                "total": "02",
+                "items": []
+            },
+            "course_duration": "2 Months (8 weeks)",
+            "class_duration": "2 hours",
+            "class_days": "3 days/week",
+            "exclusive_benefits": [
+                "2 months access to Language Club",
+                "Free membership to Mentors' Learning",
+                "Access to recorded courses and resources"
+            ]
+        }
+    },
+    {
+        "title": "Grammar & Writing",
+        "type": "package",
+        "pricing": {
+            "offline": {
+                "discount": "0",
+                "original_price": "7245"
+            },
+            "online": {
+                "discount": "0",
+                "original_price": "4400"
+            }
+        },
+        "content": {
+            "classes": {
+                "total": "22",
+                "items": [
+                    {
+                        "name": "Speaking & Phonetics",
+                        "count": "22"
+                    }
+                ]
+            },
+            "tests": {
+                "total": "02",
+                "items": []
+            },
+            "course_duration": "2 Months (8 weeks)",
+            "class_duration": "2 hours",
+            "class_days": "3 days/week",
+            "exclusive_benefits": [
+                "2 months access to Language Club",
+                "Free membership to Mentors' Learning",
+                "Access to recorded courses and resources"
             ]
         }
     }

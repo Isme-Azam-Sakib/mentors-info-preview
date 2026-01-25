@@ -2,12 +2,9 @@
 
 import React, { Suspense, useState, useEffect, useRef } from "react";
 import Batch_Schedule from "../../components/Batch_Schedule";
-import BreadcrumbBanner from "@/components/Breadcrumb/BreadcrumbBanner";
 import TitleHeader from "@/components/TitleHeader";
 import { getRecentlySearched } from "@/app/utils/recentlySearched";
 import ImageSlider from "@/components/ImageSlider";
-import LeadCollectCTA from "@/components/LeadCollectCTA";
-import LazyLoadWrapper from "@/components/LazyLoadWrapper";
 
 function BatchSchedulePage() {
   const [recentlySearched, setRecentlySearched] = useState([]);
@@ -118,26 +115,12 @@ function BatchSchedulePage() {
 
               <Batch_Schedule ref={batchScheduleRef} onSearchTriggered={handleSearchTriggered} />
 
-              {/* <LazyLoadWrapper
-                threshold={0.8}
-                duration={200}
-                once={false}
-                fadeIn={true}
-                slideUp={true}
-              >
-                <LeadCollectCTA
-                  heading="Get Free Materials"
-                  subtitle="Download free materials"
-                  buttonText="Download Now"
-                  downloadUrl="https://mentorslearning.com"
-                  className="my-10"
-                />
-              </LazyLoadWrapper> */}
+              
             </Suspense>
           </div>
 
           {/* Right Column */}
-          <div className="space-y-8">
+          <div className="space-y-8 px-2 md:px-0">
             {/* Hot Searches Section */}
             <div>
               <h2 className="text-xl md:text-2xl font-bold text-headingcolor mb-4 flex items-center gap-2">

@@ -1,16 +1,5 @@
 "use client";
 import { useState, useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faCaretDown,
-  faSearch,
-  faTimes,
-  faBars,
-  faPhoneVolume,
-  faPenToSquare,
-  faCaretRight,
-  faHome,
-} from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
@@ -420,7 +409,7 @@ export default function Navbar() {
                        hover:text-[#a00] border-b border-gray-200"
           >
             {item.label}
-            <FontAwesomeIcon icon={faCaretRight} />
+            <i className="fi fi-rs-angle-small-right text-[12px] ml-2"></i>
           </button>
 
           {activeSubMenu === item.key && (
@@ -531,7 +520,7 @@ export default function Navbar() {
         <div className="bg-white shadow-sm border-b border-gray-200">
           <div className="ic_container_navbar">
             <nav className="flex justify-between items-center py-2 md:py-2 px-3 sm:px-4 md:px-5 lg:px-6 bg-white text-black">
-              <div className="flex items-center gap-3 sm:gap-4 md:gap-6 lg:gap-8">
+              <div className="flex flex-shrink-0 items-center gap-3 sm:gap-4 md:gap-6 lg:gap-8">
                 <div>
                   <Link href="/" className="no-underline">
                     <img
@@ -541,7 +530,7 @@ export default function Navbar() {
                     />
                   </Link>
                 </div>
-                <div className="hidden md:flex md:flex-row items-center gap-4 md:gap-5 lg:gap-6 xl:gap-8 pl-4 md:pl-6 lg:pl-8">
+                <div className="hidden md:flex md:flex-row items-center gap-4 md:gap-5 lg:gap-6 xl:gap-8 pl-2 md:pl-3 lg:pl-4">
                   <div
                     className={`relative inline-block z-[100] ${dropdownOpen.education ? "" : ""
                       }`}
@@ -553,7 +542,7 @@ export default function Navbar() {
                       href="#"
                       className="text-bodyText py-2 md:py-2.5 px-3 md:px-4 lg:px-5 flex gap-1 no-underline text-sm md:text-sm lg:text-base font-medium whitespace-nowrap hover:text-accent transition-colors duration-300"
                     >
-                      Courses <i className="pt-1 ml-1 text-xs md:text-sm lg:text-base fi fi-br-angle-down"></i>
+                      Courses <i className="pt-1 ml-1 text-sm md:text-sm lg:text-mdfi fi-br-angle-down"></i>
                     </Link>
                     {dropdownOpen.education && (
                       <div className="static md:absolute bg-[#f9f9f9] min-w-[160px] md:min-w-[180px] lg:min-w-[200px] shadow-[0px_2px_4px_2px_rgba(0,0,0,0.1)] z-[1] max-h-[300px] overflow-y-auto block w-[95%] md:w-auto">
@@ -584,7 +573,7 @@ export default function Navbar() {
                   </Link>
                 </div>
               </div>
-              <div className="flex flex-row items-center gap-2 sm:gap-3 md:gap-4">
+              <div className="flex flex-row flex-shrink-0 items-center gap-2 sm:gap-3 md:gap-4">
                 <button
                   onClick={() => window.open("https://mentorslearning.com/", "_blank")}
                   className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-sm md:text-md px-2 sm:px-2 md:px-6 py-2 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"

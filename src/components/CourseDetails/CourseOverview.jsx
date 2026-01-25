@@ -225,7 +225,7 @@ export default function CourseOverview({ overviewData }) {
                           )}
                         </div>
                       </div>
-                      <div className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
+                      <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold text-gray-900 leading-tight">
                         <AnimatedNumber
                           value={stat.stats_number}
                           duration={2000}

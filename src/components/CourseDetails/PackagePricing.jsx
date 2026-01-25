@@ -169,7 +169,7 @@ export default function PackagePricing({ courseSlug }) {
 
     if (loading) {
         return (
-            <div className="w-full py-8 sm:py-12 md:py-16 lg:py-20 bg-gray-50">
+            <div className="w-full py-8 sm:py-12 md:py-16 lg:py-20">
                 <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
                     <div className="text-center">Loading packages...</div>
                 </div>

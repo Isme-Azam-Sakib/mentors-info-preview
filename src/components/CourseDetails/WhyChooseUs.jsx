@@ -87,7 +87,7 @@ export default function WhyChooseUs({ whyChooseUsData }) {
   };
 
   return (
-    <div className="w-full pt-6 sm:pt-8 md:pt-12 lg:pt-16 xl:pt-10 bg-gray-50">
+    <div className="w-full pt-6 sm:pt-8 md:pt-12 lg:pt-16 xl:pt-10">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
         <div className="mb-8 sm:mb-12 md:mb-16 lg:mb-20 xl:mb-24 relative">
           <div className="flex items-center gap-2 sm:gap-3 md:gap-4 relative z-10">

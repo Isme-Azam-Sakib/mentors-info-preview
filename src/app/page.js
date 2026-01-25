@@ -234,6 +234,8 @@ export default async function Home() {
         <AppDownload />
       </LazyLoadWrapper>
 
+      
+
     </main>
   );
 }

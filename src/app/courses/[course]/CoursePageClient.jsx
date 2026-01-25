@@ -271,6 +271,8 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
       <TitleHeader title={title} image={image} />
 
       {sortedSections.map(([key, sectionData]) => renderSection(key, sectionData))}
+
+
     </div>
   );
 }
