@@ -65,7 +65,7 @@ const LearningCTA = ({ onlineLearningData }) => {
                   href={onlineLearningData?.button_link || "#"}
                   target={onlineLearningData?.button_link?.startsWith("http") ? "_blank" : "_self"}
                 >
-                  <button className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-base px-5 sm:px-6 md:px-8 py-2 sm:py-2 md:py-3 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"
+                  <button className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-base px-5 sm:px-6 md:px-8 py-1 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"
                  
                   >
                     <span>{onlineLearningData.button_txt}</span>

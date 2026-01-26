@@ -576,7 +576,7 @@ export default function Navbar() {
               <div className="flex flex-row flex-shrink-0 items-center gap-2 sm:gap-3 md:gap-4">
                 <button
                   onClick={() => window.open("https://mentorslearning.com/", "_blank")}
-                  className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-sm md:text-md px-2 sm:px-2 md:px-6 py-2 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"
+                  className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-sm md:text-md px-2 sm:px-2 md:px-6 py-1 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"
                 >
                   <span>Online Learning</span>
                   <i className="fi fi-rr-arrow-small-right text-xl sm:text-2xl md:text-3xl opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-[30px] sm:group-hover:max-w-[36px] md:group-hover:max-w-[22px] transform translate-x-[10px] group-hover:translate-x-5 transition-all duration-300 overflow-hidden"></i>

@@ -59,10 +59,10 @@ const EventCard = ({ event }) => {
         </div>
         <button
           onClick={handleLearnMore}
-          className="group bg-white border border-gray-300 text-gray-800 font-medium text-[10px] xs:text-xs sm:text-sm md:text-base px-2.5 xs:px-3 sm:px-4 md:px-5 lg:px-6 py-1 xs:py-1.5 sm:py-2 md:py-2.5 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-6 xs:hover:pr-8 sm:hover:pr-10 md:hover:pr-12 lg:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-2 w-full mt-auto flex-shrink-0"
+          className="group bg-white border border-gray-300 text-gray-800 font-medium text-[10px] xs:text-xs sm:text-sm md:text-base px-2.5 xs:px-3 sm:px-4 md:px-5 lg:px-6 py-1 xs:py-1.5 sm:py-2 md:py-2 rounded-[50px] hover:bg-black hover:border-black hover:text-white hover:pr-6 xs:hover:pr-8 sm:hover:pr-10 md:hover:pr-12 lg:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-2 w-full mt-auto flex-shrink-0"
         >
           <span className="whitespace-nowrap">Learn More</span>
-          <i className="fi fi-rr-arrow-small-right text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-[20px] xs:group-hover:max-w-[24px] sm:group-hover:max-w-[28px] md:group-hover:max-w-[32px] lg:group-hover:max-w-[36px] xl:group-hover:max-w-[42px] transform translate-x-1 xs:translate-x-2 group-hover:translate-x-2 xs:group-hover:translate-x-2 sm:group-hover:translate-x-3 md:group-hover:translate-x-4 transition-all duration-300 overflow-hidden"></i>
+          <i className="fi fi-rr-arrow-small-right text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-[20px] xs:group-hover:max-w-[24px] sm:group-hover:max-w-[28px] md:group-hover:max-w-[32px] lg:group-hover:max-w-[36px] xl:group-hover:max-w-[42px] transform translate-x-1 xs:translate-x-2 group-hover:translate-x-2 xs:group-hover:translate-x-2 sm:group-hover:translate-x-3 md:group-hover:translate-x-12 transition-all duration-300 overflow-hidden"></i>
         </button>
       </div>
     </div>

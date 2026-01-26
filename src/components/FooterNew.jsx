@@ -22,7 +22,8 @@ export default function FooterNew({ socialData }) {
     { text: "Franchise", url: "/footer/franchise" },
     { text: "Partners", url: "/partner" },
     { text: "Contact Us", url: "/contact" },
-    { text: "Test Centers", url: "/test-center" }
+    { text: "Test Centers", url: "/test-center" },
+    { text: "Sitemap", url: "/sitemap" },
   ];
 
   const socialIcons = [

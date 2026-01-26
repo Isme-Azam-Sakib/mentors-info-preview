@@ -12,7 +12,6 @@ export async function generateMetadata({ params }) {
     }
   );
   const eventData = await eventDataRes.json();
-  console.log(eventData);
   return {
     title: `${eventData.data?.meta_title} | Mentors'`,
     description: eventData.data?.meta_description,

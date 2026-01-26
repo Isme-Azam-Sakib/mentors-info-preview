@@ -39,10 +39,10 @@ const SitemapPage = () => {
         { name: 'Mission Statement', url: '/mission_statement' },
     ];
 
-    const blogRoutes = blogData.latest_posts.map(post => ({
-        name: post.title,
-        url: `/blogs/${post.slug}`
-    }));
+    // const blogRoutes = blogData.latest_posts.map(post => ({
+    //     name: post.title,
+    //     url: `/blogs/${post.slug}`
+    // }));
 
     const otherRoutes = [
         { name: 'Events', url: '/events' },
@@ -81,7 +81,7 @@ const SitemapPage = () => {
                     {renderSection("Our Courses", courseRoutes)}
                     {renderSection("Events & Others", otherRoutes)}
                     {renderSection("Legal & Information", legalRoutes)}
-                    {renderSection("Latest Blogs", blogRoutes)}
+                    {/* {renderSection("Latest Blogs", blogRoutes)} */}
                 </div>
             </div>
         </div>
