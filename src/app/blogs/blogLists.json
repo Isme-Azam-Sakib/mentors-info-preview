@@ -1,0 +1,265 @@
+{
+    "latest_posts": [
+        {
+            "id": 1,
+            "title": "The best solutions often come from collaboration. Small changes can lead to remarkable results.",
+            "slug": "collaboration-leads-to-results",
+            "thumbnail": "https://picsum.photos/seed/blog1/600/400",
+            "tags": [
+                "IELTS",
+                "Study abroad",
+                "Higher study",
+                "Mentors'"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-16T10:00:00Z"
+        },
+        {
+            "id": 2,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "details": {
+                "author": {
+                    "name": "Homo Sapiens",
+                    "role": "Writer",
+                    "avatar": "https://picsum.photos/seed/user/100/100"
+                },
+                "content": "",
+                "seo": {
+                    "meta_description": "Learn how collaboration and small changes in airline accessibility can drive business growth.",
+                    "og_image": "https://picsum.photos/seed/blog1/1200/630"
+                },
+                "related_posts": [
+                    {
+                        "id": 5,
+                        "title": "How to prepare for IELTS in 30 days",
+                        "slug": "ielts-preparation-tips",
+                        "thumbnail": "https://picsum.photos/seed/blog5/150/150"
+                    }
+                ]
+            },
+            "thumbnail": "https://picsum.photos/seed/blog2/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 3,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog3/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 4,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog4/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 5,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog5/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 6,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog6/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 7,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog7/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 8,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog8/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 9,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog14/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        },
+        {
+            "id": 10,
+            "title": "Small changes can lead to remarkable results in your career.",
+            "slug": "small-changes-remarkable-results",
+            "thumbnail": "https://picsum.photos/seed/blog10/600/400",
+            "tags": [
+                "PTE",
+                "Mentors'",
+                "Career"
+            ],
+            "author": {
+                "name": "Homo Sapiens",
+                "role": "Writer",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-15T14:30:00Z"
+        }
+    ],
+    "featured_posts": [
+        {
+            "id": 1,
+            "title": "The best solutions often come from collaboration.",
+            "slug": "collaboration-leads-to-results",
+            "thumbnail": "https://picsum.photos/seed/blog11/150/150",
+            "author": {
+                "name": "Mentors' Team",
+                "role": "Editor",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-16T10:00:00Z"
+        },
+        {
+            "id": 2,
+            "title": "The best solutions often come from collaboration.",
+            "slug": "collaboration-leads-to-results",
+            "thumbnail": "https://picsum.photos/seed/blog12/150/150",
+            "author": {
+                "name": "Mentors' Team",
+                "role": "Editor",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-16T10:00:00Z"
+        },
+        {
+            "id": 3,
+            "title": "The best solutions often come from collaboration.",
+            "slug": "collaboration-leads-to-results",
+            "thumbnail": "https://picsum.photos/seed/blog13/150/150",
+            "author": {
+                "name": "Mentors' Team",
+                "role": "Editor",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-16T10:00:00Z"
+        },
+        {
+            "id": 4,
+            "title": "The best solutions often come from collaboration.",
+            "slug": "collaboration-leads-to-results",
+            "thumbnail": "https://picsum.photos/seed/blog14/150/150",
+            "author": {
+                "name": "Mentors' Team",
+                "role": "Editor",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-16T10:00:00Z"
+        },
+        {
+            "id": 5,
+            "title": "The best solutions often come from collaboration.",
+            "slug": "collaboration-leads-to-results",
+            "thumbnail": "https://picsum.photos/seed/blog15/150/150",
+            "author": {
+                "name": "Mentors' Team",
+                "role": "Editor",
+                "avatar": "https://picsum.photos/seed/user/100/100"
+            },
+            "published_at": "2024-12-16T10:00:00Z"
+        }
+    ],
+    "available_tags": [
+        "IELTS",
+        "PTE",
+        "Study abroad",
+        "Higher study",
+        "Mentors', Study abroad from Bangladesh",
+        "best study destinations for Bangladeshi students",
+        "top countries for Bangladeshi students 2026",
+        "best places to study abroad",
+        "study abroad agency",
+        "study abroad consultants",
+        "best country for higher education from Bangladesh "
+    ]
+}

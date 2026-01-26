@@ -42,6 +42,3 @@ next-env.d.ts
 
 
 # experimental pages
-/src/app/blogs
-/src/app/sitemap
-/src/sitemap.js
