@@ -43,12 +43,12 @@ export default function sitemap() {
     }));
 
     // Dynamic Blog routes
-    // const blogRoutes = blogData.latest_posts.map((post) => ({
-    //     url: `${baseUrl}/blogs/${post.slug}`,
-    //     lastModified: new Date(post.published_at),
-    //     changeFrequency: 'weekly',
-    //     priority: 0.7,
-    // }));
+    const blogRoutes = blogData.latest_posts.map((post) => ({
+        url: `${baseUrl}/blogs/${post.slug}`,
+        lastModified: new Date(post.published_at),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+    }));
 
-    return [...routes];
+    return [...routes, blogRoutes];
 }
