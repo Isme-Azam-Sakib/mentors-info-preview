@@ -68,9 +68,9 @@ function MessageBox() {
   return (
     <div>
       <div className={styles.MessageBox}>
-        <h2 className="fs_40">Send Us a Message</h2>
+        <h2 className="fs_40">Share your details</h2>
         <p className="fs_18">
-          or reach us manually at <b className="cl_red">info@mentors.com</b>
+          or email us at <b className="cl_red">info@mentors.com.bd</b>
         </p>
         <div className={styles.inputBox}>
           <div className={styles.input}>
