@@ -36,7 +36,7 @@ export default function Navbar() {
 
   const updateSuggestions = (query) => {
     const filteredSuggestions = educationItems.filter((item) =>
-      item.text.toLowerCase().includes(query.toLowerCase())
+      item.text.toLowerCase().includes(query.toLowerCase()),
     );
     setSuggestions(filteredSuggestions);
   };
@@ -511,7 +511,6 @@ export default function Navbar() {
                 >
                   Apply Online
                 </button>
-
               </div>
             </nav>
           </div>

@@ -39,7 +39,7 @@ export default function Footer({ socialData }) {
                     // href="#/branch_details/Chittagong?name=Chittagong&address=Mannan+Bhaban+156%2C+Nur+Ahmed+Road%2C+Jubilee+Road%2C+Chattogram%2C+Postal+Code%3A+4000&email=info%40mentors.com.bd&phone=01713243432"
                     onClick={(e) => {
                       router.push(
-                        "/branch_details/Kalabagan?name=Kalabagan&address=166%2F1+Mirpur+Road+%28Beside+Dolphin+Goli%29%2C+Kalabagan%2CDhaka-1205.&email=info%40mentors.com.bd&phone=48116710%2C+58151198%2C01713243401%2C+01713243403"
+                        "/branch_details/Kalabagan?name=Kalabagan&address=166%2F1+Mirpur+Road+%28Beside+Dolphin+Goli%29%2C+Kalabagan%2CDhaka-1205.&email=info%40mentors.com.bd&phone=48116710%2C+58151198%2C01713243401%2C+01713243403",
                       );
                       e.preventDefault();
                     }}
@@ -51,7 +51,7 @@ export default function Footer({ socialData }) {
                   <a
                     onClick={(e) => {
                       router.push(
-                        "/branch_details/Banani?name=Banani&address=Taneem+Square+%281st+Fl%29%2C+158%2FE+Kamal+Ataturk+Avenue%2C+Banani%2C+Dhaka-1213.&email=info%40mentors.com.bd&phone=48811738%2C01713243428%2C+01713243429%2C+01713243430"
+                        "/branch_details/Banani?name=Banani&address=Taneem+Square+%281st+Fl%29%2C+158%2FE+Kamal+Ataturk+Avenue%2C+Banani%2C+Dhaka-1213.&email=info%40mentors.com.bd&phone=48811738%2C01713243428%2C+01713243429%2C+01713243430",
                       );
                       e.preventDefault();
                     }}
@@ -75,7 +75,7 @@ export default function Footer({ socialData }) {
                   <a
                     onClick={(e) => {
                       router.push(
-                        "/branch_details/Mirpur?name=Mirpur&address=House+14%2C+Main+Road+Section+7+%28Beside+Mirpur+11+Central+Mosque%29%2C+Pallabi%2C+Mirpur%2C+Dhaka.&email=info%40mentors.com.bd&phone=58050271%2C01713243435%2C+01713243436%2C+01701215992"
+                        "/branch_details/Mirpur?name=Mirpur&address=House+14%2C+Main+Road+Section+7+%28Beside+Mirpur+11+Central+Mosque%29%2C+Pallabi%2C+Mirpur%2C+Dhaka.&email=info%40mentors.com.bd&phone=58050271%2C01713243435%2C+01713243436%2C+01701215992",
                       );
                       e.preventDefault();
                     }}
@@ -87,7 +87,7 @@ export default function Footer({ socialData }) {
                   <a
                     onClick={(e) => {
                       router.push(
-                        "/branch_details/Uttara%20-%201?name=Uttara+-+1&address=Level+4%2C+Millenium+Tower%2C+House-+02%2C+Road-+07%2C+Sector-+03%2C+Uttara%2C+Dhaka&email=info%40mentors.com.bd&phone=8933410-11%2C01713243438%2C+01713243439"
+                        "/branch_details/Uttara%20-%201?name=Uttara+-+1&address=Level+4%2C+Millenium+Tower%2C+House-+02%2C+Road-+07%2C+Sector-+03%2C+Uttara%2C+Dhaka&email=info%40mentors.com.bd&phone=8933410-11%2C01713243438%2C+01713243439",
                       );
                       e.preventDefault();
                     }}
@@ -99,7 +99,7 @@ export default function Footer({ socialData }) {
                   <a
                     onClick={(e) => {
                       router.push(
-                        "/branch_details/Uttara%20-%202?name=Uttara+-+2&address=Level-7%2C+Plot+17%2C+Sonarga+Jonopoth%2C+Sector-13%2C+Uttara&email=info%40mentors.com.bd&phone=48959796%2C01701215984%2C+01701215994"
+                        "/branch_details/Uttara%20-%202?name=Uttara+-+2&address=Level-7%2C+Plot+17%2C+Sonarga+Jonopoth%2C+Sector-13%2C+Uttara&email=info%40mentors.com.bd&phone=48959796%2C01701215984%2C+01701215994",
                       );
                       e.preventDefault();
                     }}
@@ -111,7 +111,7 @@ export default function Footer({ socialData }) {
                   <a
                     onClick={(e) => {
                       router.push(
-                        "/branch_details/Chittagong?name=Chittagong&address=Mannan+Bhaban+156%2C+Nur+Ahmed+Road%2C+Jubilee+Road%2C+Chattogram%2C+Postal+Code%3A+4000&email=info%40mentors.com.bd&phone=01713243432"
+                        "/branch_details/Chittagong?name=Chittagong&address=Mannan+Bhaban+156%2C+Nur+Ahmed+Road%2C+Jubilee+Road%2C+Chattogram%2C+Postal+Code%3A+4000&email=info%40mentors.com.bd&phone=01713243432",
                       );
                       e.preventDefault();
                     }}
@@ -208,10 +208,8 @@ export default function Footer({ socialData }) {
                 </li>
                 <li>
                   <a
-                    onClick={(e) => {
-                      router.push("/apply_online");
-                      e.preventDefault();
-                    }}
+                    href="https://studyabroadmentors.com/contact"
+                    target="_blank"
                   >
                     Apply Online (Study Abroad)
                   </a>

@@ -46,6 +46,12 @@ export default async function RootLayout({ children }) {
         /> */}
         <meta name="author" content="Mentors’ Learning" />
 
+        {/* facebook domain verification */}
+        <meta
+          name="facebook-domain-verification"
+          content="qcnokyhnpgn5f1kgxrlwaihtticqrh"
+        />
+
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />
         <link
