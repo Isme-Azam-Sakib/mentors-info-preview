@@ -29,5 +29,3 @@ stage-deploy-staging-review:
     - ssh -i $MENTORS_KEY -o StrictHostKeyChecking=no -p $MENTORS_PORT $MENTORS_HOST "~/scripts/mentorsinfo-test.sh"
   only:
     - staging-review
-
-  

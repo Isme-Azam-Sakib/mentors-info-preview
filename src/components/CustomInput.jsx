@@ -53,7 +53,7 @@ export function CustomInput({
         required={required}
         placeholder={shouldShowPlaceholder ? placeholder : ""}
         className={`
-          w-full px-6 py-4 rounded-full bg-transparent text-gray-900 placeholder-[#A9A9A9] border border-gray-200 outline-none focus:ring-2 focus:ring-accent focus:border-transparent
+          w-full px-6 py-3 rounded-full bg-transparent text-gray-900 placeholder-bodytext2 border border-gray-200 outline-none focus:ring-2 focus:ring-accent focus:border-transparent
           ${isFocused ? "border-accent" : ""}
         `}
         style={{

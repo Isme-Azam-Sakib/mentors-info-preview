@@ -58,6 +58,7 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
   const topBanner = sections.top_banner;
   const topBannerData = topBanner?.data;
   const title = topBannerData?.title || courseDetails?.data?.title || "Course";
+  const subtitle = topBannerData?.subtitle || "";
   const image = topBannerData?.image || null;
 
   const backendSections = Object.entries(sections || {})
@@ -268,7 +269,7 @@ export default function CoursePageClient({ courseDetails, courseSlug }) {
     <div>
       <CourseSidebarMenu sections={menuSections} />
 
-      <TitleHeader title={title} image={image} />
+      <TitleHeader title={title} image={image} subtitle={subtitle} />
 
       {sortedSections.map(([key, sectionData]) => renderSection(key, sectionData))}
 

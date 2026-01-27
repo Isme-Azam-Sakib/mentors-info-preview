@@ -40,11 +40,11 @@ export const freeCourses = {
         price: "৳ 1799",
     },
     ielts_speaking: {
-        image: "/images/Learning_course_thumbnails/IELTS Speaking.webp",
+        image: "/images/Learning_course_thumbnails/IELTS_speaking.webp",
         title: "IELTS Speaking",
         lesson: "1",
         duration: "26 min",
-        link: "https://mentorslearning.com/course/ielts-speaking-course",
+        link: "https://mentorslearning.com/course/ielts-speaking-4",
         price: "৳ 1799",
     },
     advanced_vocabulary: {

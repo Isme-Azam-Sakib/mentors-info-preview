@@ -1,4 +1,5 @@
-import { Manrope } from "next/font/google";
+import { Manrope, Hind_Siliguri } from "next/font/google";
+
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar/Navbar";
@@ -15,7 +16,16 @@ import PageViewTracker from "./analytics/PageViewTracker";
 import ImageContextMenuHandler from "@/components/ImageContextMenuHandler";
 config.autoAddCss = false; // Disable automatic CSS addition by FontAwesome
 
-const manrope = Manrope({ subsets: ["latin"] });
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+});
+
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["bengali"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-hind-siliguri",
+});
 
 // export const metadata = {
 //   title: "Mentors' Information Site",
@@ -109,7 +119,7 @@ export default async function RootLayout({ children }) {
         </Script>
         {/* <title>{metadata.title}</title> */}
       </head>
-      <body className={`${manrope.className} bg-bgMain`}>
+      <body className={`${manrope.variable} ${hindSiliguri.variable} font-sans bg-bgMain`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

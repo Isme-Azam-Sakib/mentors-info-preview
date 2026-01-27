@@ -52,7 +52,7 @@ export default function FAQSection({ faqData }) {
                                     aria-expanded={isOpen}
                                     aria-controls={`faq-answer-${index}`}
                                 >
-                                    <h3 className="text-sm sm:text-base md:text-lg font-bold text-black pr-3 sm:pr-4 leading-tight">
+                                    <h3 className="text-sm sm:text-base md:text-lg font-semibold text-black pr-3 sm:pr-4 leading-tight">
                                         {item.question}
                                     </h3>
 
@@ -86,7 +86,7 @@ export default function FAQSection({ faqData }) {
                                             transition={{ duration: 0.3, ease: "easeInOut" }}
                                             className="overflow-hidden"
                                         >
-                                            <div className="px-4 sm:px-6 pb-4 sm:pb-5">
+                                            <div className="px-4 sm:px-6 py-4 sm:pb-5">
                                                 <motion.p
                                                     initial={{ y: -10, opacity: 0 }}
                                                     animate={{ y: 0, opacity: 1 }}

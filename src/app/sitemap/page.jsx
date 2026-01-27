@@ -47,7 +47,7 @@ const SitemapPage = () => {
     const otherRoutes = [
         { name: 'Events', url: '/events' },
         { name: 'Corporate Training', url: '/corporate_training' },
-        { name: 'Study Abroad', url: '/studyabroad' },
+        // { name: 'Study Abroad', url: '/studyabroad' },
         { name: 'Test Center', url: '/test-center' },
         { name: 'Kids Fest', url: '/kidsfest' },
     ];

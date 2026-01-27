@@ -108,7 +108,7 @@ export default function Navbar() {
     { text: "IELTS", url: "/courses/ielts" },
     { text: "Spoken English", url: "/courses/spoken-english" },
     { text: "Advanced Writing", url: "/courses/advanced-writing-course" },
-    { text: "Grammar & Writing", url: "/courses/grammar_writing" },
+    { text: "Grammar & Writing", url: "/courses/foundation-grammar-writing" },
     { text: "After SSC English", url: "/courses/after_ssc_english" },
     { text: "GED", url: "/courses/ged" },
     { text: "IBA-BBA", url: "/courses/iba_bba" },
@@ -440,11 +440,17 @@ export default function Navbar() {
     </div>
   );
 
+  /* Mobile States */
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <div className="sticky top-0 left-0 z-[1000]">
       <ToastContainer />
 
-      <>
+      {/* DESKTOP & TABLET VIEW */}
+      <div className="hidden md:block">
         <div className="bg-bgMain">
           <div className="ic_container_navbar">
             <nav className="flex flex-col md:flex-row justify-between items-center h-[55px] py-2 md:py-2.5 px-3 sm:px-4 md:px-5 lg:px-6  text-black overflow-visible gap-2 sm:gap-3 md:gap-4 lg:gap-6">
@@ -580,155 +586,163 @@ export default function Navbar() {
                   <span>Online Learning</span>
                   <i className="fi fi-rr-arrow-small-right text-xl sm:text-2xl md:text-3xl opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-[30px] sm:group-hover:max-w-[36px] md:group-hover:max-w-[22px] transform translate-x-[10px] group-hover:translate-x-5 transition-all duration-300 overflow-hidden"></i>
                 </button>
-                <i className="fi fi-br-menu-burger pt-2 ml-1 sm:ml-2 block whitespace-nowrap md:hidden cursor-pointer text-lg sm:text-xl transition-colors duration-300 hover:text-accent" onClick={toggleNavLinks}></i>
-
               </div>
             </nav>
           </div>
         </div>
+      </div>
 
-        {/* Off-Canvas Menu for Mobile */}
-        {navLinksOpen && (
-          <>
-            <div
-              className="fixed inset-0 bg-black bg-opacity-50 z-[10001] md:hidden"
-              onClick={toggleNavLinks}
-            ></div>
-            <div
-              className={`fixed top-0 right-0 h-full w-[280px] sm:w-80 md:w-96 bg-white shadow-2xl z-[10002] md:hidden transform transition-transform duration-300 ease-in-out ${navLinksOpen ? "translate-x-0" : "translate-x-full"
+      {/* MOBILE VIEW  */}
+      <div className="block md:hidden bg-white shadow-sm font-sans">
+        {/* Row 1: Top Bar */}
+        <div className="flex justify-between items-center px-4 py-3 border-b border-gray-100 bg-white">
+          <div className="flex items-center gap-5">
+            <a href="tel:09610883388" className="flex items-center gap-2 text-black hover:text-bodyText transition-colors pt-1">
+              <i className="fi fi-sr-phone-call text-md"></i>
+              <span className="font-medium text-xs md:text-sm lg:text-lg">09610883388</span>
+            </a>
+          </div>
+          <div className="flex items-center gap-1 md:gap-3">
+            <button
+              onClick={handleFreeCourses}
+              className="bg-[#E31C25] text-white text-[11px] font-bold px-4 py-2 rounded-full shadow-[0_4px_10px_rgba(227,28,37,0.3)] hover:shadow-[0_4px_15px_rgba(227,28,37,0.5)] transition-shadow whitespace-nowrap"
+              style={{
+                animationName: 'pulseAccentShadow',
+                animationDuration: '4s',
+                animationTimingFunction: 'ease-in-out',
+                animationIterationCount: 'infinite',
+                boxShadow: '0 2px 12px #FF177C'
+              }}
+            >
+              Free Courses
+            </button>
+            <button
+              onClick={handleApplyOnline}
+              className="bg-[#E31C25] text-white text-[11px] font-bold px-4 py-2 rounded-full shadow-[0_4px_10px_rgba(227,28,37,0.3)] hover:shadow-[0_4px_15px_rgba(227,28,37,0.5)] transition-shadow whitespace-nowrap"
+              style={{
+                animationName: 'pulseAccentShadow',
+                animationDuration: '4s',
+                animationTimingFunction: 'ease-in-out',
+                animationIterationCount: 'infinite',
+                boxShadow: '0 2px 12px #FF177C'
+              }}
+            >
+              Apply Online
+            </button>
+            {/* <button
+              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
+              className={`w-9 h-9 flex items-center justify-center transition-colors ${mobileSearchOpen ? 'text-bodyText' : 'text-gray-500 hover:text-bodyText'
                 }`}
             >
-              <div className="flex flex-col h-full">
-                <div className="flex justify-between items-center p-4 sm:p-5 md:p-6 border-b border-border">
-                  <button
-                    onClick={toggleNavLinks}
-                    className="text-headingcolor hover:text-accent transition-colors p-1"
-                  >
-                    <i className="fi fi-br-cross text-xl sm:text-2xl md:text-3xl"></i>
-                  </button>
-                </div>
-                <div className="flex-1 overflow-y-auto p-4 sm:p-5 md:p-6 space-y-4 sm:space-y-5 md:space-y-6">
-                  {/* Top Bar Items */}
-                  <div className="space-y-3 sm:space-y-4 pb-3 sm:pb-4 border-b border-border">
-                    <div className="relative">
-                      <div className="relative flex items-center bg-bgsecondary rounded-[20px] py-2 md:py-2.5 px-3 md:px-4 w-full">
-                        <i className="fi fi-br-search text-bodyText text-sm md:text-base mr-2 md:mr-2.5"></i>
-                        <input
-                          type="text"
-                          value={searchQuery}
-                          onChange={handleSearchChange}
-                          onKeyDown={handleSearchKeyDown}
-                          placeholder="Search Something.."
-                          className="flex-1 border-none bg-transparent outline-none text-xs sm:text-sm md:text-base text-bodyText placeholder-bodyText2"
-                        />
-                        {searchQuery && suggestions.length > 0 && (
-                          <div className="absolute bg-white border border-gray-300 rounded w-full max-h-[200px] overflow-y-auto z-[99999] top-full left-0 shadow-[0px_2px_4px_2px_rgba(0,0,0,0.1)] mt-2">
-                            {suggestions.map((suggestion, index) => (
-                              <Link
-                                key={index}
-                                href={suggestion.url}
-                                className="block py-2 px-4 no-underline text-black text-sm hover:bg-gray-100 cursor-pointer"
-                                onClick={toggleNavLinks}
-                              >
-                                {suggestion.text}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <a
-                      href="tel:09610883388"
-                      className="flex items-center gap-2 text-headingcolor no-underline hover:opacity-80 transition-opacity text-sm sm:text-base md:text-lg py-2"
-                      onClick={toggleNavLinks}
-                    >
-                      <i className="fi fi-sr-phone-call text-base sm:text-lg md:text-xl text-headingcolor"></i>
-                      <span className="font-medium text-headingcolor">
-                        09610883388
-                      </span>
-                    </a>
-                    <div className="flex flex-col gap-2 sm:gap-3 md:gap-4">
-                      <button
-                        onClick={(e) => {
-                          handleApplyOnline(e);
-                          toggleNavLinks();
-                        }}
-                        className="bg-accent text-white border border-1 border-[#FF041D] py-2.5 sm:py-3 md:py-3.5 px-4 sm:px-5 md:px-6 rounded-[20px] text-xs sm:text-sm md:text-base font-medium cursor-pointer transition-transform duration-300 hover:translate-y-[-2px] whitespace-nowrap text-left"
-                        style={{
-                          animationName: 'pulseAccentShadow',
-                          animationDuration: '3s',
-                          animationTimingFunction: 'ease-in-out',
-                          animationIterationCount: 'infinite',
-                          boxShadow: '0 2px 12px rgba(215, 25, 33, 0.4)'
-                        }}
-                      >
-                        Apply Online
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          handleFreeCourses(e);
-                          toggleNavLinks();
-                        }}
-                        className="bg-accent text-white border border-1 border-[#FF041D] py-2.5 sm:py-3 md:py-3.5 px-4 sm:px-5 md:px-6 rounded-[20px] text-xs sm:text-sm md:text-base font-medium cursor-pointer transition-transform duration-300 hover:translate-y-[-2px] whitespace-nowrap text-left"
-                        style={{
-                          animationName: 'pulseAccentShadow',
-                          animationDuration: '4s',
-                          animationTimingFunction: 'ease-in-out',
-                          animationIterationCount: 'infinite',
-                          boxShadow: '0 2px 12px rgba(215, 25, 33, 0.4)'
-                        }}
-                      >
-                        Free Courses
-                      </button>
-                    </div>
-                  </div>
+              <i className={`fi ${mobileSearchOpen ? 'fi-br-cross' : 'fi-rr-search'} text-lg`}></i>
+            </button> */}
 
-                  {/* Navbar Items */}
-                  <div className="space-y-3 sm:space-y-4 md:space-y-5">
-                    <div
-                      className={`relative ${dropdownOpen.education ? "" : ""
-                        }`}
-                      onClick={() => handleDropdownToggle("education")}
-                    >
-                      <div className="text-bodyText py-2 sm:py-2.5 md:py-3 px-3 sm:px-4 md:px-5 flex gap-1 items-center text-sm sm:text-base md:text-lg font-medium whitespace-nowrap hover:text-accent cursor-pointer transition-colors duration-300">
-                        Courses <i className="pt-1 ml-1 text-xs sm:text-sm md:text-base fi fi-br-angle-down"></i>
-                      </div>
-                      {dropdownOpen.education && (
-                        <div className="static bg-[#f9f9f9] min-w-full shadow-[0px_2px_4px_2px_rgba(0,0,0,0.1)] z-[1] max-h-[300px] overflow-y-auto block w-full mt-2 rounded">
-                          {educationItems.map((item, index) => (
-                            <Link
-                              onClick={toggleNavLinks}
-                              key={index}
-                              href={item.url}
-                              className="block py-2 sm:py-2.5 md:py-3 px-3 sm:px-4 md:px-5 text-bodyText no-underline text-xs sm:text-sm md:text-base font-medium whitespace-nowrap hover:text-accent border-b-2 border-[#f2f2f2] transition-colors duration-300"
-                            >
-                              {item.text}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                    <Link
-                      href="/batch_schedule"
-                      className="block text-bodyText text-sm sm:text-base md:text-lg font-medium transition-colors duration-300 hover:text-accent py-2"
-                      onClick={toggleNavLinks}
-                    >
-                      Batch Schedule
-                    </Link>
-                    <Link
-                      href="/course-fee"
-                      className="block text-bodyText text-sm sm:text-base md:text-lg font-medium transition-colors duration-300 hover:text-accent py-2"
-                      onClick={toggleNavLinks}
-                    >
-                      Course Fees
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </>
+          </div>
+
+        </div>
+
+        {/* Row 2: Navbar */}
+        <div className="flex justify-between items-center px-2 py-3 bg-bgMain">
+          <Link href="/" className="block">
+            <img
+              src="/images/mentorsLogo.png"
+              alt="Mentors Logo"
+              className="w-[100px] h-auto"
+            />
+          </Link>
+
+          <div className="flex items-center gap-3 md:gap-6">
+            <Link
+              href="/batch_schedule"
+              className="font-semibold text-xs sm:text-sm md:text-md lg:text-lg transition-colors text-gray-700 hover:text-[#E31C25]"
+            >
+              Batches
+            </Link>
+            <Link
+              href="/course-fee"
+              className="font-semibold text-xs sm:text-sm md:text-md lg:text-lg transition-colors text-gray-700 hover:text-[#E31C25]"
+            >
+              Fees
+            </Link>
+            <button
+              onClick={() => {
+                setMobileCoursesOpen(!mobileCoursesOpen);
+                setMobileMenuOpen(false);
+              }}
+              className={`flex items-center gap-1.5 font-semibold text-xs sm:text-sm md:text-md lg:text-lg transition-colors ${mobileCoursesOpen ? 'text-[#E31C25]' : 'text-gray-700'
+                }`}
+            >
+              Courses
+              <i className={`fi fi-br-angle-small-down transform transition-transform duration-300 ${mobileCoursesOpen ? 'rotate-180' : ''
+                } text-sm mt-0.5`}></i>
+            </button>
+            <button
+              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
+              className={`w-9 h-9 flex items-center justify-center transition-colors ${mobileSearchOpen ? 'text-bodyText' : 'text-gray-500 hover:text-bodyText'
+                }`}
+            >
+              <i className={`fi ${mobileSearchOpen ? 'fi-br-cross' : 'fi-rr-search'} text-lg`}></i>
+            </button>
+          </div>
+        </div>
+
+        {/* Collapsible Search Bar */}
+        <div
+          className={`overflow-hidden transition-all duration-300 ease-in-out bg-[#F8F9FA] ${mobileSearchOpen ? 'max-h-[60px] border-b border-gray-100' : 'max-h-0'
+            }`}
+        >
+          <div className="px-4 py-2">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={handleSearchChange}
+              onKeyDown={handleSearchKeyDown}
+              placeholder="Search courses..."
+              className="w-full bg-transparent border-none outline-none text-sm text-gray-700 placeholder-gray-400 h-10"
+              autoFocus={mobileSearchOpen}
+            />
+          </div>
+        </div>
+
+        {/* Search Suggestions */}
+        {mobileSearchOpen && searchQuery && suggestions.length > 0 && (
+          <div className="bg-white border-b border-gray-200 max-h-[200px] overflow-y-auto">
+            {suggestions.map((suggestion, index) => (
+              <Link
+                key={index}
+                href={suggestion.url}
+                className="block py-3 px-4 text-black text-sm border-b border-gray-50 last:border-none"
+                onClick={() => {
+                  setMobileSearchOpen(false);
+                  setSearchQuery("");
+                }}
+              >
+                {suggestion.text}
+              </Link>
+            ))}
+          </div>
         )}
-      </>
+
+
+        {/* Courses Dropdown Content */}
+        <div
+          className={`overflow-hidden transition-all duration-300 ease-in-out bg-white ${mobileCoursesOpen ? 'max-h-[500px] border-t border-gray-100' : 'max-h-0'
+            }`}
+        >
+          <div className="py-2">
+            {educationItems.map((item, index) => (
+              <Link
+                key={index}
+                href={item.url}
+                className="block px-6 py-3 text-sm text-gray-600 font-medium border-b border-gray-50 last:border-none hover:bg-gray-50 hover:text-[#E31C25]"
+                onClick={() => setMobileCoursesOpen(false)}
+              >
+                {item.text}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,6 @@
 import React from "react";
 import { partnerData } from "@/components/Data/partner/partner";
 import Image from "next/image";
-import { MdSupportAgent } from "react-icons/md";
 
 const PartnerDetails = () => {
   const handleCall = (phone) => {
@@ -30,16 +29,18 @@ const PartnerDetails = () => {
               />
             </div>
             <div className="w-[70%] md:w-[80%]">
-              <p className="text-[#575757] text-base lg:text-xl">
+              <p className="text-[#575757] text-base lg:text-xl pb-4">
                 {item?.description || ""}
               </p>
+              
               <button
                 onClick={() => handleCall(item?.hotline || "09610883388")}
-                className="flex px-4 py-2 items-center justify-center gap-2 rounded-full bg-transparent hover:bg-[#E60000] text-black hover:text-white border border-[#E60000] my-3 font-normal start outline-[#E60000] outline-1 text-base lg:text-xl"
+                className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-sm md:text-md px-2 sm:px-2 md:px-6 py-1 rounded-[50px] hover:bg-accent hover:border-accent hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"
               >
-                Call Hotline
-                <MdSupportAgent className="text-3xl text-[#E60000] hover:text-white" />
+                <span>Call Hotline</span>
+                <i className="fi fi-ss-customer-service text-xl sm:text-xl md:text-2xl opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-[30px] sm:group-hover:max-w-[36px] md:group-hover:max-w-[22px] transform translate-x-[10px] group-hover:translate-x-5 transition-all duration-300 overflow-visible"></i>
               </button>
+
             </div>
           </div>
         </div>

@@ -1,17 +1,23 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const ImageSlider = ({ 
-  slides = [], 
-  autoPlay = true, 
+const ImageSlider = ({
+  slides = [],
+  autoPlay = true,
   autoPlayInterval = 5000,
   className = ""
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+
+  // Swipe handling refs
+  const touchStartX = useRef(null);
+  const touchEndX = useRef(null);
+  const isSwipingRef = useRef(false);
+  const minSwipeDistance = 50;
 
   useEffect(() => {
     if (!autoPlay || slides.length <= 1) return;
@@ -44,14 +50,89 @@ const ImageSlider = ({
     setTimeout(() => setIsTransitioning(false), 600);
   };
 
+  const onTouchStart = (e) => {
+    touchEndX.current = null;
+    touchStartX.current = e.targetTouches[0].clientX;
+  };
+
+  const onTouchMove = (e) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+    const distance = touchStartX.current - touchEndX.current;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe || isRightSwipe) {
+      isSwipingRef.current = true;
+      setTimeout(() => { isSwipingRef.current = false; }, 100);
+
+      if (isLeftSwipe) goToNext();
+      if (isRightSwipe) goToPrevious();
+    }
+
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
+  const onMouseDown = (e) => {
+    // Only handle left click
+    if (e.button !== 0) return;
+    touchEndX.current = null;
+    touchStartX.current = e.clientX;
+  };
+
+  const onMouseMove = (e) => {
+    if (touchStartX.current === null) return;
+    touchEndX.current = e.clientX;
+  };
+
+  const onMouseUp = () => {
+    if (!touchStartX.current || !touchEndX.current) {
+      touchStartX.current = null;
+      touchEndX.current = null;
+      return;
+    }
+    const distance = touchStartX.current - touchEndX.current;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe || isRightSwipe) {
+      isSwipingRef.current = true;
+      setTimeout(() => { isSwipingRef.current = false; }, 100);
+
+      if (isLeftSwipe) goToNext();
+      if (isRightSwipe) goToPrevious();
+    }
+
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
+  const onMouseLeave = () => {
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
   if (!slides || slides.length === 0) return null;
 
   return (
     <div className={`relative w-full ${className}`}>
-      <div className="relative w-full overflow-hidden rounded-[30px]">
-        <div 
+      <div
+        className="relative w-full overflow-hidden rounded-[30px] cursor-grab active:cursor-grabbing"
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        onMouseDown={onMouseDown}
+        onMouseMove={onMouseMove}
+        onMouseUp={onMouseUp}
+        onMouseLeave={onMouseLeave}
+      >
+        <div
           className="flex transition-transform duration-700 ease-in-out"
-          style={{ 
+          style={{
             transform: `translateX(-${currentSlide * 100}%)`
           }}
         >
@@ -61,13 +142,13 @@ const ImageSlider = ({
               className="relative flex-shrink-0 w-full"
             >
               {slide?.link ? (
-                <Link 
-                  href={slide.link} 
+                <Link
+                  href={slide.link}
                   className="block w-full h-full relative"
                   target={slide.link.startsWith("http") ? "_blank" : undefined}
                   rel={slide.link.startsWith("http") ? "noopener noreferrer" : undefined}
                   onClick={(e) => {
-                    if (isTransitioning) {
+                    if (isTransitioning || isSwipingRef.current) {
                       e.preventDefault();
                     }
                   }}
@@ -177,11 +258,10 @@ const ImageSlider = ({
               key={index}
               onClick={() => goToSlide(index)}
               disabled={isTransitioning}
-              className={`transition-all duration-300 rounded-[40px] ${
-                index === currentSlide
-                  ? "w-2.5 h-2.5 bg-headingcolor scale-110"
-                  : "w-2 h-2 bg-[#D9D9D9] hover:bg-gray-400 hover:scale-110"
-              } disabled:cursor-not-allowed`}
+              className={`transition-all duration-300 rounded-[40px] ${index === currentSlide
+                ? "w-2.5 h-2.5 bg-headingcolor scale-110"
+                : "w-2 h-2 bg-[#D9D9D9] hover:bg-gray-400 hover:scale-110"
+                } disabled:cursor-not-allowed`}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}

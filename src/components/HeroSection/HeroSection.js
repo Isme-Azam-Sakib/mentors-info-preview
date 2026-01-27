@@ -61,7 +61,7 @@ const HeroSection = ({ bannerData }) => {
       <div className={styles.container}>
         <div className={styles.topContainer}>
           <div className={styles.staticSection}>
-            <h1 className="font-bold leading-tight text-3xl md:text-5xl lg:text-6xl" >
+            <h1 className="font-extrabold leading-tight text-3xl md:text-5xl lg:text-6xl" >
               {bannerData?.header}
             </h1>
             <p>{bannerData?.description}</p>

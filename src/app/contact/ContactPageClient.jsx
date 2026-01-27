@@ -161,7 +161,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
           </div>
 
           {/* Right Side - Contact Form */}
-          <div className="order-1 lg:order-2 z-10 bg-white rounded-[50px] p-6 md:p-8 lg:p-10 shadow-lg h-fit mt-10 lg:-mt-48">
+          <div className="order-1 lg:order-2 z-10 bg-white rounded-[50px] p-6 md:p-8 lg:p-10 shadow-lg h-fit  lg:-mt-48">
             <h2 className="text-2xl md:text-3xl font-bold text-headingcolor mb-4">
               Share your details
             </h2>
@@ -175,12 +175,13 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
               </a>
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-2 md:space-y-4">
               <div>
                 <CustomInput
                   type="text"
                   name="fullName"
                   value={formData.fullName}
+                  className="text-sm md:text-md lg:text-lg py-1 md:py-2"
                   onChange={handleChange}
                   placeholder="Full name"
                   required
@@ -192,6 +193,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                   type="tel"
                   name="phone"
                   value={formData.phone}
+                  className="text-sm md:text-md lg:text-lg py-1 md:py-2"
                   onChange={handleChange}
                   placeholder="Mobile"
                   required
@@ -203,6 +205,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                   type="email"
                   name="email"
                   value={formData.email}
+                  className="text-sm md:text-md lg:text-lg py-1 md:py-2"
                   onChange={handleChange}
                   placeholder="Email"
                 />
@@ -215,7 +218,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                   onChange={handleChange}
                   placeholder="Message"
                   rows={5}
-                  className="w-full px-6 py-4 rounded-[30px] bg-[#F7F7F7] text-gray-900 placeholder-[#A9A9A9] border border-gray-200 outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all resize-none"
+                  className="w-full px-6 py-4 text-sm md:text-md lg:text-lg rounded-[30px] bg-[#F7F7F7] text-gray-900 placeholder-bodyText2 border border-gray-200 outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all resize-none"
                   required
                 />
               </div>

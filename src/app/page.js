@@ -173,7 +173,7 @@ export default async function Home() {
         fadeIn={true}
         slideUp={true}
       >
-        <Testimony testimonialData={testimonialData?.content} />
+       <Testimony testimonialData={testimonialData?.content} />
       </LazyLoadWrapper>
 
       {/* Lead Collect CTA */}

@@ -73,11 +73,11 @@ const LeadCollectCTA = ({
                   alt="CTA Background"
                   fill
                   className="object-cover"
-                  style={{ filter: 'blur(4px)' }}
+                // style={{ filter: 'blur(4px)' }}
                 />
               </div>
-              
-              <div 
+
+              <div
                 className="absolute inset-0 z-[1]"
                 style={{ backgroundColor: 'rgba(34, 34, 34, 0.82)' }}
               />
@@ -93,9 +93,9 @@ const LeadCollectCTA = ({
                 </div>
 
                 <div className="flex items-center justify-center lg:justify-end">
-                  <button 
+                  <button
                     onClick={handleOpenModal}
-                    className="group bg-transparent border-2 border-white text-white font-medium text-sm sm:text-base md:text-lg px-6 sm:px-8 md:px-10 py-2 sm:py-4 md:py-4 lg:py-2 rounded-full hover:bg-white hover:text-gray-900 hover:pr-12 sm:hover:pr-14 md:hover:pr-16 transition-all duration-300 flex items-center justify-center gap-3"
+                    className="group bg-transparent border-2 border-white text-white font-medium text-sm sm:text-base md:text-lg px-6 sm:px-8 md:px-10 py-2 sm:py-4 md:py-4 lg:py-4 rounded-full hover:bg-white hover:text-gray-900 hover:pr-12 sm:hover:pr-14 md:hover:pr-16 transition-all duration-300 flex items-center justify-center gap-3 backdrop-blur-[4px]"
                   >
                     <span>{buttonText}</span>
                     <i className="fi fi-rr-cloud-download text-xl sm:text-2xl md:text-3xl opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-[30px] sm:group-hover:max-w-[36px] md:group-hover:max-w-[42px] transform translate-x-[10px] group-hover:translate-x-5 transition-all duration-300 overflow-hidden"></i>
@@ -106,7 +106,6 @@ const LeadCollectCTA = ({
           </div>
         </div>
       </div>
-
     </>
   );
 };

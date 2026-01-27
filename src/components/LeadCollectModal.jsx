@@ -1,5 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
 
 const LeadCollectModal = ({
   config,
@@ -32,17 +34,17 @@ const LeadCollectModal = ({
     setIsSubmitting(false);
     setIsRedirecting(false);
     setPhoneSubmitted(false);
-    
+
     const saved = localStorage.getItem(formDataKey);
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         const lastPage = typeof parsed.lastPage === 'number' ? parsed.lastPage : 0;
-        
+
         if (lastPage < modalConfig.pages.length) {
           if (parsed.data) setFormData(parsed.data);
           setCurrentPageIndex(lastPage);
-          
+
           if (parsed.leadSessionId && parsed.modalOpenedAt) {
             setLeadSessionId(parsed.leadSessionId);
             setModalOpenedAt(parsed.modalOpenedAt);
@@ -114,13 +116,8 @@ const LeadCollectModal = ({
             pageErrors[field.name] = "Please enter a valid email address (e.g., example@email.com)";
           }
         } else if (field.type === "tel") {
-          const phoneDigits = fieldValue.replace(/\D/g, "");
-          if (!phoneDigits.startsWith("01")) {
-            pageErrors[field.name] = "Phone number must start with 01";
-          } else if (phoneDigits.length !== 11) {
-            pageErrors[field.name] = `Phone number must be exactly 11 digits. You entered ${phoneDigits.length} digit${phoneDigits.length !== 1 ? 's' : ''}.`;
-          } else if (!/^01[3-9]\d{8}$/.test(phoneDigits)) {
-            pageErrors[field.name] = "Please enter a valid Bangladeshi mobile number (01XXXXXXXXX)";
+          if (fieldValue && fieldValue.length < 5) {
+            pageErrors[field.name] = "Please enter a valid phone number";
           }
         } else if (field.type === "text" && field.required && fieldValue.length < 2) {
           pageErrors[field.name] = `${field.label} must be at least 2 characters long`;
@@ -237,13 +234,8 @@ const LeadCollectModal = ({
           return "Please enter a valid email address (e.g., example@email.com)";
         }
       } else if (field.type === "tel") {
-        const phoneDigits = fieldValue.replace(/\D/g, "");
-        if (!phoneDigits.startsWith("01")) {
-          return "Phone number must start with 01";
-        } else if (phoneDigits.length !== 11) {
-          return `Phone number must be exactly 11 digits. You entered ${phoneDigits.length} digit${phoneDigits.length !== 1 ? 's' : ''}.`;
-        } else if (!/^01[3-9]\d{8}$/.test(phoneDigits)) {
-          return "Please enter a valid Bangladeshi mobile number (01XXXXXXXXX)";
+        if (fieldValue && fieldValue.length < 5) {
+          return "Please enter a valid phone number";
         }
       } else if (field.type === "text" && field.required && fieldValue.length < 2) {
         return `${field.label} must be at least 2 characters long`;
@@ -279,7 +271,7 @@ const LeadCollectModal = ({
     if (!leadSessionId || !modalOpenedAt) return;
 
     setIsSubmitting(true);
-    
+
     const getDeviceType = () => {
       if (typeof window === 'undefined') return 'unknown';
       const width = window.innerWidth;
@@ -325,7 +317,7 @@ const LeadCollectModal = ({
 
     try {
       const phoneDigits = (formData.phone || "").replace(/\D/g, "");
-      
+
       const apiPayload = {
         phone: phoneDigits,
         name: formData.name || formData.fullName || "",
@@ -590,6 +582,23 @@ const LeadCollectModal = ({
                           </option>
                         ))}
                       </select>
+                    ) : field.type === "tel" ? (
+                      <PhoneInput
+                        country={"bd"}
+                        value={formData[field.name] || ""}
+                        onChange={(phone) => handleFieldChange(field.name, phone)}
+                        inputProps={{
+                          name: field.name,
+                          required: field.required,
+                        }}
+                        containerClass="!w-full"
+                        inputClass="!w-full !py-3 !rounded-full !bg-[#F7F7F7] !text-gray-900 !border-none !outline-none !h-[54px] !pl-14 !text-base shadow-none"
+                        buttonClass="!bg-transparent !border-none !rounded-l-full !pl-3"
+                        dropdownClass="!bg-white !text-gray-900 !rounded-lg !shadow-xl"
+                        enableSearch
+                        disableSearchIcon={false}
+                        placeholder={field.required ? `${field.label} *` : field.label}
+                      />
                     ) : (
                       <input
                         type={field.type}
