@@ -54,7 +54,7 @@ export default function Navbar() {
 
   const updateSuggestions = (query) => {
     const filteredSuggestions = educationItems.filter((item) =>
-      item.text.toLowerCase().includes(query.toLowerCase())
+      item.text.toLowerCase().includes(query.toLowerCase()),
     );
     setSuggestions(filteredSuggestions);
   };
@@ -542,14 +542,13 @@ export default function Navbar() {
                   >
                     Request a call
                   </button>
-                  <button
+                  <Link
                     className={styles.button}
-                    onClick={() => {
-                      router.push("/apply_online");
-                    }}
+                    href={"https://studyabroadmentors.com/contact"}
+                    target="_blank"
                   >
                     Apply Study Abroad
-                  </button>
+                  </Link>
                   <button
                     className={styles.button}
                     onClick={() => {
