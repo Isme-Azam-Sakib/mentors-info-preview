@@ -202,10 +202,10 @@ const Batch_Schedule = forwardRef(({ onSearchTriggered }, ref) => {
                   </span>
                 </div>
 
-                <div className="flex-1 flex flex-col sm:flex-row sm:items-center px-4 sm:pl-32 md:pl-28 lg:pl-24 xl:pl-32 sm:pr-6 py-4 sm:py-6 gap-3 sm:gap-4 lg:gap-6">
+                <div className="flex-1 flex flex-col sm:flex-row flex-shrink-0 sm:items-center px-4 sm:pl-32 md:pl-28 lg:pl-24 xl:pl-32 sm:pr-6 py-4 sm:py-6 gap-3 sm:gap-4 lg:gap-6">
                   <div className="flex-1 min-w-0 text-left">
                     <div className="mb-1 md:mb-2">
-                      <h3 className="text-sm md:text-base lg:text-lg xl:text-xl font-bold text-gray-800 text-left break-words">
+                      <h3 className="text-xl md:text-xl lg:text-xl  font-bold text-gray-800 text-left break-words ">
                         {result.batch_no}
                       </h3>
                     </div>

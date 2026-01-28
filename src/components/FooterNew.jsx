@@ -37,7 +37,7 @@ export default function FooterNew({ socialData }) {
   return (
     <footer className="bg-bgsecondary">
       <div className="ic_container">
-        <div className="border-b border-[#D9D9D9] py-12 px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
+        <div className="border-b border-[#D9D9D9] py-12 px-6 md:px-6 lg:px-2 xl:px-0">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             <div>
               <h3 className="text-headingcolor font-bold text-lg mb-4">Legal Center</h3>
@@ -46,7 +46,7 @@ export default function FooterNew({ socialData }) {
                   <li key={index}>
                     <Link
                       href={link.url}
-                      className="text-bodyText hover:text-accent transition-colors duration-200"
+                      className="text-bodyText text-sm md:text-md hover:text-accent transition-colors duration-200"
                     >
                       {link.text}
                     </Link>
@@ -62,7 +62,7 @@ export default function FooterNew({ socialData }) {
                   <Link
                     key={index}
                     href={link.url}
-                    className="text-bodyText hover:text-accent transition-colors duration-200"
+                    className="text-bodyText text-sm md:text-md hover:text-accent transition-colors duration-200"
                     target={link.url.startsWith("http") ? "_blank" : undefined}
                     rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
                   >

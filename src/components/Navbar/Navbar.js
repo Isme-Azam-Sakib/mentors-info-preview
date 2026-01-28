@@ -550,13 +550,13 @@ export default function Navbar() {
                       Courses <i className="pt-1 ml-1 text-sm md:text-sm lg:text-mdfi fi-br-angle-down"></i>
                     </Link>
                     {dropdownOpen.education && (
-                      <div className="static md:absolute bg-[#f9f9f9] min-w-[160px] md:min-w-[180px] lg:min-w-[200px] shadow-[0px_2px_4px_2px_rgba(0,0,0,0.1)] z-[1] max-h-[300px] overflow-y-auto block w-[95%] md:w-auto">
+                      <div className="static md:absolute bg-bgMain min-w-[160px] md:min-w-[180px] lg:min-w-[200px] shadow-[0px_2px_4px_2px_rgba(0,0,0,0.1)] z-[1] max-h-[300px] overflow-y-auto block w-[95%] md:w-auto">
                         {educationItems.map((item, index) => (
                           <Link
                             onClick={toggleNavLinks}
                             key={index}
                             href={item.url}
-                            className="mx-[4%] mb-0 block py-2 md:py-2.5 px-3 md:px-4 flex gap-1 text-bodyText no-underline text-sm md:text-base font-medium whitespace-nowrap hover:text-accent border-b-2 border-[#f2f2f2] transition-colors duration-300 md:mx-0 md:px-3"
+                            className="mx-3 mb-0 block py-1 md:py-2 px-3 md:px-4 flex gap-1 text-bodyText no-underline text-xs md:text-base font-medium whitespace-nowrap hover:text-accent border-b-2 border-bgsecondary transition-colors duration-300 md:mx-0 md:px-3"
                           >
                             {item.text}
                           </Link>

@@ -14,7 +14,7 @@ const PartnerDetails = () => {
           <div
             key={index}
             className={
-              "flex items-center gap-4 my-2 " +
+              "flex items-center gap-4 my-2 py-3" +
               (index != partnerData?.length - 1 &&
                 " border-b border-b-[#DCDCDC]")
             }
@@ -28,11 +28,11 @@ const PartnerDetails = () => {
                 className="h-64 w-64 object-contain"
               />
             </div>
-            <div className="w-[70%] md:w-[80%]">
-              <p className="text-[#575757] text-base lg:text-xl pb-4">
+            <div className="w-[70%] md:w-[80%] ">
+              <p className="text-[#575757] text-sm lg:text-lg pb-3">
                 {item?.description || ""}
               </p>
-              
+
               <button
                 onClick={() => handleCall(item?.hotline || "09610883388")}
                 className="group bg-transparent border border-headingcolor text-headingcolor font-medium text-sm sm:text-sm md:text-md px-2 sm:px-2 md:px-6 py-1 rounded-[50px] hover:bg-accent hover:border-accent hover:text-white hover:pr-10 sm:hover:pr-12 md:hover:pr-14 transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"

@@ -121,7 +121,7 @@ const ImageSlider = ({
   return (
     <div className={`relative w-full ${className}`}>
       <div
-        className="relative w-full overflow-hidden rounded-[30px] cursor-grab active:cursor-grabbing"
+        className="relative w-full overflow-hidden rounded-[25px] md:rounded-[35px] cursor-grab active:cursor-grabbing px-2 lg:px-0"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -252,13 +252,13 @@ const ImageSlider = ({
       </div>
 
       {slides.length > 1 && (
-        <div className="flex justify-center items-center gap-2 mt-4">
+        <div className="flex justify-center items-center gap-2 mt-4 ">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => goToSlide(index)}
               disabled={isTransitioning}
-              className={`transition-all duration-300 rounded-[40px] ${index === currentSlide
+              className={`transition-all duration-300 rounded-[25px] md:rounded-[40px] ${index === currentSlide
                 ? "w-2.5 h-2.5 bg-headingcolor scale-110"
                 : "w-2 h-2 bg-[#D9D9D9] hover:bg-gray-400 hover:scale-110"
                 } disabled:cursor-not-allowed`}

@@ -21,7 +21,7 @@ export default function OnlineCourseCTA({ joinUsData }) {
         <div className="relative bg-gray-900 rounded-[30px] sm:rounded-[35px] md:rounded-[40px] lg:rounded-[50px] overflow-hidden border border-gray-700/50">
           <div className="relative grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 lg:gap-8 items-center p-6 sm:p-8 md:p-10 lg:p-12 min-h-[300px] sm:min-h-[350px] md:min-h-[400px] lg:min-h-[450px]">
             <div className="order-1 lg:order-1 z-10 flex flex-col justify-center">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white mb-4 sm:mb-5 md:mb-6 leading-tight">
+              <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-extrabold text-white mb-4 sm:mb-5 md:mb-6 leading-tight">
                 {title}
               </h2>
               {subtitle && (

@@ -47,9 +47,31 @@ const NearestBranch = ({ dhakaBranches, otherBranches, overseasBranches }) => {
   };
 
   useEffect(() => {
-    checkLocationPermission().then(status => {
+    let permissionStatusObj = null;
+
+    const setupPermissionListener = async () => {
+      const status = await checkLocationPermission();
       setPermissionStatus(status);
-    });
+
+      if ('permissions' in navigator) {
+        try {
+          permissionStatusObj = await navigator.permissions.query({ name: 'geolocation' });
+          permissionStatusObj.onchange = () => {
+            setPermissionStatus(permissionStatusObj.state);
+          };
+        } catch (error) {
+          console.error("Error setting up permission listener:", error);
+        }
+      }
+    };
+
+    setupPermissionListener();
+
+    return () => {
+      if (permissionStatusObj) {
+        permissionStatusObj.onchange = null;
+      }
+    };
   }, []);
 
   const calculateDistance = (lat1, lon1, lat2, lon2) => {
@@ -139,6 +161,9 @@ const NearestBranch = ({ dhakaBranches, otherBranches, overseasBranches }) => {
         });
       });
 
+      // Update status to granted on success
+      setPermissionStatus('granted');
+
       const userLat = position.coords.latitude;
       const userLng = position.coords.longitude;
 
@@ -220,39 +245,49 @@ const NearestBranch = ({ dhakaBranches, otherBranches, overseasBranches }) => {
   };
 
   return (
-    <div className="py-16 bg-gray-50">
-      <div className="bg-bgsecondary max-w-7xl mx-auto px-4 text-center py-16 rounded-[50px] lg:px-2 xl:px-0">
-        <div className="flex flex-col items-center justify-center space-y-6">
-          <div className="flex items-center space-x-4">
-            <SvgIcon src="/images/icons/locate.svg" alt="Location" className="w-24 h-24 text-accent" />
+    <div className="max-w-7xl mx-auto px-2 my-20">
+      <div className="bg-[#F4F4F4] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 py-8 md:py-10 rounded-[50px]">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
+
+          <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 text-center md:text-left">
+            <div className="flex-shrink-0">
+              <SvgIcon src="/images/icons/locate.svg" alt="Location" className="w-16 h-16 md:w-20 md:h-20 text-accent" />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <p className="text-bodyText text-sm sm:text-base font-medium">Not sure which branch to consider?</p>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-headingcolor">
+                Find a branch closest to you
+              </h2>
+            </div>
           </div>
 
-          <p className="text-bodyText2 text-lg leading-tight">Not sure which branch to consider?</p>
+          <div className="flex-shrink-0">
+            <button
+              onClick={findNearestBranch}
+              disabled={isLoading}
+              className="group bg-white hover:bg-gray-50 text-headingcolor font-bold px-6 py-3 md:px-8 md:py-4 rounded-[20px] shadow-sm hover:shadow-md transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3 border border-gray-200"
+            >
+              <span className="text-base md:text-lg">
+                {isLoading ? 'Finding...' :
+                  permissionStatus === 'denied' ? 'Enable Location' :
+                    permissionStatus === 'granted' ? 'Find Closest Branch' :
+                      'Show Me'}
+              </span>
+              <i className={`fi ${permissionStatus === 'denied' ? 'fi-sr-settings' : 'fi-sr-visit'} text-headingcolor text-lg md:text-xl pt-1`}></i>
+            </button>
+          </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-headingcolor mb-6">
-            Find a branch closest to you
-          </h2>
+        </div>
 
-          <button
-            onClick={findNearestBranch}
-            disabled={isLoading}
-            className="group bg-white hover:bg-gray-50 text-headingcolor font-semibold px-8 py-4 rounded-full shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-3"
-          >
-            <span>
-              {isLoading ? 'Finding...' :
-               permissionStatus === 'denied' ? 'Enable Location' :
-               'Show Me'}
-            </span>
-            <i className={`fi ${permissionStatus === 'denied' ? 'fi-sr-settings' : 'fi-sr-visit'} text-headingcolor hover:text-accent text-xl transition-all duration-300`}></i>
-          </button>
-
-          {permissionStatus === 'denied' && (
-            <p className="text-sm text-red-600 mt-2">
+        {permissionStatus === 'denied' && (
+          <div className="text-center mt-4">
+            <p className="text-sm text-red-600">
               Location permission is required to find your nearest branch.
               Click the button above to learn how to enable it.
             </p>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

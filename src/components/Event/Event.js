@@ -134,7 +134,7 @@ const Event = ({ eventData, title }) => {
 
   return (
     <div className="ic_container">
-      <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 md:gap-8 lg:gap-8 xl:gap-10 my-6 sm:my-8 md:my-10 lg:my-20">
+      <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 md:gap-8 lg:gap-8 xl:gap-10 my-6 sm:my-8 md:my-10 lg:my-20 px-2 lg:px-0">
         <div className="w-full lg:w-1/3 flex flex-col gap-4 sm:gap-5 md:gap-6 lg:gap-8">
           <h1 className="font-bold text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-black leading-tight text-center lg:text-left">
             {title || "Have A Look At Our Events "}

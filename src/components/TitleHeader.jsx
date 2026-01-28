@@ -17,7 +17,7 @@ const TitleHeader = ({ title, image, subtitle }) => {
               <h1 className="text-4xl md:text-5xl lg:text-[90px] font-bold text-white capitalize">
                 {title}
               </h1>
-              <p className="text-white text-lg mt-4">
+              <p className="text-white text-sm md:text-md lg:text-lg mt-4">
                 {subtitle}
               </p>
             </div>

@@ -250,7 +250,7 @@ export default function FeeStructureTable({ feesData }) {
   };
 
   return (
-    <div className="ic_container py-6 md:py-8 ">
+    <div className="py-6 md:py-8 px-2 lg:px-0">
       <ImageSlider
         slides={slides}
         autoPlay={true}

@@ -251,7 +251,7 @@ const Testimony = ({ testimonialData }) => {
 
   return (
     <div className="ic_container">
-      <div className="my-4 sm:my-6 md:my-8 lg:my-20 xl:my-20 section_gap">
+      <div className="my-12 sm:my-6 md:my-8 lg:my-20 xl:my-20 px-2 lg:px-0">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 sm:gap-4 md:gap-5 lg:gap-6 mb-4 sm:mb-5 md:mb-6 lg:mb-8 xl:mb-10">
             <div className="flex-1 w-full lg:w-auto">
               <h1 className="font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-black mb-1 sm:mb-2 md:mb-3 lg:mb-4">

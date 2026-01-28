@@ -100,20 +100,20 @@ export default function WhyChooseUs({ whyChooseUsData }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 lg:gap-6 ">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 lg:gap-6 ">
           {activeItems.map((item, index) => (
             <div
               key={index}
-              className="relative rounded-[30px] sm:rounded-[40px] md:rounded-[50px] pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-4 sm:pb-5 md:pb-6 lg:pb-7 px-4 sm:px-5 md:px-6 lg:px-7 shadow-sm border border-border hover:bg-white hover:border-none transition-all duration-300 mb-8 lg:mb-20"
+              className="relative rounded-[30px] sm:rounded-[30px] md:rounded-[40px] lg:rounded-[50px] pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-4 sm:pb-5 md:pb-6 lg:pb-7 px-4 sm:px-5 md:px-6 lg:px-7 shadow-sm border border-border hover:bg-white hover:border-none transition-all duration-300 mb-8 lg:mb-20"
             >
               <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-full bg-bgsecondary shadow-md border border-gray-200 flex items-center justify-center z-10">
                 {renderIcon(item.icon, item.title, index, "w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12")}
               </div>
               <div className="flex flex-col items-start text-left pt-3 sm:pt-4 md:pt-6 lg:pt-8">
-                <h3 className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-bold text-gray-900 mb-2 sm:mb-3 md:mb-4 leading-tight">
+                <h3 className="text-sm md:text-base lg:text-lg xl:text-xl font-bold text-gray-900 mb-2 sm:mb-3 md:mb-4 leading-tight">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">
+                <p className="text-xs md:text-sm lg:text-base text-gray-600 leading-tight">
                   {item.description}
                 </p>
               </div>

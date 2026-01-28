@@ -78,7 +78,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 lg:gap-8">
           {/* Left Side - Header Section */}
           <div className="order-2 lg:order-1 space-y-6">
-           {/* Contact Info Cards */}
+            {/* Contact Info Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {/* Hotline Card */}
               <div className="bg-white rounded-[30px] p-6 shadow-md hover:shadow-lg transition-all duration-300">
@@ -87,7 +87,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                     <i className="fi fi-sr-phone-call text-2xl sm:text-3xl md:text-4xl text-headingcolor"></i>
                   </div>
                   <h3 className="text-xs sm:text-sm text-bodyText2 mb-2">Hotline</h3>
-                  <p className="text-sm sm:text-base md:text-lg font-semibold text-headingcolor">09610883388</p>
+                  <a href="tel:09610883388" className="text-sm sm:text-base md:text-md font-semibold text-headingcolor hover:text-accent transition-colors">09610883388</a>
                 </div>
               </div>
 
@@ -99,8 +99,8 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                   </div>
                   <h3 className="text-xs sm:text-sm text-bodyText2 mb-2">E-mail</h3>
                   <a
-                    href="mailto:info@mentors.com.bd"
-                    className="text-sm sm:text-base md:text-lg font-semibold text-headingcolor hover:text-accent transition-colors"
+                    href="mailto:info@mentors.com.bd?subject=Inquiry%20from%20Mentors'%20info%20Website"
+                    className="text-sm sm:text-base md:text-md font-semibold text-headingcolor hover:text-accent transition-colors"
                   >
                     info@mentors.com.bd
                   </a>
@@ -114,7 +114,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                     <i className="fi fi-sr-clock text-2xl sm:text-3xl md:text-4xl text-headingcolor"></i>
                   </div>
                   <h3 className="text-xs sm:text-sm text-bodyText2 mb-2">Office hours</h3>
-                  <p className="text-sm sm:text-base md:text-lg font-semibold text-headingcolor">10.00 AM - 8.00 PM</p>
+                  <p className="text-sm sm:text-base md:text-md font-semibold text-headingcolor">10.00 AM - 8.00 PM</p>
                 </div>
               </div>
             </div>
@@ -126,10 +126,10 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                 {socialLinks?.length > 0 ? (
                   socialLinks.map((social, index) => {
                     if (!social?.image_url) return null;
-                    
+
                     const isSvg = social.image_url.toLowerCase().endsWith('.svg');
                     const targetBlank = social?.is_target_blank !== false;
-                    
+
                     return (
                       <Link
                         key={index}
@@ -175,13 +175,13 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
               </a>
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-2 md:space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-2 ">
               <div>
                 <CustomInput
                   type="text"
                   name="fullName"
                   value={formData.fullName}
-                  className="text-sm md:text-md lg:text-lg py-1 md:py-2"
+                  className="text-sm md:text-md lg:text-lg py-1"
                   onChange={handleChange}
                   placeholder="Full name"
                   required
@@ -193,7 +193,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                   type="tel"
                   name="phone"
                   value={formData.phone}
-                  className="text-sm md:text-md lg:text-lg py-1 md:py-2"
+                  className="text-sm md:text-md lg:text-lg py-1"
                   onChange={handleChange}
                   placeholder="Mobile"
                   required
@@ -205,7 +205,7 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
                   type="email"
                   name="email"
                   value={formData.email}
-                  className="text-sm md:text-md lg:text-lg py-1 md:py-2"
+                  className="text-sm md:text-md lg:text-lg py-1"
                   onChange={handleChange}
                   placeholder="Email"
                 />
@@ -239,18 +239,20 @@ const ContactPageClient = ({ socialData, dhakaBranches, otherBranches, overseasB
         </div>
       </div>
 
-      <NearestBranch
-        dhakaBranches={dhakaBranches}
-        otherBranches={otherBranches}
-        overseasBranches={overseasBranches}
-      />
+
 
       <Branches
         dhakaBranches={dhakaBranches}
         otherBranches={otherBranches}
         overseasBranches={overseasBranches}
       />
-      
+
+      <NearestBranch
+        dhakaBranches={dhakaBranches}
+        otherBranches={otherBranches}
+        overseasBranches={overseasBranches}
+      />
+
     </div>
   );
 };

@@ -37,10 +37,10 @@ const Contact = ({
 
 
         
-        <h2 className="text-xl sm:text-2xl md:text-2xl font-bold text-headingcolor mb-3 sm:mb-4">
+        <h2 className="text-md md:text-xl font-bold text-headingcolor mb-3 sm:mb-4">
           {title}
         </h2>
-        <p className="text-sm sm:text-md text-bodyText flex items-start gap-2 mb-4 sm:mb-6">
+        <p className="text-xs md:text-sm lg:text-base text-bodyText flex items-start gap-2 mb-4 sm:mb-6 leading-tight">
         <i className="fi fi-sr-marker text-accent mt-1 flex-shrink-0"></i>
           <span>{address}</span>
         </p>

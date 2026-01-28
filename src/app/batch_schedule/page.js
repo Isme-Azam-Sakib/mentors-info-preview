@@ -143,7 +143,7 @@ function BatchSchedulePage() {
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
                             <i className="fi fi-sr-graduation-cap text-accent"></i>
-                            <span className="text-base font-semibold text-headingcolor">
+                            <span className="text-sm md:text-base lg:text-lg leading-tight font-semibold text-headingcolor">
                               {item.course}
                             </span>
                           </div>

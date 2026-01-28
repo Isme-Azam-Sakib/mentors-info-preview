@@ -63,8 +63,8 @@ const LeadCollectCTA = ({
 
   return (
     <>
-      <div className="ic_container overflow-visible">
-        <div className="overflow-visible">
+      <div className="ic_container overflow-visible my-6">
+        <div className="overflow-visible px-2 xl:px-0">
           <div className="relative max-w-7xl mx-auto overflow-visible">
             <div className="relative rounded-[50px] overflow-hidden shadow-lg">
               <div className="absolute inset-0 z-0">
@@ -82,9 +82,9 @@ const LeadCollectCTA = ({
                 style={{ backgroundColor: 'rgba(34, 34, 34, 0.82)' }}
               />
 
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-4 lg:gap-6 items-center p-4 sm:p-6 md:p-8 lg:p-10 min-h-[200px] sm:min-h-[220px] md:min-h-[250px]">
-                <div className="flex flex-col items-center lg:items-start text-left space-y-2 sm:space-y-3 md:space-y-4">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight">
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-4 lg:gap-6 items-center p-8 sm:p-6 md:p-12 lg:p-10 min-h-[200px] sm:min-h-[220px] md:min-h-[250px]">
+                <div className="flex flex-col items-start text-left space-y-2 sm:space-y-3 md:space-y-4">
+                  <h2 className="text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-white leading-tight">
                     {finalHeading}
                   </h2>
                   <p className="text-sm sm:text-base md:text-lg text-gray-300 leading-relaxed">
@@ -92,7 +92,7 @@ const LeadCollectCTA = ({
                   </p>
                 </div>
 
-                <div className="flex items-center justify-center lg:justify-end">
+                <div className="flex items-center justify-center  lg:justify-end">
                   <button
                     onClick={handleOpenModal}
                     className="group bg-transparent border-2 border-white text-white font-medium text-sm sm:text-base md:text-lg px-6 sm:px-8 md:px-10 py-2 sm:py-4 md:py-4 lg:py-4 rounded-full hover:bg-white hover:text-gray-900 hover:pr-12 sm:hover:pr-14 md:hover:pr-16 transition-all duration-300 flex items-center justify-center gap-3 backdrop-blur-[4px]"

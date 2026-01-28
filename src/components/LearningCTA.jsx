@@ -35,7 +35,7 @@ const LearningCTA = ({ onlineLearningData }) => {
                     fill
                     className="object-contain"
                     priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    sizes="(max-width: 1024px) 80vw, 40vw"
                   />
                 </div>
               </div>
@@ -49,7 +49,7 @@ const LearningCTA = ({ onlineLearningData }) => {
               )}
               
               {onlineLearningData?.title_two && (
-                <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-accent leading-tight">
+                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-accent leading-tight">
                   {onlineLearningData.title_two}
                 </h2>
               )}
