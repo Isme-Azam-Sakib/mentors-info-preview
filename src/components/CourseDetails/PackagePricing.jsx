@@ -177,6 +177,10 @@ export default function PackagePricing({ courseSlug }) {
         );
     }
 
+    if (!loading && pricingData.length === 0) {
+        return null;
+    }
+
     return (
         <div className="w-full py-8 sm:py-12 md:py-16 lg:py-20 bg-gray-50">
             <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-2 xl:px-0">
@@ -219,11 +223,11 @@ export default function PackagePricing({ courseSlug }) {
                             {pricingData.map((pkg, index) => {
                                 const offlinePricing = pkg.pricing?.offline;
                                 const onlinePricing = pkg.pricing?.online;
-                                
+
                                 const offlineOriginalPrice = offlinePricing?.original_price;
                                 const offlineDiscount = offlinePricing?.discount;
                                 const hasDiscount = (d) => d != null && String(d).trim() !== "" && parseFloat(d) > 0;
-                                
+
                                 let offlinePrice = null;
                                 if (offlineOriginalPrice != null) {
                                     if (hasDiscount(offlineDiscount)) {
@@ -234,10 +238,10 @@ export default function PackagePricing({ courseSlug }) {
                                 } else if (pkg.offline && pkg.offline !== "_") {
                                     offlinePrice = pkg.offline;
                                 }
-                                
+
                                 const onlineOriginalPrice = onlinePricing?.original_price;
                                 const onlineDiscount = onlinePricing?.discount;
-                                
+
                                 let onlinePrice = null;
                                 if (onlineOriginalPrice != null) {
                                     if (hasDiscount(onlineDiscount)) {
@@ -414,11 +418,7 @@ export default function PackagePricing({ courseSlug }) {
                             })}
                         </Slider>
                     </div>
-                ) : !loading && (
-                    <div className="text-center py-8 text-gray-500">
-                        No packages available
-                    </div>
-                )}
+                ) : null}
             </div>
         </div>
     );
